@@ -1,6 +1,6 @@
 # Python: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
 # Platform: Linux-6.8.0-139-generic-x86_64-with-glibc2.39
-# TimestampUTC: 2026-11-28T04:30:46Z
+# TimestampUTC: 2026-11-28T05:36:37Z
 absl-py==2.4.0
 aiodns==3.6.1
 aiohappyeyeballs==2.6.1
@@ -227,7 +227,7 @@ prompt_toolkit==3.0.52
 propcache==0.4.1
 protobuf==6.33.5
 psutil==7.2.2
--e git+https://github.com/whiteblaze143/benchmarking_loss_functions_ecg_reconstruction.git@cc84d8b02f1d666b0884517c2ad51f5abd5e7f67#egg=ptbxl_distributional_repecg&subdirectory=experiments/ptbxl_distributional_repecg
+-e git+https://github.com/whiteblaze143/benchmarking_loss_functions_ecg_reconstruction.git@a8c7df29a4227675b3c77529072b98360da13ffd#egg=ptbxl_distributional_repecg&subdirectory=experiments/ptbxl_distributional_repecg
 ptyprocess==0.7.0
 pure_eval==0.2.3
 py-spy==0.4.1

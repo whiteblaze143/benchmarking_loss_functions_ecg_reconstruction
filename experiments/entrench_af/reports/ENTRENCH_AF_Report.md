@@ -1,7 +1,7 @@
 # Temporal Aggregation Alters Inferred Atrial Fibrillation Termination Dynamics: Technical Audit Report
 
 **Run Directory:** `/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstruction/experiments/entrench_af/results/run_20261128T042010Z_cc84d8b0`  
-**Git Hash:** `cc84d8b0` | **Definitions Hash:** `6cc57e3a858b7b5f00277abb3ca0299bf8febcb84fc247192e9169ec5c8575a3` | **Built:** `2026-11-28T04:30:41Z`
+**Git Hash:** `a8c7df29` | **Definitions Hash:** `6cc57e3a858b7b5f00277abb3ca0299bf8febcb84fc247192e9169ec5c8575a3` | **Built:** `2026-11-28T05:36:11Z`
 
 ---
 
@@ -292,6 +292,28 @@
 | continuity_except_normal         | recording_24h_windows       | SHDB     |             0 |           45 |                 47 |                        1.044 |                          0.9556 | False                  |                300 |                      0 |                      0 |                        231 |                0.8763 |                 1.316 |                 3.813 |                 6.148e-06 |                    0.8743 |                    9.106  |
 | continuity_except_normal         | recording_24h_windows       | LTAFDB   |             0 |           28 |                 28 |                        1     |                          1      | False                  |                300 |                      0 |                      5 |                        111 |                1.222  |                 2.278 |                20.09  |                 0.2479    |                    2.107  |                  403.4    |
 | continuity_except_normal         | recording_24h_windows       | POOLED   |             0 |          174 |                211 |                        1.213 |                          0.8391 | True                   |                300 |                      0 |                      0 |                         64 |                1.021  |                 1.183 |                 1.351 |                 0.1151    |                    0.3834 |                    0.639  |
+
+### Cross-Day Boundary Run Mapping Audit (`18` Runs Crossing 24-h Boundaries, `4 > 24 h`, Max `41.48 h`)
+| run_id                     | cohort   | record     | day_span   |   native_dur_hr |   record_dur_hr | gt_24h   |   n_recon_eps_hit | recon_ep_durs_sec   | excluded_trailing_days   | mapping_classification                      |
+|:---------------------------|:---------|:-----------|:-----------|----------------:|----------------:|:---------|------------------:|:--------------------|:-------------------------|:--------------------------------------------|
+| iridia_record_006_run_0000 | IRIDIA   | record_006 | 1..2       |           12.36 |           95.03 | False    |                 2 | 27039.5;19530.4     |                          | split_across_days_lt1400min                 |
+| iridia_record_006_run_0001 | IRIDIA   | record_006 | 2..3       |            2.79 |           95.03 | False    |                 1 | 19530.4             | 3                        | trailing_day_excluded_retained_on_index_day |
+| iridia_record_008_run_0000 | IRIDIA   | record_008 | 0..1       |           15.24 |           48    | False    |                 2 | 49467.0;5408.2      |                          | split_across_days_lt1400min                 |
+| iridia_record_009_run_0000 | IRIDIA   | record_009 | 0..2       |           41.48 |           90.66 | True     |                 1 | 149314.4            |                          | bridged_ge1400min_single_ep                 |
+| iridia_record_013_run_0000 | IRIDIA   | record_013 | 1..2       |           10.64 |           72    | False    |                 2 | 26923.3;11374.8     |                          | split_across_days_lt1400min                 |
+| iridia_record_020_run_0000 | IRIDIA   | record_020 | 1..3       |           31.98 |           91.11 | True     |                 1 | 115144.1            |                          | bridged_ge1400min_single_ep                 |
+| iridia_record_028_run_0001 | IRIDIA   | record_028 | 1..2       |            1.8  |           80    | False    |                 2 | 1810.8;13622.1      |                          | split_across_days_lt1400min                 |
+| iridia_record_032_run_0000 | IRIDIA   | record_032 | 0..1       |            5.8  |           46    | False    |                 2 | 20552.5;24628.9     |                          | split_across_days_lt1400min                 |
+| iridia_record_035_run_0001 | IRIDIA   | record_035 | 1..2       |           17.66 |           87.94 | False    |                 2 | 799.4;62794.2       |                          | split_across_days_lt1400min                 |
+| iridia_record_051_run_0004 | IRIDIA   | record_051 | 0..1       |            9.35 |           72    | False    |                 2 | 9495.9;63179.5      |                          | split_across_days_lt1400min                 |
+| iridia_record_072_run_0000 | IRIDIA   | record_072 | 1..2       |           19.52 |           95.03 | False    |                 2 | 6253.3;64002.7      |                          | split_across_days_lt1400min                 |
+| iridia_record_091_run_0001 | IRIDIA   | record_091 | 1..2       |           24.75 |           94.94 | True     |                 2 | 66919.6;22186.8     |                          | split_across_days_lt1400min                 |
+| iridia_record_111_run_0004 | IRIDIA   | record_111 | 1..2       |            1.11 |           66.93 | False    |                 2 | 29936.0;6008.2      |                          | split_across_days_lt1400min                 |
+| iridia_record_150_run_0008 | IRIDIA   | record_150 | 1..2       |            3.36 |           73.5  | False    |                 2 | 7701.4;11127.7      |                          | split_across_days_lt1400min                 |
+| iridia_record_163_run_0000 | IRIDIA   | record_163 | 0..1       |           39.28 |           96    | True     |                 2 | 62325.6;79089.7     |                          | split_across_days_lt1400min                 |
+| ltafdb_39_run_0093         | LTAFDB   | 39         | 0..1       |            0.79 |           25    | False    |                 1 | 73719.5             | 1                        | trailing_day_excluded_retained_on_index_day |
+| shdb_007_run_0157          | SHDB     | 007        | 0..1       |            0.01 |           24.04 | False    |                 1 | 30374.5             | 1                        | trailing_day_excluded_retained_on_index_day |
+| shdb_043_run_0052          | SHDB     | 043        | 0..1       |            0.66 |           24.08 | False    |                 1 | 21613.1             | 1                        | trailing_day_excluded_retained_on_index_day |
 
 ### Delayed-Entry Shared-Gamma-Frailty Likelihood Synthetic Verification
 | fixture                                   |   true_k | true_theta   |   t_min_sec | admin_censor_sec   |   n_episodes_retained |   retention_frac |   n_patients_retained |   recovered_k_lt |   recovered_theta_lt | naive_untrunc_k   |   bias_k_lt | bias_k_naive   | converged   |

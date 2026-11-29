@@ -1,0 +1,1 @@
+Supplementary Figure S4. Rhythm transition taxonomy following 4,337 known-onset AF runs, reported separately by event count (A) and cumulative post-offset interval duration in hours (B). Annotations reflect subsequent surface-ECG/Holter rhythm labels; ventricular rhythm transitions do not independently establish cessation of atrial fibrillation.

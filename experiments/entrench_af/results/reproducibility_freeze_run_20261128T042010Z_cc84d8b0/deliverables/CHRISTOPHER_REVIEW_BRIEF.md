@@ -1,0 +1,18 @@
+# ENTRENCH-AF — One-Page Study Summary for Clinical & HRS Abstract Review
+
+**Target:** Heart Rhythm Society (HRS) 2027 (Submission Deadline: December 16, 2026)  
+**Active Verified Run:** `run_20261128T042010Z_cc84d8b0` | **All Verification Tests:** `14/14` passing
+
+## Core Question
+Does reconstructing atrial fibrillation (AF) episode duration from daily AF burden—as used in pacemaker analyses (`Spitaler et al., Heart Rhythm 2026`) and discussed in ESC/EHRA burden consensus statements (`Doehner et al., Europace 2025`)—alter statistical inferences about duration-dependent termination (`k < 1` vs. `k = 1`) and longest uninterrupted episode classification across ambulatory Holters?
+
+## Three Verified Quantitative Findings
+1. **Temporal Aggregation Attenuates Inferred Negative Duration Dependence:** Across `2,195` known-onset harmonized AF runs and `210` daily-burden reconstructions from `173` patients (`214` recording windows), daily summation increases pooled frailty-adjusted Weibull shape from `k = 0.604` to `k = 1.027` (`Δk = +0.423`, 95% CI `0.283–0.614`; aggregated CI `0.905–1.224`). The shift remains positive without frailty (`Δk = +0.582`, CI `0.427–0.814`), at `>=95%` (`+0.423`) and `>=99%` (`+0.431`) known-rhythm coverage, under non-sinus continuity (`+0.415`), and under `IRIDIA-AF` wall-clock calendar bridging (`+0.606`). Imposing a `>=6-min` minimum duration attenuates the frailty shift (`+0.162`, CI `-0.016–0.393`), while the non-frailty `>=6-min` shift remains positive (`+0.499`, CI `0.379–0.609`).
+2. **Marked Shift in Conditional One-Hour Termination:** On the same matched observation support, conditional 1-h termination from `5 min` drops from `57.1%` (harmonized runs) to `20.0%` (aggregated exposure; `-37.1` percentage points, CI `-44.2` to `-26.8`).
+3. **Six-Hour Cumulative Exposure Disagreement (`L_W <= A_W` Verified):** Across `383` complete `24-h` windows (`267` patients), `25/142` (`17.6%`; `95% CI 11.1–24.5%`) of `>=6-h` daily-exposure windows contain no annotated AF run `>=6 h` (`17.6%` at `>=95%` coverage, `18.0%` at `>=99%` coverage, `13.2%` under non-sinus continuity).
+
+## Methodological & Clinical Scope for Supervisor Review
+- **Bridging Rule Clarification:** The `>=6 min/day` + `>=1,400 min` bridging rule was applied both to recording-aligned `24-h` blocks (`210` pooled episodes) and separately to wall-clock calendar days in `>=36-h` `IRIDIA-AF` (`68` episodes, `3` midnight bridges). Among the `2,195` matched runs, `18` crossed a `24-h` recording boundary (`4 > 24 h`, max `41.48 h`): `2` bridged across a `>=1,400-min` day, `12` split across consecutive windows without a `>=1,400-min` day, and `4` touched an excluded trailing day.
+- **Frailty Identifiability & Annotation Caveats:** Single-episode reconstructed clusters (`100%` in `LTAFDB`, `95.5%` in `SHDB`) leave cohort-specific frailty variance poorly identified; frailty adjustment is treated strictly as model-based heterogeneity adjustment. Because only `5/25` discordant `>=6-h` windows are entirely free of `unknown` segments and `IRIDIA-AF` lacks sinus vs. flutter sub-labels, claims refer to **annotated AF runs**. Exploratory ECG markers (`LOCO C < 0.60`), circadian nulls, and single-patient repeat observations (`patient_045`) are excluded from primary claims.
+
+**Questions for Clinical Review:** (1) Is the distinction between annotation-defined AF boundaries, non-sinus rhythm gaps, and physiological atrial termination clear for an EP audience? (2) Is the illustrative `>=6-h` discordance example clinically well motivated without implying therapeutic threshold claims? (3) Is the comparison to pacemaker daily-burden reconstruction (`Spitaler et al.`) framed fairly?

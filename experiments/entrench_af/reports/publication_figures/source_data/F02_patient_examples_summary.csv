@@ -1,0 +1,6 @@
+record,patient,clinical_pattern,display_window_sec,known_rhythm_pct,n_harmonized_runs,cum_af_hours,longest_run_hours,n_reconstructed_episodes,reconstructed_dur_display
+record_038,patient_035,Uninterrupted AF episode,86400.0,99.96412037037037,1,13.456074999999998,13.456074999999998,1,13.46 h
+record_141,patient_127,"Fragmented PAF (>=6 h daily, <6 h longest run)",86400.0,99.96412037037037,11,6.05229027777778,3.2533736111111113,1,6.05 h
+record_049,patient_045,Rapid annotation-defined recurrence,86400.0,99.95717592592592,6,1.3974805555555556,0.9857277777777765,1,1.40 h
+record_009,patient_009,"Cross-day AF bridged (>=1,400 min full day)",326368.305,99.93565551654902,1,41.47620972222222,41.47620972222222,1,41.48 h
+record_091,patient_082,Cross-day AF split by daily-burden rule,341779.78,99.93855692691943,2,43.05167222222222,24.751774999999995,2,18.59 h; 6.16 h

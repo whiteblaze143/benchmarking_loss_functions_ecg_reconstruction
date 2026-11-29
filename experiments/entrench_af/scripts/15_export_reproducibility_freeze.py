@@ -86,6 +86,7 @@ def main() -> None:
         "run_name": run_dir.name,
         "run_dir": str(run_dir),
         "git_hash": common.get_git_hash(),
+        "git_tracking_status": "untracked_directory_archived_in_full_under_source" if not diff_txt.strip() else "tracked_diff_archived",
         "definitions_hash": common.compute_definitions_hash(),
         "exported_utc": common.utc_timestamp_iso(),
         "random_seeds": {
@@ -134,6 +135,7 @@ def main() -> None:
     deliv_dir.mkdir(parents=True, exist_ok=True)
     for rel in [
         "reports/HRS_2027_Abstract.md",
+        "reports/CHRISTOPHER_REVIEW_BRIEF.md",
         "reports/CLAIM_REGISTRY.md",
         "reports/ENTRENCH_AF_Report.md",
         "reports/figures/HRS_Principal_Figure.png",
@@ -155,6 +157,7 @@ def main() -> None:
         run_dir / "aim2" / "coverage_sensitivity_aggregation.csv",
         run_dir / "aim2" / "coverage_sensitivity_threshold.csv",
         run_dir / "aim2" / "matched_eligibility_run_ledger.csv",
+        run_dir / "aim2" / "cross_day_mapping_audit.csv",
         run_dir / "aim1" / "delayed_entry_likelihood_verification.csv",
     ]
     art_out = deliv_dir / "artifacts"

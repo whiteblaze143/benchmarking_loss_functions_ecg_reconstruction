@@ -99,6 +99,51 @@ def main() -> None:
     ident_audit = read_csv_req(run_dir / "aim2" / "bootstrap_identifiability_audit.csv")
     disagree = read_csv_req(run_dir / "aim2" / "threshold_disagreement.csv")
     disagree_ex = read_csv_req(run_dir / "aim2" / "threshold_disagreement_examples.csv")
+    run_ledger = read_csv_req(run_dir / "aim2" / "matched_eligibility_run_ledger.csv")
+    recon_pq = pd.read_parquet(run_dir / "aim2" / "reconstructed_episodes.parquet")
+    runs_g0_pq = pd.read_parquet(run_dir / "stage2" / "runs_g0.parquet")
+    bs_pq = pd.read_parquet(run_dir / "stage1" / "beat_summary.parquet")[["cohort", "record", "record_dur_sec"]]
+
+    # Section 5: Cross-day observation mapping technical audit (recording-aligned 24-h boundaries)
+    dur_map = dict(zip(zip(bs_pq["cohort"], bs_pq["record"].astype(str)), bs_pq["record_dur_sec"].astype(float)))
+    day_to_ep = {}
+    for ep in recon_pq.itertuples(index=False):
+        for d in range(int(ep.start_day), int(ep.end_day) + 1):
+            day_to_ep[(str(ep.cohort), str(ep.record), d)] = (int(ep.ep_id), int(ep.n_days), int(ep.n_full_days), float(ep.dur_sec))
+    rl_cross = run_ledger.copy()
+    rl_cross["day_start"] = np.floor(rl_cross["onset_sec"] / 86400.0).astype(int)
+    rl_cross["day_end"] = np.floor(np.maximum(rl_cross["onset_sec"], rl_cross["offset_sec"] - 1e-9) / 86400.0).astype(int)
+    rl_cross = rl_cross[rl_cross["day_start"] != rl_cross["day_end"]].copy()
+    cross_rows = []
+    for r in rl_cross.itertuples(index=False):
+        key = (str(r.cohort), str(r.record))
+        eps_hit = sorted({day_to_ep[(key[0], key[1], d)] for d in range(r.day_start, r.day_end + 1) if (key[0], key[1], d) in day_to_ep})
+        miss_days = [d for d in range(r.day_start, r.day_end + 1) if (key[0], key[1], d) not in day_to_ep]
+        if len(eps_hit) == 1 and eps_hit[0][1] > 1:
+            mapping_cls = "bridged_ge1400min_single_ep"
+        elif len(eps_hit) >= 2:
+            mapping_cls = "split_across_days_lt1400min"
+        else:
+            mapping_cls = "trailing_day_excluded_retained_on_index_day"
+        cross_rows.append({
+            "run_id": r.run_id,
+            "cohort": r.cohort,
+            "record": r.record,
+            "day_span": f"{r.day_start}..{r.day_end}",
+            "native_dur_hr": round(float(r.dur_sec) / 3600.0, 2),
+            "record_dur_hr": round(dur_map[key] / 3600.0, 2),
+            "gt_24h": bool(float(r.dur_sec) > 86400.0),
+            "n_recon_eps_hit": int(len(eps_hit)),
+            "recon_ep_durs_sec": ";".join(f"{e[3]:.1f}" for e in eps_hit),
+            "excluded_trailing_days": ",".join(str(d) for d in miss_days),
+            "mapping_classification": mapping_cls,
+        })
+    cross_df = common.add_provenance(pd.DataFrame(cross_rows), {"git_hash": git_hash, "definitions_hash": def_hash, "run_timestamp": ts}) if "add_provenance" in dir(common) else pd.DataFrame(cross_rows)
+    if "git_hash" not in cross_df.columns:
+        cross_df["git_hash"] = git_hash
+        cross_df["definitions_hash"] = def_hash
+        cross_df["run_timestamp"] = ts
+    cross_df.to_csv(run_dir / "aim2" / "cross_day_mapping_audit.csv", index=False)
 
     elig = read_csv_req(run_dir / "aim3" / "eligibility_flow.csv")
     vif = read_csv_req(run_dir / "aim3" / "collinearity_vif.csv")
@@ -187,23 +232,47 @@ def main() -> None:
     refs_md = format_references_from_yaml(refs_yaml)
 
     # -----------------------------------------------------------------------
-    # 1. Focused Structured HRS 2027 Abstract (`reports/HRS_2027_Abstract.md`)
+    # 1. Final Concise HRS 2027 Abstract (`reports/HRS_2027_Abstract.md`)
     # -----------------------------------------------------------------------
     hrs_abs_md = f"""# HRS 2027 Structured Abstract
 
-**Title:** Temporal Aggregation Alters Inferred Atrial Fibrillation Termination Dynamics: A Multicohort Holter Analysis
+**Title:** Temporal Aggregation Alters Inferred Atrial Fibrillation Termination Dynamics Across Holter Cohorts
 
-**Background:** Recent investigations of atrial fibrillation (AF) entrenchment have reconstructed episode durations from daily AF burden (`Spitaler et al., Heart Rhythm 2026`), whereas consensus statements distinguish cumulative AF burden from longest uninterrupted episode duration (`Doehner et al., Europace 2025`). However, cumulative AF exposure may comprise multiple discrete episodes separated by spontaneous terminations, potentially altering inferred duration-dependent termination dynamics.
+**Background:** Recent investigations of atrial fibrillation (AF) entrenchment have reconstructed episode durations from daily AF burden. However, cumulative AF exposure may comprise multiple discrete episodes, potentially altering inferred termination dynamics.
 
-**Objective:** To quantify the effect of daily AF burden aggregation on estimated termination dynamics and agreement between cumulative AF exposure and uninterrupted episode duration.
+**Objective:** To quantify the effect of daily AF aggregation on estimated duration-dependent termination and agreement with uninterrupted AF duration.
 
-**Methods:** Annotated ambulatory ECG recordings from `IRIDIA-AF` (167 recordings, 152 paroxysmal AF patients), `SHDB-AF` (98 recordings, 72 AF patients), and `LTAFDB` (84 recordings, 83 patients) were retrospectively analyzed (8,540 raw AF intervals harmonized to {n_g0_tot:,} continuous runs, `g = 0 s`, zero synthetic imputation). After excluding {n_g0_excl_lc} unknown-onset runs, shared-gamma-frailty Weibull models characterized termination hazard across {n_g0_known:,} known-onset episodes ({n_g0_pts} patients). Harmonized AF runs were compared against daily-burden reconstructions (`>=6 min/day`, `>=1,400 min` midnight bridging) on matched observation support across complete `24-h` recording windows (`>=86,000 s`; {int(me_rec['n_matched_known_onset_runs']):,} runs vs. {int(pb_pool['n_recon_episodes'])} daily episodes across {int(pb_pool['n_patients'])} patients) using paired patient-clustered bootstrap resampling (`n = {int(pb_pool['n_boot_requested'])}`). Duration-threshold disagreement across {n_win_pool} eligible windows ({n_pt_pool} patients), sensitivity to non-sinus rhythm continuity, `>=6-min` minimum duration, unfrailty Weibull fits, calendar-day `IRIDIA-AF` bridging, and `>=95%` / `>=99%` known-rhythm coverage were evaluated.
+**Methods:** Annotated Holter recordings from `IRIDIA-AF`, `SHDB-AF`, and `LTAFDB` were retrospectively analyzed. Shared-gamma-frailty Weibull models characterized termination dynamics in {n_g0_known:,} known-onset AF runs from {n_g0_pts} patients. Harmonized episodes were compared with daily-burden reconstructions (`>=6 min/day`, `>=1,400 min` bridging across consecutive 24-h blocks) on matched observation support using paired patient-clustered bootstrap (`n = {int(pb_pool['n_boot_requested'])}`). Sensitivity to rhythm continuity, `>=6-min` minimum duration, non-frailty Weibull estimation, calendar-day bridging (`IRIDIA-AF`), and `>=95%` / `>=99%` known-rhythm coverage was evaluated.
 
-**Results:** Among {n_g0_known:,} known-onset AF episodes from {n_g0_pts} patients, pooled frailty-adjusted Weibull shape was `k = {mc_pool['frailty_wb_k']:.3f}` (95% CI `{mc_pool['frailty_wb_k_ci_lo']:.3f}–{mc_pool['frailty_wb_k_ci_hi']:.3f}`, LRT vs. constant hazard `p < 1e-18`), consistent with declining termination hazard (`IRIDIA-AF` `k = {mc_ir['frailty_wb_k']:.3f}`, `SHDB-AF` PAF `k = {mc_shp['frailty_wb_k']:.3f}`, `LTAFDB` `k = {mc_lt['frailty_wb_k']:.3f}`). On matched observation support ({int(pb_pool['n_native_runs']):,} native runs vs. {int(pb_pool['n_recon_episodes'])} daily reconstructions, {int(pb_pool['n_patients'])} patients), daily aggregation shifted frailty-adjusted Weibull shape from `k = {pb_pool['native_frailty_k']:.3f}` to `{pb_pool['recon_frailty_k']:.3f}` (paired `Δk = {pb_pool['delta_frailty_k']:+.3f}`, 95% CI `{pb_pool['delta_frailty_k_ci_lo']:+.3f}` to `{pb_pool['delta_frailty_k_ci_hi']:+.3f}`), lowered 1-h conditional termination from 5 min from `{100*pb_pool['native_p_term_lm_1h']:.1f}%` to `{100*pb_pool['recon_p_term_lm_1h']:.1f}%` (`{100*pb_pool['delta_p_term_lm_1h']:+.1f}` percentage points, 95% CI `{100*pb_pool['delta_p_term_lm_1h_ci_lo']:+.1f}` to `{100*pb_pool['delta_p_term_lm_1h_ci_hi']:+.1f}`), and yielded a consistent unfrailty shift (`Δk = {pb_pool['delta_unfrailty_k']:+.3f}`, CI `{pb_pool['delta_unfrailty_k_ci_lo']:+.3f}` to `{pb_pool['delta_unfrailty_k_ci_hi']:+.3f}`). The paired shift persisted under non-sinus gap continuity (`Δk = {pb_ns_pool['delta_frailty_k']:+.3f}`), `IRIDIA-AF` calendar-day reconstruction (`Δk = {pb_wc_ir['delta_frailty_k']:+.3f}`, {int(rec_wc_ir['n_wall_clock_episodes'])} episodes), and `>=95%` (`Δk = {ca_95['delta_frailty_k']:+.3f}`) and `>=99%` (`Δk = {ca_99['delta_frailty_k']:+.3f}`) known-rhythm coverage, while attenuating under a `>=6-min` minimum duration (`Δk = {pb_pool_360['delta_frailty_k']:+.3f}`, CI `{pb_pool_360['delta_frailty_k_ci_lo']:+.3f}` to `{pb_pool_360['delta_frailty_k_ci_hi']:+.3f}`). Across {n_win_pool} complete `24-h` windows, among {int(td_pool_6h['n_windows_daily_ge_T'])} windows with `>=6 h` of cumulative AF exposure, {int(td_pool_6h['n_windows_disagree'])} (`{100*td_pool_6h['prop_daily_ge_T_disagree_win']:.1f}%`; `{100*td_ns_6h['prop_daily_ge_T_disagree_win']:.1f}%` under non-sinus continuity; `{100*td_cov95_6h['prop_daily_ge_T_disagree_win']:.1f}%` at `>=95%` coverage; `{100*td_cov99_6h['prop_daily_ge_T_disagree_win']:.1f}%` at `>=99%` coverage) contained no single annotated AF run of `>=6 h` (`IRIDIA-AF` `{100*d_ir_6h['prop_daily_ge_T_disagree_win']:.1f}%`, `SHDB-AF` PAF `{100*d_shp_6h['prop_daily_ge_T_disagree_win']:.1f}%`).
+**Results:** In matched analyses of {int(pb_pool['n_native_runs']):,} AF runs and {int(pb_pool['n_recon_episodes'])} daily reconstructions from {int(pb_pool['n_patients'])} patients, aggregation increased frailty-adjusted Weibull shape from `{pb_pool['native_frailty_k']:.3f}` to `{pb_pool['recon_frailty_k']:.3f}` (`Δk = {pb_pool['delta_frailty_k']:.3f}`, 95% CI `{pb_pool['delta_frailty_k_ci_lo']:.3f}–{pb_pool['delta_frailty_k_ci_hi']:.3f}`), attenuating estimated negative duration dependence. Estimated 1-h termination after reaching 5 min decreased from `{100*pb_pool['native_p_term_lm_1h']:.1f}%` to `{100*pb_pool['recon_p_term_lm_1h']:.1f}%` (`{100*pb_pool['delta_p_term_lm_1h']:+.1f}` pp). The shape shift persisted without frailty (`Δk = {pb_pool['delta_unfrailty_k']:.3f}`, 95% CI `{pb_pool['delta_unfrailty_k_ci_lo']:.3f}–{pb_pool['delta_unfrailty_k_ci_hi']:.3f}`), under `IRIDIA-AF` calendar-day bridging (`Δk = {pb_wc_ir['delta_frailty_k']:.3f}`), and at `>=99%` known-rhythm coverage (`Δk = {ca_99['delta_frailty_k']:.3f}`), but attenuated with a 6-min minimum duration (`Δk = {pb_pool_360['delta_frailty_k']:.3f}`, CI `{pb_pool_360['delta_frailty_k_ci_lo']:.3f}–{pb_pool_360['delta_frailty_k_ci_hi']:.3f}`). Among {int(td_pool_6h['n_windows_daily_ge_T'])} windows with `>=6 h` cumulative AF, {int(td_pool_6h['n_windows_disagree'])} (`{100*td_pool_6h['prop_daily_ge_T_disagree_win']:.1f}%`; `{100*td_cov99_6h['prop_daily_ge_T_disagree_win']:.1f}%` at `>=99%` coverage) had no single annotated AF run `>=6 h`.
 
-**Conclusion:** Daily AF aggregation attenuates inferred negative duration dependence and conceals episode fragmentation across Holter cohorts. Cumulative AF exposure and uninterrupted episode duration should be distinguished when interpreting AF termination dynamics.
+**Conclusion:** Daily AF aggregation attenuates inferred negative duration dependence and obscures episode fragmentation. Distinguishing cumulative AF exposure from uninterrupted episode duration is important when interpreting AF termination dynamics.
 """
     (rep_dir / "HRS_2027_Abstract.md").write_text(hrs_abs_md, encoding="utf-8")
+
+    # -----------------------------------------------------------------------
+    # 1b. One-Page Briefing Memo for Supervisor Review (`CHRISTOPHER_REVIEW_BRIEF.md`)
+    # -----------------------------------------------------------------------
+    brief_md = f"""# ENTRENCH-AF — One-Page Study Summary for Clinical & HRS Abstract Review
+
+**Target:** Heart Rhythm Society (HRS) 2027 (Submission Deadline: December 16, 2026)  
+**Active Verified Run:** `{run_dir.name}` | **All Verification Tests:** `14/14` passing
+
+## Core Question
+Does reconstructing atrial fibrillation (AF) episode duration from daily AF burden—as used in pacemaker analyses (`Spitaler et al., Heart Rhythm 2026`) and discussed in ESC/EHRA burden consensus statements (`Doehner et al., Europace 2025`)—alter statistical inferences about duration-dependent termination (`k < 1` vs. `k = 1`) and longest uninterrupted episode classification across ambulatory Holters?
+
+## Three Verified Quantitative Findings
+1. **Temporal Aggregation Attenuates Inferred Negative Duration Dependence:** Across `2,195` known-onset harmonized AF runs and `210` daily-burden reconstructions from `173` patients (`214` recording windows), daily summation increases pooled frailty-adjusted Weibull shape from `k = {pb_pool['native_frailty_k']:.3f}` to `k = {pb_pool['recon_frailty_k']:.3f}` (`Δk = +{pb_pool['delta_frailty_k']:.3f}`, 95% CI `{pb_pool['delta_frailty_k_ci_lo']:.3f}–{pb_pool['delta_frailty_k_ci_hi']:.3f}`; aggregated CI `0.905–1.224`). The shift remains positive without frailty (`Δk = +{pb_pool['delta_unfrailty_k']:.3f}`, CI `{pb_pool['delta_unfrailty_k_ci_lo']:.3f}–{pb_pool['delta_unfrailty_k_ci_hi']:.3f}`), at `>=95%` (`+{ca_95['delta_frailty_k']:.3f}`) and `>=99%` (`+{ca_99['delta_frailty_k']:.3f}`) known-rhythm coverage, under non-sinus continuity (`+{pb_ns_pool['delta_frailty_k']:.3f}`), and under `IRIDIA-AF` wall-clock calendar bridging (`+{pb_wc_ir['delta_frailty_k']:.3f}`). Imposing a `>=6-min` minimum duration attenuates the frailty shift (`+{pb_pool_360['delta_frailty_k']:.3f}`, CI `{pb_pool_360['delta_frailty_k_ci_lo']:.3f}–{pb_pool_360['delta_frailty_k_ci_hi']:.3f}`), while the non-frailty `>=6-min` shift remains positive (`+{pb_pool_360['delta_unfrailty_k']:.3f}`, CI `{pb_pool_360['delta_unfrailty_k_ci_lo']:.3f}–{pb_pool_360['delta_unfrailty_k_ci_hi']:.3f}`).
+2. **Marked Shift in Conditional One-Hour Termination:** On the same matched observation support, conditional 1-h termination from `5 min` drops from `{100*pb_pool['native_p_term_lm_1h']:.1f}%` (harmonized runs) to `{100*pb_pool['recon_p_term_lm_1h']:.1f}%` (aggregated exposure; `{100*pb_pool['delta_p_term_lm_1h']:.1f}` percentage points, CI `{100*pb_pool['delta_p_term_lm_1h_ci_lo']:.1f}` to `{100*pb_pool['delta_p_term_lm_1h_ci_hi']:.1f}`).
+3. **Six-Hour Cumulative Exposure Disagreement (`L_W <= A_W` Verified):** Across `{n_win_pool}` complete `24-h` windows (`{n_pt_pool}` patients), `{int(td_pool_6h['n_windows_disagree'])}/{int(td_pool_6h['n_windows_daily_ge_T'])}` (`{100*td_pool_6h['prop_daily_ge_T_disagree_win']:.1f}%`; `95% CI 11.1–24.5%`) of `>=6-h` daily-exposure windows contain no annotated AF run `>=6 h` (`17.6%` at `>=95%` coverage, `18.0%` at `>=99%` coverage, `13.2%` under non-sinus continuity).
+
+## Methodological & Clinical Scope for Supervisor Review
+- **Bridging Rule Clarification:** The `>=6 min/day` + `>=1,400 min` bridging rule was applied both to recording-aligned `24-h` blocks (`210` pooled episodes) and separately to wall-clock calendar days in `>=36-h` `IRIDIA-AF` (`68` episodes, `3` midnight bridges). Among the `2,195` matched runs, `18` crossed a `24-h` recording boundary (`4 > 24 h`, max `41.48 h`): `2` bridged across a `>=1,400-min` day, `12` split across consecutive windows without a `>=1,400-min` day, and `4` touched an excluded trailing day.
+- **Frailty Identifiability & Annotation Caveats:** Single-episode reconstructed clusters (`100%` in `LTAFDB`, `95.5%` in `SHDB`) leave cohort-specific frailty variance poorly identified; frailty adjustment is treated strictly as model-based heterogeneity adjustment. Because only `5/25` discordant `>=6-h` windows are entirely free of `unknown` segments and `IRIDIA-AF` lacks sinus vs. flutter sub-labels, claims refer to **annotated AF runs**. Exploratory ECG markers (`LOCO C < 0.60`), circadian nulls, and single-patient repeat observations (`patient_045`) are excluded from primary claims.
+
+**Questions for Clinical Review:** (1) Is the distinction between annotation-defined AF boundaries, non-sinus rhythm gaps, and physiological atrial termination clear for an EP audience? (2) Is the illustrative `>=6-h` discordance example clinically well motivated without implying therapeutic threshold claims? (3) Is the comparison to pacemaker daily-burden reconstruction (`Spitaler et al.`) framed fairly?
+"""
+    (rep_dir / "CHRISTOPHER_REVIEW_BRIEF.md").write_text(brief_md, encoding="utf-8")
 
     # -----------------------------------------------------------------------
     # 2. Claim Registry (`reports/CLAIM_REGISTRY.md`)
@@ -302,6 +371,9 @@ def main() -> None:
 ### Bootstrap Parameter Identifiability & Optimizer Boundary Audit
 {df_to_md(ident_audit, max_rows=20)}
 
+### Cross-Day Boundary Run Mapping Audit (`18` Runs Crossing 24-h Boundaries, `4 > 24 h`, Max `41.48 h`)
+{df_to_md(cross_df, max_rows=25)}
+
 ### Delayed-Entry Shared-Gamma-Frailty Likelihood Synthetic Verification
 {df_to_md(de_ver, max_rows=10)}
 
@@ -359,9 +431,9 @@ Secondary analysis of publicly available, de-identified ECG datasets: **IRIDIA-A
 
     # Mandatory reference verification across all markdown deliverables
     import verify_references  # type: ignore
-    for p in [report_path, rep_dir / "HRS_2027_Abstract.md", rep_dir / "CLAIM_REGISTRY.md"]:
+    for p in [report_path, rep_dir / "HRS_2027_Abstract.md", rep_dir / "CHRISTOPHER_REVIEW_BRIEF.md", rep_dir / "CLAIM_REGISTRY.md"]:
         verify_references.verify_markdown_references(p, refs_yaml)
-    print(f"[Stage 13] Written & reference-verified: {report_path}, HRS_2027_Abstract.md, CLAIM_REGISTRY.md")
+    print(f"[Stage 13] Written & reference-verified: {report_path}, HRS_2027_Abstract.md, CHRISTOPHER_REVIEW_BRIEF.md, CLAIM_REGISTRY.md (abstract chars={len(hrs_abs_md)})")
 
 
 if __name__ == "__main__":

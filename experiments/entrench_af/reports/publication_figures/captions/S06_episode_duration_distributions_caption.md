@@ -1,0 +1,1 @@
+Supplementary Figure S6. Empirical cumulative distribution functions (ECDF, A) and complementary cumulative distribution functions (CCDF on log–log axes, B) comparing matched harmonized annotation-defined runs (n = 2,195) against daily-burden reconstructed episodes (n = 210) across the pooled cohort and individual Holter cohorts.

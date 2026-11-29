@@ -1,0 +1,1 @@
+Supplementary Figure S9. Comparison between recording-aligned 24-h aggregation (136 reconstructed episodes, 101 patients) and wall-clock midnight-aligned calendar-day aggregation (68 reconstructed episodes, 45 patients), restricted strictly to multi-day ≥36-h IRIDIA-AF recordings where complete calendar days exist (not pooled with 24-h SHDB-AF/LTAFDB recordings).

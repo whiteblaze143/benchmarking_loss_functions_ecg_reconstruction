@@ -470,33 +470,33 @@ def plot_hrs_principal_figure(run_dir: Path, fig_dir: Path) -> None:
     ax_a.add_patch(Rectangle((0.0, 1.15), 24.0, 0.44, facecolor="#F3F5F8", edgecolor="#C4CCD6", linewidth=0.9))
     for st, du in frag_blocks:
         ax_a.add_patch(Rectangle((st, 1.17), du, 0.40, facecolor="#D55E00", edgecolor="none", alpha=0.88))
-    ax_a.text(0.1, 1.82, "Fragmented PAF (Rapid Reinitiation)", fontsize=9.1, fontweight="bold", color="#222222")
-    ax_a.text(0.1, 1.65, "Daily A_W = 7.6 h (≥6 h)   |   Max L_W = 0.8 h (<6 h)", fontsize=8.0, color="#A83C00")
+    ax_a.text(0.1, 1.82, "Fragmented PAF (Annotation-Defined Runs)", fontsize=9.3, fontweight="bold", color="#222222")
+    ax_a.text(0.1, 1.65, "Daily exposure = 7.6 h (≥6 h)   |   Longest run = 0.8 h (<6 h)", fontsize=8.2, color="#A83C00")
 
     ax_a.add_patch(Rectangle((0.0, 0.22), 24.0, 0.44, facecolor="#F3F5F8", edgecolor="#C4CCD6", linewidth=0.9))
     ax_a.add_patch(Rectangle((4.0, 0.24), 7.6, 0.40, facecolor="#0072B2", edgecolor="none", alpha=0.88))
-    ax_a.text(0.1, 0.89, "Continuous Sustained Episode", fontsize=9.1, fontweight="bold", color="#222222")
-    ax_a.text(0.1, 0.72, "Daily A_W = 7.6 h (≥6 h)   |   Max L_W = 7.6 h (≥6 h)", fontsize=8.0, color="#00558A")
+    ax_a.text(0.1, 0.89, "Continuous Annotated Episode", fontsize=9.3, fontweight="bold", color="#222222")
+    ax_a.text(0.1, 0.72, "Daily exposure = 7.6 h (≥6 h)   |   Longest run = 7.6 h (≥6 h)", fontsize=8.2, color="#00558A")
 
     ax_a.annotate(
-        "Same daily-burden episode under ≥6 min/day rule\n(conceals 11 spontaneous terminations in top track)",
-        xy=(12.0, 1.04), xytext=(12.0, -0.06), ha="center", va="top", fontsize=7.9,
+        "Collapses 12 discrete AF runs into one reconstructed duration",
+        xy=(12.0, 1.04), xytext=(12.0, -0.06), ha="center", va="top", fontsize=8.1,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF8EB", edgecolor="#D8B365", linewidth=0.9),
     )
     ax_a.set_xlim(-0.3, 24.3)
     ax_a.set_ylim(-0.38, 2.02)
     ax_a.set_xticks([0, 6, 12, 18, 24])
-    ax_a.set_xticklabels(["0 h", "6 h", "12 h", "18 h", "24 h"], fontsize=8.5)
+    ax_a.set_xticklabels(["0 h", "6 h", "12 h", "18 h", "24 h"], fontsize=8.8)
     ax_a.set_yticks([])
     for sp in ("top", "right", "left"):
         ax_a.spines[sp].set_visible(False)
-    ax_a.set_xlabel("24-h Observation Window")
-    ax_a.set_title("A. Cumulative AF Exposure vs. Uninterrupted Run\n(Schematic Example; Not an Actual Recording)", fontsize=9.8)
+    ax_a.set_xlabel("24-h Observation Window", fontsize=9.2)
+    ax_a.set_title("A. Cumulative AF Exposure vs. Longest Run\n(Schematic Example; Not an Actual Recording)", fontsize=10.0)
 
-    # Panel B: Model-Implied Weibull Hazard Shapes & Sensitivity Delta-k
+    # Panel B: Clean Model-Implied Weibull Hazard Shapes (Primary Pair + CI)
     ax_b = axes[1]
     pb_path = run_dir / "aim2" / "paired_aggregation_bootstrap.csv"
-    cov_agg_path = run_dir / "aim2" / "coverage_sensitivity_aggregation.csv"
+    rep_path = run_dir / "aim2" / "paired_bootstrap_replicates.csv"
     if pb_path.exists():
         pb = pd.read_csv(pb_path)
         pool_row = pb[(pb["rhythm_tier"] == "harmonized_annotation") & (pb["frame"] == "recording_24h_windows") & (pb["cohort"] == "POOLED")].iloc[0]
@@ -506,56 +506,44 @@ def plot_hrs_principal_figure(run_dir: Path, fig_dir: Path) -> None:
         dk_lo = float(pool_row["delta_frailty_k_ci_lo"])
         dk_hi = float(pool_row["delta_frailty_k_ci_hi"])
 
-        t_grid = np.geomspace(30.0, 86400.0, 200)
-        ax_b.plot(t_grid, (t_grid / 3600.0) ** (kn - 1.0), color="#0072B2", linewidth=2.4, label=f"Harmonized Native (k = {kn:.3f})")
-        ax_b.plot(t_grid, (t_grid / 3600.0) ** (kr - 1.0), color="#D55E00", linewidth=2.4, linestyle="--", label=f"Daily Aggregation (k = {kr:.3f})")
-        ax_b.axhline(1.0, color="#666666", linestyle=":", linewidth=1.0, label="Constant Hazard Reference (k = 1)")
+        kn_ci_str, kr_ci_str = "", ""
+        if rep_path.exists():
+            rep = pd.read_csv(rep_path)
+            rp = rep[(rep["rhythm_tier"] == "harmonized_annotation") & (rep["frame"] == "recording_24h_windows") & (rep["cohort"] == "POOLED")]
+            if not rp.empty:
+                kn_ci_str = f", 95% CI {rp['native_frailty_k'].quantile(0.025):.3f}–{rp['native_frailty_k'].quantile(0.975):.3f}"
+                kr_ci_str = f", 95% CI {rp['recon_frailty_k'].quantile(0.025):.3f}–{rp['recon_frailty_k'].quantile(0.975):.3f}"
 
-        lines = [
-            f"Pooled Δk = {dk:+.3f} (95% CI {dk_lo:+.3f} to {dk_hi:+.3f})",
-            f"Unfrailty Δk = {float(pool_row['delta_unfrailty_k']):+.3f} ({float(pool_row['delta_unfrailty_k_ci_lo']):+.3f} to {float(pool_row['delta_unfrailty_k_ci_hi']):+.3f})",
-        ]
-        if cov_agg_path.exists():
-            ca = pd.read_csv(cov_agg_path)
-            for cf, clbl in [("cov_ge_95pct", "≥95% coverage"), ("cov_ge_99pct", "≥99% coverage")]:
-                sr = ca[(ca["coverage_filter"] == cf) & (ca["cohort"] == "POOLED")]
-                if not sr.empty:
-                    r0 = sr.iloc[0]
-                    lines.append(f"{clbl}: Δk = {float(r0['delta_frailty_k']):+.3f} ({float(r0['delta_frailty_k_ci_lo']):+.3f} to {float(r0['delta_frailty_k_ci_hi']):+.3f})")
-        for tkey, tlbl in [("continuity_nonsinus_gaps", "Non-sinus gaps"), ("harmonized_annotation_min360s_lt", "≥6-min min dur")]:
-            sr = pb[(pb["rhythm_tier"] == tkey) & (pb["cohort"] == "POOLED")]
-            if not sr.empty:
-                r0 = sr.iloc[0]
-                lines.append(f"{tlbl}: Δk = {float(r0['delta_frailty_k']):+.3f} ({float(r0['delta_frailty_k_ci_lo']):+.3f} to {float(r0['delta_frailty_k_ci_hi']):+.3f})")
-        wc_r = pb[(pb["rhythm_tier"] == "wall_clock_spitaler") & (pb["cohort"] == "IRIDIA")]
-        if not wc_r.empty:
-            r0 = wc_r.iloc[0]
-            lines.append(f"IRIDIA calendar-day: Δk = {float(r0['delta_frailty_k']):+.3f} ({float(r0['delta_frailty_k_ci_lo']):+.3f} to {float(r0['delta_frailty_k_ci_hi']):+.3f})")
+        t_grid = np.geomspace(30.0, 86400.0, 200)
+        ax_b.plot(t_grid, (t_grid / 3600.0) ** (kn - 1.0), color="#0072B2", linewidth=2.6, label=f"Harmonized AF runs (k = {kn:.3f}{kn_ci_str})")
+        ax_b.plot(t_grid, (t_grid / 3600.0) ** (kr - 1.0), color="#D55E00", linewidth=2.6, linestyle="--", label=f"Daily aggregation (k = {kr:.3f}{kr_ci_str})")
+        ax_b.axhline(1.0, color="#666666", linestyle=":", linewidth=1.1, label="Constant hazard reference (k = 1)")
 
         ax_b.text(
-            0.03, 0.04, "\n".join(lines), transform=ax_b.transAxes,
-            fontsize=7.1, va="bottom", ha="left",
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", alpha=0.95),
+            0.04, 0.06,
+            f"Paired Δk = {dk:+.3f}\n(95% CI {dk_lo:+.3f} to {dk_hi:+.3f}; n = {int(pool_row['n_patients'])} pts)",
+            transform=ax_b.transAxes, fontsize=8.6, va="bottom", ha="left", fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.38", facecolor="#F8FAFC", edgecolor="#94A3B8", alpha=0.96),
         )
 
     ax_b.set_xscale("log")
     ax_b.set_yscale("log")
     ax_b.set_xticks([30, 300, 1800, 3600, 21600, 86400])
-    ax_b.set_xticklabels(["30 s", "5 m", "30 m", "1 h", "6 h", "24 h"], fontsize=8.4)
-    ax_b.set_xlabel("Duration Scale (Log)")
-    ax_b.set_ylabel("Model-Implied Normalized Hazard h(t) / h(1 h)")
-    ax_b.set_title("B. Aggregation Changes Duration Dependence\n(Model-Implied Normalized Weibull Shapes)", fontsize=9.8)
-    ax_b.legend(frameon=False, fontsize=7.8, loc="upper right")
+    ax_b.set_xticklabels(["30 s", "5 m", "30 m", "1 h", "6 h", "24 h"], fontsize=8.8)
+    ax_b.set_xlabel("Duration Scale (Log)", fontsize=9.2)
+    ax_b.set_ylabel("Model-Implied Normalized Hazard h(t) / h(1 h)", fontsize=9.2)
+    ax_b.set_title("B. Aggregation Attenuates Negative\nDuration Dependence (Model-Implied Shapes)", fontsize=10.0)
+    ax_b.legend(frameon=False, fontsize=8.0, loc="upper right")
     ax_b.grid(True, which="both", alpha=0.2)
 
-    # Panel C: >=6-h Clinical Threshold Disagreement Across Coverage Tiers
+    # Panel C: >=6-h Clinical Threshold Disagreement (Exact Stratification + Explicit Denominators)
     ax_c = axes[2]
     cov_td_path = run_dir / "aim2" / "coverage_sensitivity_threshold.csv"
     if cov_td_path.exists():
         ctd = pd.read_csv(cov_td_path)
         sub6 = ctd[(ctd["rhythm_tier"] == "harmonized_annotation") & (ctd["threshold_sec"] == 21600)].copy()
         s_order = ["IRIDIA", "SHDB_PAF", "LTAFDB", "POOLED"]
-        s_labels = ["IRIDIA-AF\n(Primary PAF)", "SHDB-AF\n(PAF)", "LTAFDB\n(Supporting)", "Pooled"]
+        s_labels = ["IRIDIA-AF\n(PAF)", "SHDB-AF\n(PAF)", "LTAFDB\n(Supporting)", "Pooled*\n(All AF)"]
         cov_specs = [
             ("all", "All Eligible Windows", "#2B4C7E"),
             ("known_cov_ge_95pct", "≥95% Known Rhythm", "#009E73"),
@@ -573,26 +561,27 @@ def plot_hrs_principal_figure(run_dir: Path, fig_dir: Path) -> None:
             ax_c.errorbar(
                 xpos, np.nan_to_num(vals, nan=0.0),
                 yerr=[np.clip(np.nan_to_num(vals - lo, nan=0.0), 0, None), np.clip(np.nan_to_num(hi - vals, nan=0.0), 0, None)],
-                fmt="none", ecolor="#222222", capsize=2.0, linewidth=0.85,
+                fmt="none", ecolor="#222222", capsize=2.2, linewidth=0.9,
             )
             if cf == "all":
                 for xi, rrow in enumerate(cs.itertuples()):
                     if pd.notna(rrow.prop_daily_ge_T_disagree_win):
                         v_pct = float(rrow.prop_daily_ge_T_disagree_win) * 100.0
                         hi_pct = float(rrow.prop_daily_ge_T_disagree_win_ci_hi) * 100.0 if pd.notna(rrow.prop_daily_ge_T_disagree_win_ci_hi) else v_pct
-                        ax_c.text(xpos[xi], hi_pct + 1.5, f"{v_pct:.1f}%\n({int(rrow.n_windows_disagree)}/{int(rrow.n_windows_daily_ge_T)})", ha="center", va="bottom", fontsize=6.8)
+                        ax_c.text(xpos[xi], hi_pct + 1.4, f"{v_pct:.1f}%\n({int(rrow.n_windows_disagree)}/{int(rrow.n_windows_daily_ge_T)})", ha="center", va="bottom", fontsize=7.6)
         ax_c.set_xticks(x)
-        ax_c.set_xticklabels(s_labels, fontsize=8.2)
+        ax_c.set_xticklabels(s_labels, fontsize=8.4)
         ax_c.set_ylim(0, 52)
-    ax_c.set_xlabel("Cohort")
-    ax_c.set_ylabel("Windows With Daily ≥6 h Lacking ≥6-h Run (%)")
-    ax_c.set_title("C. Clinical Duration-Threshold Disagreement (≥6 h)\n(Verified on ≥95% and ≥99% Known-Rhythm Windows)", fontsize=9.8)
-    ax_c.legend(frameon=False, fontsize=7.6, loc="upper left")
+        ax_c.text(0.98, 0.96, "*Pooled includes non-PAF SHDB (1/3)", transform=ax_c.transAxes, ha="right", va="top", fontsize=7.4, color="#444444")
+    ax_c.set_xlabel("Cohort", fontsize=9.2)
+    ax_c.set_ylabel("Windows With Daily ≥6 h Lacking ≥6-h Run (%)", fontsize=9.2)
+    ax_c.set_title("C. Six-Hour Threshold Discordance\n(All Windows vs. ≥95% and ≥99% Known Rhythm)", fontsize=10.0)
+    ax_c.legend(frameon=False, fontsize=8.0, loc="upper left")
     ax_c.grid(True, axis="y", alpha=0.2)
 
     fig.suptitle(
         "Temporal Aggregation Alters Inferred Atrial Fibrillation Termination Dynamics Across Holter Cohorts",
-        fontsize=11.8, fontweight="bold", y=1.03,
+        fontsize=12.0, fontweight="bold", y=1.03,
     )
     save_fig(fig, fig_dir, "HRS_Principal_Figure")
 
@@ -622,6 +611,7 @@ def consolidate_tables(run_dir: Path, tab_dir: Path) -> None:
         "T2i_coverage_sensitivity_threshold.csv": run_dir / "aim2" / "coverage_sensitivity_threshold.csv",
         "T2j_bootstrap_identifiability_audit.csv": run_dir / "aim2" / "bootstrap_identifiability_audit.csv",
         "T2k_matched_eligibility_run_ledger.csv": run_dir / "aim2" / "matched_eligibility_run_ledger.csv",
+        "T2l_cross_day_mapping_audit.csv": run_dir / "aim2" / "cross_day_mapping_audit.csv",
         "T3_primary_hrs.csv": run_dir / "aim3" / "table3_primary_hrs.csv",
         "T3b_eligibility_flow.csv": run_dir / "aim3" / "eligibility_flow.csv",
         "T3c_within_between_decomposition.csv": run_dir / "aim3" / "within_between_decomposition.csv",

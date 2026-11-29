@@ -1,0 +1,28 @@
+cohort,variable,value,available,numeric_1,numeric_2
+IRIDIA-AF,Annotated recordings / unique patients,167 / 152,True,167.0,152.0
+IRIDIA-AF,"Age (years), median [IQR]",74.0 [65.8–82.0],True,74.0,73.19736842105263
+IRIDIA-AF,"Female sex, n/N (%)",71/152 (46.7%),True,71.0,152.0
+IRIDIA-AF,Clinical AF subtype,PAF (100% inclusion criterion),True,100.0,
+IRIDIA-AF,Holter clinical indication,Unavailable in metadata,False,,
+IRIDIA-AF,Previous AF ablation,Unavailable in metadata,False,,
+IRIDIA-AF,Antiarrhythmic medication,Unavailable in metadata,False,,
+IRIDIA-AF,"Recording duration (h), median [IQR]",24.0 [24.0–48.0],True,23.99972222222222,
+IRIDIA-AF,Sampling frequency (Hz),200 Hz,True,200.0,
+SHDB-AF,Annotated recordings / unique patients,98 / 93,True,98.0,93.0
+SHDB-AF,"Age (years), median [IQR]",69.0 [62.0–75.0],True,69.0,67.88172043010752
+SHDB-AF,"Female sex, n/N (%)",42/93 (45.2%),True,42.0,93.0
+SHDB-AF,Clinical AF subtype (PAF / PerAF / Non-AF),64 / 9 / 20,True,64.0,9.0
+SHDB-AF,Holter clinical indication (Post-abl / Palp / Other),25 / 46 / 22,True,,
+SHDB-AF,"Previous AF ablation, n/N (%)",23/93 (24.7%),True,23.0,93.0
+SHDB-AF,"Antiarrhythmic drug (incl. BB), n/N (%)",38/93 (40.9%),True,38.0,93.0
+SHDB-AF,"Recording duration (h), median [IQR]",24.0 [23.9–24.0],True,24.0,
+SHDB-AF,Sampling frequency (Hz),200 Hz,True,200.0,
+LTAFDB,Annotated recordings / unique patients,84 / 84,True,84.0,84.0
+LTAFDB,Age (years),Unavailable in PhysioNet v1.0.0,False,,
+LTAFDB,Sex,Unavailable in PhysioNet v1.0.0,False,,
+LTAFDB,Clinical AF subtype,PAF/sustained AF history (subtype unspecified),False,,
+LTAFDB,Holter clinical indication,Unavailable,False,,
+LTAFDB,Previous AF ablation,Unavailable,False,,
+LTAFDB,Antiarrhythmic medication,Unavailable,False,,
+LTAFDB,"Recording duration (h), median [IQR]",24.0 [23.8–24.6],True,24.0,
+LTAFDB,Sampling frequency (Hz),128 Hz,True,128.0,

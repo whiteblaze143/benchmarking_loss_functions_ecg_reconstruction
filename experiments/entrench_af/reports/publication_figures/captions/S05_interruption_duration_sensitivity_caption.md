@@ -1,0 +1,1 @@
+Supplementary Figure S5. Sensitivity of harmonized AF run counts (A), median episode duration (B), and unadjusted Weibull shape k (C) to merging short non-AF gaps up to 0, 30, 120, 360, and 2,400 s. *Note that the g = 0 s harmonized reference already incorporates the prespecified <5-beat annotation preprocessing.

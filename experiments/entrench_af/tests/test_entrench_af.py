@@ -544,9 +544,10 @@ def test_10_aim3_clean_refit_and_abstract_honesty() -> None:
     hrs_text = hrs_path.read_text(encoding="utf-8")
     assert "Background:" in hrs_text and "Objective:" in hrs_text and "Methods:" in hrs_text and "Results:" in hrs_text and "Conclusion:" in hrs_text
     assert "consistent discrimination across" not in hrs_text.lower()
-    assert "Spitaler" in hrs_text and "Doehner" in hrs_text and "Temporal Aggregation Alters" in hrs_text
+    assert "attenuates" in hrs_text.lower() and "annotated AF run" in hrs_text and "Temporal Aggregation Alters" in hrs_text
+    assert len(hrs_text) <= 2250, f"Focused HRS abstract too long ({len(hrs_text)} chars)"
     claim_text = claim_path.read_text(encoding="utf-8")
-    assert "Established" in claim_text and "Exploratory" in claim_text and "Unresolved Limitations" in claim_text and "Wineinger" in claim_text
+    assert "Established" in claim_text and "Exploratory" in claim_text and "Unresolved Limitations" in claim_text and "Wineinger" in claim_text and "Spitaler" in claim_text
     print(f"\n[Test 10] Aim 3 clean refit (n_events={prim[n_ev_col].iloc[0]}), monotone flow, & HRS abstract verified")
 
 
@@ -802,7 +803,12 @@ def test_14_reproducibility_freeze_and_v2_audit() -> None:
     lt_row = b_id[(b_id["rhythm_tier"] == "harmonized_annotation") & (b_id["cohort"] == "LTAFDB")].iloc[0]
     assert lt_row["mean_eps_per_patient_recon"] <= 1.05 and not bool(lt_row["frailty_identifiable"])
 
-    # 5. Reproducibility freeze archive verification (if exported)
+    # 5. Cross-day mapping audit (18 runs crossing recording-aligned 24-h boundaries, 4 > 24h)
+    cdm = pd.read_csv(_require_path(run_dir / "aim2" / "cross_day_mapping_audit.csv", "cross_day_mapping_audit.csv"))
+    assert len(cdm) == 18 and int(cdm["gt_24h"].sum()) == 4
+    assert _require_path(ROOT / "reports" / "CHRISTOPHER_REVIEW_BRIEF.md", "CHRISTOPHER_REVIEW_BRIEF.md").exists()
+
+    # 6. Reproducibility freeze archive verification (if exported)
     freeze_dir = RESULTS_DIR / f"reproducibility_freeze_{run_dir.name}"
     if freeze_dir.exists():
         for req in [
@@ -811,8 +817,10 @@ def test_14_reproducibility_freeze_and_v2_audit() -> None:
             freeze_dir / "seeds_and_hashes.json",
             freeze_dir / "input_dataset_checksums.sha256",
             freeze_dir / "deliverables" / "HRS_2027_Abstract.md",
+            freeze_dir / "deliverables" / "CHRISTOPHER_REVIEW_BRIEF.md",
             freeze_dir / "deliverables" / "HRS_Principal_Figure.png",
             freeze_dir / "deliverables" / "artifacts" / "paired_bootstrap_replicates.csv",
+            freeze_dir / "deliverables" / "artifacts" / "cross_day_mapping_audit.csv",
         ]:
             assert req.exists(), f"Freeze artifact missing: {req}"
 

@@ -1,7 +1,7 @@
 # ENTRENCH-AF Claim Registry
 
 **Run Directory:** `/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstruction/experiments/entrench_af/results/run_20261128T042010Z_cc84d8b0`  
-**Generated:** `2026-11-28T04:30:41Z` | **Git:** `cc84d8b0` | **Definitions:** `6cc57e3a858b7b5f00277abb3ca0299bf8febcb84fc247192e9169ec5c8575a3`
+**Generated:** `2026-11-28T05:36:11Z` | **Git:** `a8c7df29` | **Definitions:** `6cc57e3a858b7b5f00277abb3ca0299bf8febcb84fc247192e9169ec5c8575a3`
 
 ## A. Established Findings (Verified Directly in Current Run)
 1. **100% Run Reconciliation & No Synthetic Fallbacks:** All `8,540` canonical `v5` AF intervals reconcile to `4,425` harmonized `g = 0 s` runs (`388` IRIDIA, `751` SHDB, `3,286` LTAFDB; zero balance error), with synthetic beat imputation removed (`IRIDIA n_beats = NA`, `beat_source = unavailable_iridia`) and uncovered segments fixed to `unknown`. Post-hoc cohort hierarchy (`IRIDIA-AF` primary PAF, `SHDB-AF` stratified, `LTAFDB` supporting) is disclosed explicitly.

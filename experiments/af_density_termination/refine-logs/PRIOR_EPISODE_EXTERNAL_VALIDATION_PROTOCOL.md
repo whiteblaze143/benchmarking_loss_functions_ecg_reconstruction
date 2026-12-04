@@ -1,0 +1,7 @@
+# Locked external test of prior episode duration
+
+The [model lock](PRIOR_EPISODE_EXTERNAL_MODEL_LOCK.json) contains the three development fits, feature names, and input hashes. The primary comparison adds log duration of the most recent completed prior run to the history model with an availability flag. The secondary comparison adds density to that model. Apply the [same feature timing and outcome definition](EXPERIMENT_PLAN.md) without coefficient refits or calibration adjustments on the test cohort. Estimate the test cohort's censoring weights for scoring and resample its patients for paired confidence intervals. Report eligibility, censoring, Brier score, absolute risks and AUC, regardless of the result.
+
+Select the external cohort before inspecting model performance. Verify patient and recording independence, permission for secondary analysis, continuity of rhythm coverage, and agreement of annotation definitions. Document the known-onset population, six-hour eligibility and counts for both outcomes at one hour. The 25 ten-hour records in the public MIT-BIH AF database make it a candidate for a feasibility check. Its effective sample after eligibility could be substantially smaller, and independence from development data has not been established here. [PhysioNet MIT-BIH Atrial Fibrillation Database](https://www.physionet.org/content/afdb/1.0.0/)
+
+The lock establishes the model for external evaluation. No new cohort was scored.

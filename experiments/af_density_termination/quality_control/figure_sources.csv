@@ -1,6 +1,6 @@
 figure,source
 understanding_af_density,tables/density_definition_example_runs.csv and tables/density_definition_envelopes.csv
-six_hour_rhythm_atlas,tables/atlas_sources.csv and tables/canonical_rhythm_intervals.parquet
+six_hour_rhythm_atlas,tables/atlas_sources.csv and frozen stage2/runs_g0.parquet
 burden_and_density,tables/window_density_metrics.parquet
 density_distributions,tables/window_density_metrics.parquet
 density_episode_architecture,tables/window_density_metrics.parquet
@@ -15,3 +15,4 @@ density_annotation_agreement,tables/density_annotation_sensitivity.csv
 recurrence_after_offset,tables/recurrence.parquet
 landmark_by_burden,tables/landmark_burden_stratified.csv
 external_calibration_by_horizon,tables/external_calibration_by_risk_group.csv
+ambulatory_summary,tables/termination_survival_models.csv and tables/onset_patient_influence.csv and tables/external_refit_bootstrap_one_hour.csv

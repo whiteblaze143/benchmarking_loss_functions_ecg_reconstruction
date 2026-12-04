@@ -3,6 +3,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.integrate import trapezoid
 import statsmodels.formula.api as smf
 from statsmodels.genmod.families import Binomial
 
@@ -130,7 +131,7 @@ if __name__=="__main__":
     for (cohort,model),group in result[result.horizon_sec.isin(common_horizons)].groupby(["cohort","model"]):
         group=group.sort_values("horizon_sec")
         if np.array_equal(group.horizon_sec.to_numpy(),common_horizons) and group.brier_ipcw.notna().all():
-            score=np.trapezoid(group.brier_ipcw,common_horizons)/(common_horizons[-1]-common_horizons[0])
+            score=trapezoid(group.brier_ipcw,common_horizons)/(common_horizons[-1]-common_horizons[0])
             integrated.append(dict(cohort=cohort,model=model,start_sec=common_horizons[0],
                                    end_sec=common_horizons[-1],grid_points=len(common_horizons),
                                    integrated_brier_grid_ipcw=score))

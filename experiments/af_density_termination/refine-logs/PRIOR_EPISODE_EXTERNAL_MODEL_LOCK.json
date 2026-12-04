@@ -1,0 +1,67 @@
+{
+  "horizon_seconds": 3600,
+  "eligible_episodes": 3055,
+  "patients": 134,
+  "fit_cohorts": [
+    "IRIDIA",
+    "LTAFDB",
+    "SHDB"
+  ],
+  "input_sha256": {
+    "onset.parquet": "ad94a5fda7fc36acff1b3a4bd3eb5bb987d5b501b507e8b5290afcc6a92d3b7b",
+    "runs_g0.parquet": "922242f60fd745d6f5ddeb1fd7df241eefb401e1aa880bbfd9fe0cf55c988700"
+  },
+  "models": {
+    "availability": {
+      "predictors": [
+        "burden",
+        "log_runs",
+        "log_recency",
+        "prior_available"
+      ],
+      "coefficients": {
+        "const": 0.6648382330157655,
+        "burden": -1.6901723611898407,
+        "log_runs": 1.1316444045012126,
+        "log_recency": -0.06194672808522187,
+        "prior_available": 0.5075769375045217
+      }
+    },
+    "last_duration": {
+      "predictors": [
+        "burden",
+        "log_runs",
+        "log_recency",
+        "prior_available",
+        "log_last_duration"
+      ],
+      "coefficients": {
+        "const": -0.11525158093889382,
+        "burden": -0.6301158602580949,
+        "log_runs": 0.8123784094450215,
+        "log_recency": -0.01815722036647486,
+        "prior_available": 3.3091968943989487,
+        "log_last_duration": -0.38475111117014965
+      }
+    },
+    "last_duration_density": {
+      "predictors": [
+        "burden",
+        "log_runs",
+        "log_recency",
+        "prior_available",
+        "log_last_duration",
+        "density"
+      ],
+      "coefficients": {
+        "const": -1.6055375358177764,
+        "burden": -0.433062670660438,
+        "log_runs": 0.9597863534786514,
+        "log_recency": -0.00969691147898318,
+        "prior_available": 3.313650267879663,
+        "log_last_duration": -0.3667649763883365,
+        "density": 1.2001158086226182
+      }
+    }
+  }
+}

@@ -20,6 +20,9 @@ def dl_file(url, dst):
                     if not chunk:
                         break
                     f.write(chunk)
+                expected = r.headers.get("Content-Length")
+                if f.tell() == 0 or (expected is not None and f.tell() != int(expected)):
+                    raise IOError(f"Incomplete transfer for {url}")
             os.replace(tmp, dst)
             return "downloaded", os.path.getsize(dst)
         except urllib.error.HTTPError as e:

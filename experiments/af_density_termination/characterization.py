@@ -4,12 +4,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+plt.rcParams.update({"pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False})
 
 from run_all import FROZEN
 
 root = Path(__file__).resolve().parent
 windows = pd.read_parquet(root/"tables/window.parquet")
-rhythm = pd.read_parquet(FROZEN/"stage1/rhythm_intervals.parquet")
+runs = pd.read_parquet(FROZEN/"stage2/runs_g0.parquet")
 d = windows[(windows.hours==6) & (windows.status=="defined")].copy()
 d["burden_band"] = pd.cut(d.burden,[0,.05,.2,.5,.8,.95,1])
 d["density_band"] = np.where(d.density>=.99,"At least 0.99","Below 0.99")
@@ -49,19 +50,20 @@ for (cohort,band), g in d.groupby(["cohort","burden_band"],observed=True):
 atlas=pd.DataFrame(atlas)
 atlas.to_csv(root/"tables/atlas_sources.csv",index=False)
 fig,axes=plt.subplots(len(atlas),1,figsize=(8, .55*len(atlas)+.75),sharex=True)
-colors={"AF":"#163d60","nonAF":"#d9e0e4","unknown":"#ae583b"}
+
 for i,(ax,row) in enumerate(zip(np.atleast_1d(axes),atlas.itertuples()),1):
-    rr=rhythm[(rhythm.cohort==row.cohort)&(rhythm.record==row.record)]
+    rr=runs[(runs.cohort==row.cohort)&(runs.record==row.record)]
+    ax.broken_barh([(0,6)],(0,.6),color="#e6e9ed",linewidth=0)
     for x in rr.itertuples():
-        a,b=max(x.start_sec,row.start),min(x.end_sec,row.end)
+        a,b=max(x.onset_sec,row.start),min(x.offset_sec,row.end)
         if b>a:
             ax.broken_barh([((a-row.start)/3600,(b-a)/3600)],(0,.6),
-                         color=colors.get(x.rhythm,"#d9e0e4"),linewidth=0)
+                         color="#163d60",linewidth=0)
     ax.set_title(f"{i}. {row.cohort}   Burden {row.burden:.2%}   Density {row.density:.3f}   "
                  f"{row.runs} runs   Longest {row.longest_sec/60:.1f} min",loc="left",fontsize=9)
     ax.set(yticks=[],ylim=(0,.7),xlim=(0,6))
     ax.spines[:].set_visible(False)
-axes[-1].set_xlabel("Hours in window (navy = annotated AF)")
+axes[-1].set_xlabel("Hours in window (navy = harmonized AF)")
 fig.tight_layout()
 for ext in ("pdf","svg","png"):
     fig.savefig(root/"figures"/f"six_hour_rhythm_atlas.{ext}",dpi=600)

@@ -9,8 +9,8 @@ HDR_CACHE = f"{BASE}/work/expansion_headers"
 os.makedirs(HDR_CACHE, exist_ok=True)
 
 coh = pd.read_csv(f"{BASE}/tables/mimic3_expansion_1132_cohort.csv")
-# Check how many primary patients have >= 1 cumulative hour (>= 120 30s-segments) of BOTH AF and non-AF
-coh["ge_1h_both"] = (coh["af_segments"] >= 120) & (coh["nonaf_segments"] >= 120)
+# Check how many primary patients have >= 1 cumulative hour of BOTH AF and non-AF
+coh["ge_1h_both"] = (coh["af_labeled_s"] >= 3600) & (coh["nonaf_labeled_s"] >= 3600)
 print("Primary (834) with >=1h both AF & non-AF:", int(coh[(coh["priority_tier"]=="Primary_834") & coh["ge_1h_both"]].shape[0]))
 print("Independent Primary (825) with >=1h both AF & non-AF:", int(coh[(coh["priority_tier"]=="Primary_834") & (~coh["in_bashar_45_validation"]) & coh["ge_1h_both"]].shape[0]))
 
@@ -37,6 +37,32 @@ def fetch_text(url):
             time.sleep(0.5 * (i + 1))
     return None
 
+ECG_LEADS = {"II", "V", "I", "III", "AVR", "AVL", "AVF", "MCL1", "ECG"}
+
+
+def constituent_ecg_samples(entries, read_header, fs):
+    total = longest = current = missing = 0
+    for name, samples in entries:
+        if not samples:
+            continue
+        header = None if name == "~" else read_header(name + ".hea")
+        if header is None:
+            current = 0
+            missing += name != "~"
+            continue
+        lines = [line.split() for line in header.splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        if float(lines[0][2]) != fs or int(lines[0][3]) != samples:
+            raise ValueError(f"Constituent clock disagrees with master: {name}")
+        if ECG_LEADS.intersection(line[-1] for line in lines[1:1 + int(lines[0][1])]):
+            current += samples
+            total += samples
+            longest = max(longest, current)
+        else:
+            current = 0
+    return total, longest, missing
+
+
 def audit_expansion_subject(sid):
     sid = int(sid)
     p_dir = f"p{sid:06d}"
@@ -44,7 +70,10 @@ def audit_expansion_subject(sid):
     cpath = f"{HDR_CACHE}/{p_dir}.json"
     if os.path.exists(cpath):
         try:
-            return json.load(open(cpath))
+            cached = json.load(open(cpath))
+            if cached["found"] and all("longest_ecg_h" in r and not r["missing_segment_headers"]
+                                       for r in cached["records"]):
+                return cached
         except Exception:
             pass
 
@@ -80,8 +109,8 @@ def audit_expansion_subject(sid):
         if not lines: continue
         hdr0 = lines[0].split()
         is_multi = "/" in hdr0[0]
-        fs = float(hdr0[2]) if len(hdr0) > 2 else 125.0
-        nsamp = int(hdr0[3]) if len(hdr0) > 3 else 0
+        fs = float(hdr0[2])
+        nsamp = int(hdr0[3])
         dur_h = (nsamp / fs / 3600.0) if fs > 0 else 0.0
         null_samp = 0
         seg_bytes = 0
@@ -112,11 +141,38 @@ def audit_expansion_subject(sid):
             has_ppg_layout = "PLETH" in chs
             seg_bytes = dat_sizes.get(m_fn[:-4] + ".dat", 0)
 
+        if is_multi:
+            entries = [(name, int(samples)) for name, samples, *_ in (line.split() for line in lines[1:])]
+            if sum(samples for _, samples in entries) != nsamp:
+                print(f"Excluded master with inconsistent constituent lengths: {m_fn}", flush=True)
+                continue
+            local = f"/data/mithunmanivannan/datasets/mimic3wdb_pilot50/{p_dir[:3]}/{p_dir}"
+
+            def read_segment_header(filename):
+                path = os.path.join(local, filename)
+                if os.path.isfile(path):
+                    with open(path) as stream:
+                        return stream.read()
+                return fetch_text(base_url + filename)
+
+            try:
+                ecg_samples, longest_ecg_samples, missing_headers = constituent_ecg_samples(
+                    entries, read_segment_header, fs)
+            except ValueError as exc:
+                print(f"Excluded master {m_fn}: {exc}", flush=True)
+                continue
+        else:
+            ecg_samples = longest_ecg_samples = nsamp if has_ecg_layout else 0
+            missing_headers = 0
+
         nonnull_h = dur_h - (null_samp / fs / 3600.0 if fs > 0 else 0.0)
         rec_list.append({
             "wf_filename": m_fn[:-4], "duration_h": dur_h, "nonnull_h": nonnull_h,
             "null_h": dur_h - nonnull_h, "has_ecg_layout": has_ecg_layout,
             "has_abp_layout": has_abp_layout, "has_ppg_layout": has_ppg_layout,
+            "ecg_h": ecg_samples / fs / 3600,
+            "longest_ecg_h": longest_ecg_samples / fs / 3600,
+            "missing_segment_headers": missing_headers,
             "est_bytes": seg_bytes
         })
 
@@ -149,6 +205,7 @@ pt_agg = hrdf.groupby("subject_id").agg(
     total_dur_h=("duration_h", "sum"),
     total_nonnull_h=("nonnull_h", "sum"),
     max_record_nonnull_h=("nonnull_h", "max"),
+    max_continuous_ecg_h=("longest_ecg_h", "max"),
     any_ecg=("has_ecg_layout", "any"),
     any_abp=("has_abp_layout", "any"),
     est_gb=("est_bytes", lambda s: s.sum() / (1024**3)),
@@ -160,7 +217,7 @@ m.to_csv(f"{BASE}/tables/expansion_1132_header_audit_summary.csv", index=False)
 ind_prim = m[(m["priority_tier"] == "Primary_834") & (~m["in_bashar_45_validation"]) & (m["any_ecg"].fillna(False))]
 print("\n=== STAGE 3 HEADER-ONLY EXPANSION AUDIT (Independent Primary 825 with ECG) ===")
 for h in [6, 12, 24, 48, 72, 168]:
-    n_all = int((ind_prim["max_record_nonnull_h"] >= h).sum())
-    n_302 = int(((ind_prim["max_record_nonnull_h"] >= h) & ind_prim["ge_1h_both"]).sum())
-    print(f"  Max record >= {h:3d} h: {n_all} ind. primary pts | {n_302} with >=1h AF & non-AF chart labels")
+    n_all = int((ind_prim["max_continuous_ecg_h"] >= h).sum())
+    n_302 = int(((ind_prim["max_continuous_ecg_h"] >= h) & ind_prim["ge_1h_both"]).sum())
+    print(f"  Continuous ECG >= {h:3d} h: {n_all} ind. primary pts | {n_302} with >=1h AF & non-AF chart labels")
 print(f"Total est storage for all {len(ind_prim)} ind. primary ECG pts: {ind_prim['est_gb'].sum():.1f} GB")

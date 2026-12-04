@@ -1,3 +1,4 @@
+from waveform_blocks import continuous_ecg
 import os, sys, json, time, glob, warnings
 warnings.filterwarnings("ignore")
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
@@ -59,7 +60,8 @@ def run_record(rec_row, seg_df, models):
     wf_pdir = rec_row.wf_pdir
     rel_dir = f"{wf_pdir[:3]}/{wf_pdir}"
     out_pq = f"{PRED_DIR}/{wf}.parquet"
-    if os.path.exists(out_pq):
+    if (os.path.exists(out_pq) and os.path.getmtime(out_pq) >
+                max(os.path.getmtime(__file__), os.path.getmtime(continuous_ecg.__code__.co_filename))):
         return "cached"
 
     # Verify all non-null, non-layout segments exist locally on disk before processing
@@ -82,28 +84,18 @@ def run_record(rec_row, seg_df, models):
     if cur_block:
         blocks.append(cur_block)
 
-    all_preds = []
-    for b_idx, blk in enumerate(blocks):
-        # Load and concatenate segments within one contiguous block
-        sigs = []
-        leads = set()
-        fs = rec_row.fs
-        b_start_sec = blk[0].start_sec
-        for s in blk:
-            try:
+    def segments():
+        for blk in blocks:
+            for s in blk:
                 r = wfdb.rdrecord(f"{DATA_ROOT}/{rel_dir}/{s.seg_name}")
-            except Exception as e:
-                break
-            c_idx, ch_name = pick_ecg_channel(r.sig_name)
-            if c_idx is None:
-                break
-            leads.add(ch_name)
-            x = r.p_signal[:, c_idx].astype(np.float32)
-            sigs.append(x)
-        if not sigs:
-            continue
-        sig = np.concatenate(sigs)
-        lead_str = "+".join(sorted(leads))
+                c_idx, channel = pick_ecg_channel(r.sig_name)
+                if c_idx is None:
+                    raise ValueError(f"Missing ECG in {wf}/{s.seg_name}")
+                yield s.start_sec, s.end_sec, channel, r.p_signal[:, c_idx].astype(np.float32), r.fs
+
+    all_preds = []
+    fs = rec_row.fs
+    for b_idx, (b_start_sec, lead_str, sig) in enumerate(continuous_ecg(segments(), fs)):
         n_samp = len(sig)
 
         # 1) ECGFounder 10s grid (10s * 125Hz = 1250 samples)
@@ -239,9 +231,10 @@ def run_record(rec_row, seg_df, models):
                                 })
 
     if all_preds:
-        pd.DataFrame(all_preds).to_parquet(out_pq, index=False)
+        pd.DataFrame(all_preds).to_parquet(str(out_pq) + ".tmp", index=False)
     else:
-        pd.DataFrame(columns=["wf_filename","subject_id","block_idx","detector","lead","start_sec","end_sec","usable","proba","pred"]).to_parquet(out_pq, index=False)
+        pd.DataFrame(columns=["wf_filename","subject_id","block_idx","detector","lead","start_sec","end_sec","usable","proba","pred"]).to_parquet(str(out_pq) + ".tmp", index=False)
+    os.replace(str(out_pq) + ".tmp", out_pq)
     return f"ok:{len(all_preds)}"
 
 if __name__ == "__main__":

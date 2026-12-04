@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+plt.rcParams.update({"pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False})
 
 from run_all import FROZEN, HOUR
 
@@ -48,11 +49,12 @@ for i, (row, color) in enumerate(zip(pair.itertuples(), ["#9e452a", "#154766"]),
 timeline.set(xlim=(0,6),yticks=[1,2],yticklabels=["Example 1","Example 2"],xlabel="Hours into window")
 cumulative.set(xlim=(0,6),xlabel="Hours into window",ylabel="Cumulative AF (min)")
 cumulative.legend(frameon=False,fontsize=8)
-envelope.plot([0,1],[0,1],color=".55",ls="--",label="Reference F(p) = p")
+envelope.plot([0,1],[0,1],color=".55",ls="--",label="Uniform-distribution reference")
 envelope.set(xlim=(0,1),ylim=(0,1),xlabel="Fraction of observed AF time, p",
              ylabel="Shortest span / window length")
 envelope.legend(frameon=False,fontsize=8)
-for ax in (timeline,cumulative,envelope):
+for ax, label in zip((timeline,cumulative,envelope), "ABC"):
+    ax.set_title(label,loc="left",fontweight="bold")
     ax.spines[["top","right"]].set_visible(False)
 fig.tight_layout()
 for ext in ("pdf","svg","png"):

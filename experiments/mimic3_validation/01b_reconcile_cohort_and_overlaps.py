@@ -1,4 +1,5 @@
 import os, datetime
+import wfdb
 import pandas as pd
 import numpy as np
 
@@ -23,21 +24,11 @@ for row in df.itertuples(index=False):
     is_multi = "/" in hdr0[0]
     fs = float(hdr0[2])
     nsamp = int(hdr0[3])
-    btime = hdr0[4] if len(hdr0) > 4 else None
-    bdate = hdr0[5] if len(hdr0) > 5 else None
-    start_dt = None
-    if btime and bdate:
-        try:
-            start_dt = datetime.datetime.strptime(f"{bdate} {btime.split('.')[0]}", "%d/%m/%Y %H:%M:%S")
-        except Exception:
-            pass
-    # Also parse from wf_filename: pXXXXXX-YYYY-MM-DD-HH-MM
+    start_dt = wfdb.rdheader(m_hea.removesuffix(".hea")).base_datetime
+    clock_source = "header"
     if start_dt is None:
-        m_dt = "-".join(wf.split("-")[1:])
-        try:
-            start_dt = datetime.datetime.strptime(m_dt, "%Y-%m-%d-%H-%M")
-        except Exception:
-            pass
+        start_dt = datetime.datetime.strptime("-".join(wf.split("-")[1:]), "%Y-%m-%d-%H-%M")
+        clock_source = "filename_minute"
 
     dur_s = nsamp / fs
     end_dt = start_dt + datetime.timedelta(seconds=dur_s) if start_dt else None
@@ -116,7 +107,7 @@ for row in df.itertuples(index=False):
         "af_status": row.af_status, "slot": row.slot, "wf_filename": wf, "found": True,
         "fs": fs, "total_samples": nsamp, "header_duration_h": dur_s / 3600.0,
         "workbook_duration_h": row.total_sec / 3600.0 if pd.notna(row.total_sec) else None,
-        "start_dt": start_dt, "end_dt": end_dt,
+        "start_dt": start_dt, "end_dt": end_dt, "clock_source": clock_source,
         "has_af_ann": has_ann, "onset_sec": ons, "offset_sec": off,
         "ann_touches_start": touches_start, "ann_touches_end": touches_end,
         "n_segments": n_segs, "null_segments": null_segs, "null_hours": null_samp / fs / 3600.0,

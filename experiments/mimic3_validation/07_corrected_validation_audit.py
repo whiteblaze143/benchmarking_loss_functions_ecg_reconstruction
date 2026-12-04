@@ -65,7 +65,7 @@ def decode_strict_within_usable(df_det, strategy="raw"):
         return [], []
     # Identify contiguous usable sub-blocks (tolerance 1.0s between consecutive usable windows in same block_idx)
     u = df_det[df_det["usable"]].sort_values(["block_idx", "start_sec"])
-    usable_ivs = merge_intervals([(float(r.start_sec), float(r.end_sec)) for r in u.itertuples(index=False)], gap_tol=1.0)
+    usable_ivs = merge_intervals([(float(r.start_sec), float(r.end_sec)) for r in u.itertuples(index=False)], gap_tol=0.0)
     # Positive windows grouped per usable sub-block
     pos = u[u["pred"] == 1]
     pos_ivs = [(float(r.start_sec), float(r.end_sec)) for r in pos.itertuples(index=False)]
@@ -103,27 +103,31 @@ def patient_bootstrap_ci(vals, weights=None, n_boot=1000, seed=42):
 
 def run_audit():
     rdf = pd.read_csv(f"{TAB}/bashar_45_records_reconciled.csv")
+    mismatched_subjects = rdf.loc[rdf["id_mismatch"].fillna(False), "subject_id"]
     # Exclude mismatched workbook subject 87275
-    rdf_clean = rdf[rdf["subject_id"] != 87275].copy()
+    rdf_clean = rdf[rdf["found"] & ~rdf["subject_id"].isin(mismatched_subjects)].copy()
     print(f"Clean cohort (excluding mismatched 87275): {rdf_clean['subject_id'].nunique()} patients ({rdf_clean[rdf_clean['af_status']==1]['subject_id'].nunique()} AF+, {rdf_clean[rdf_clean['af_status']==0]['subject_id'].nunique()} AF-)")
 
-    # Build deduplicated physical time mask per record relative to record start:
-    # Only subject 68956 overlaps: slot 2 (16-10) overlaps slot 1 (16-05) for first 24.2175 h (87183 s)
+    # Assign each overlap to the earliest recording on the absolute patient clock.
     dedup_keep = {}
-    for r in rdf_clean.itertuples(index=False):
-        dur_s = r.header_duration_h * 3600.0
-        if r.wf_filename == "p068956-2107-04-21-16-10":
-            # Keep only portion after slot 1 ends: 16:05:16 + 24.2975h - 16:10:04 = 87183 s
-            dedup_keep[r.wf_filename] = [(87183.0, dur_s)]
-        else:
-            dedup_keep[r.wf_filename] = [(0.0, dur_s)]
+    for _, records in rdf_clean.groupby("subject_id"):
+        if records[["start_dt", "end_dt"]].isna().any().any():
+            raise ValueError("A validation recording has no absolute clock")
+        union_end = None
+        records = records.assign(start_dt=pd.to_datetime(records["start_dt"]),
+                                 end_dt=pd.to_datetime(records["end_dt"]))
+        for r in records.sort_values(["start_dt", "wf_filename"]).itertuples(index=False):
+            stop = (r.end_dt - r.start_dt).total_seconds()
+            start = max(0.0, (union_end - r.start_dt).total_seconds()) if union_end is not None else 0.0
+            dedup_keep[r.wf_filename] = [(start, stop)] if start < stop else []
+            union_end = max(union_end, r.end_dt) if union_end is not None else r.end_dt
 
     union_clean_h = sum(sum(b - a for a, b in v) for v in dedup_keep.values()) / 3600.0
     print(f"Deduplicated physical recording union (excl. 87275): {union_clean_h:.2f} h")
 
     pqs = sorted(glob.glob(f"{PRED_DIR}/*.parquet"))
     preds = pd.concat([pd.read_parquet(p) for p in pqs], ignore_index=True)
-    preds = preds[preds["subject_id"] != 87275].copy()
+    preds = preds[preds["wf_filename"].isin(dedup_keep)].copy()
     detectors = sorted(preds["detector"].unique())
 
     # Precompute usable_ivs and decoded intervals per (detector, strategy, wf) clipped to dedup_keep
@@ -186,8 +190,7 @@ def run_audit():
                         # Any gap between consecutive tp_ivs: is it inside u_ann (predicted non-AF) or contains missing/unusable time?
                         for k in range(len(tp_ivs) - 1):
                             g0, g1 = tp_ivs[k][1], tp_ivs[k + 1][0]
-                            cov_g = overlap_sec([(g0, g1)], u_ann)
-                            if cov_g >= (g1 - g0) - 1.0:
+                            if any(a <= g0 and g1 <= b for a, b in u_ann):
                                 st["int_pred_nonaf"] += 1
                             else:
                                 st["int_gap"] += 1
@@ -203,13 +206,13 @@ def run_audit():
                                     best_ov = ov
                                     best_ep = (a, b)
                             if not r.ann_touches_start:
-                                if best_ep is not None:
+                                if best_ep is not None and any(a < best_ep[0] < b for a, b in u_mask):
                                     err = best_ep[0] - r.onset_sec
                                     timing_rows.append({"detector": det, "strategy": strat, "subject_id": sid, "wf_filename": wf, "boundary": "onset", "matched": True, "signed_err_s": err, "abs_err_s": abs(err)})
                                 else:
                                     timing_rows.append({"detector": det, "strategy": strat, "subject_id": sid, "wf_filename": wf, "boundary": "onset", "matched": False, "signed_err_s": np.nan, "abs_err_s": np.nan})
                             if not r.ann_touches_end:
-                                if best_ep is not None:
+                                if best_ep is not None and any(a < best_ep[1] < b for a, b in u_mask):
                                     err = best_ep[1] - r.offset_sec
                                     timing_rows.append({"detector": det, "strategy": strat, "subject_id": sid, "wf_filename": wf, "boundary": "offset", "matched": True, "signed_err_s": err, "abs_err_s": abs(err)})
                                 else:
@@ -270,36 +273,30 @@ def run_audit():
     print("\n=== 1-TO-1 TIMING ERROR SUMMARY (raw & bridge60s_min60s) ===")
     print(tsum[tsum["strategy"].isin(["raw", "bridge60s_min60s"])].to_string(index=False))
 
-    # Investigate 004490 (around 6.0h - 9.2h) & 014079 (across 212h) ECG strips
+    # Read only the requested ten-second strips from each master recording.
     fig, axes = plt.subplots(4, 2, figsize=(13, 8.5))
-    # Left col: 004490 at 6.1h (predicted AF), 6.5h (disagreement), 7.5h (disagreement), 8.8h (just before offset 8.91h)
-    r_4490 = wfdb.rdrecord(f"{DATA_ROOT}/p00/p004490/p004490-2151-01-07-12-36")
-    fs = r_4490.fs
-    ii_4490 = r_4490.p_signal[:, r_4490.sig_name.index("II")]
-    for ax, hr in zip(axes[:, 0], [6.10, 6.50, 7.50, 8.80]):
-        s0 = int(hr * 3600 * fs)
-        seg = ii_4490[s0:s0 + int(10 * fs)]
-        t = np.arange(len(seg)) / fs
-        ax.plot(t, seg, lw=0.8, color="#111827")
-        ax.set_title(f"Pt 004490 at {hr:.2f} h (Annotated AF ends 8.91 h; detectors stop ~6.32 h)", loc="left", fontsize=8.5, fontweight="bold")
-        ax.set_ylabel("mV", fontsize=8)
-        ax.set_xlim(0, 10)
-    axes[-1, 0].set_xlabel("Seconds (10-s Lead II strip)", fontsize=8.5)
-
-    # Right col: 014079 at 2.0h (inside 3.96h ann), 50.0h, 120.0h, 200.0h (outside 3.96h ann)
-    r_14079 = wfdb.rdrecord(f"{DATA_ROOT}/p01/p014079/p014079-2182-09-24-13-41")
-    fs2 = r_14079.fs
-    ii_14079 = r_14079.p_signal[:, r_14079.sig_name.index("II")]
-    for ax, hr in zip(axes[:, 1], [2.0, 50.0, 120.0, 200.0]):
-        s0 = int(hr * 3600 * fs2)
-        seg = ii_14079[s0:s0 + int(10 * fs2)]
-        t = np.arange(len(seg)) / fs2
-        ax.plot(t, seg, lw=0.8, color="#1D4E89")
-        lbl = "inside 3.96 h ann" if hr < 3.96 else "outside 3.96 h ann"
-        ax.set_title(f"Pt 014079 at {hr:.1f} h ({lbl}; all detectors call AF)", loc="left", fontsize=8.5, fontweight="bold")
-        ax.set_ylabel("mV", fontsize=8)
-        ax.set_xlim(0, 10)
-    axes[-1, 1].set_xlabel("Seconds (10-s Lead II strip)", fontsize=8.5)
+    cases = [
+        ("p004490-2151-01-07-12-36", [6.10, 6.50, 7.50, 8.80]),
+        ("p014079-2182-09-24-13-41", [2.0, 50.0, 120.0, 200.0]),
+    ]
+    for col, (wf, hours) in enumerate(cases):
+        patient = wf.split("-")[0]
+        path = f"{DATA_ROOT}/{patient[:3]}/{patient}/{wf}"
+        header = wfdb.rdheader(path, rd_segments=True)
+        fs = header.fs
+        for ax, hr in zip(axes[:, col], hours):
+            start = round(hr * 3600 * fs)
+            record = wfdb.rdrecord(path, sampfrom=start, sampto=start + round(10 * fs),
+                                   channel_names=["II"])
+            if record.p_signal is not None and "II" in record.sig_name:
+                ecg = record.p_signal[:, record.sig_name.index("II")]
+                ax.plot(np.arange(len(ecg)) / fs, ecg, lw=0.8, color="#111827")
+            else:
+                ax.text(0.5, 0.5, "Lead II unavailable", transform=ax.transAxes, ha="center")
+            ax.set_title(f"Patient {patient[1:]} at {hr:.2f} h", loc="left", fontsize=9)
+            ax.set_ylabel("mV")
+            ax.set_xlim(0, 10)
+        axes[-1, col].set_xlabel("Seconds (10-s Lead II strip)")
     plt.tight_layout()
     plt.savefig(f"{FIG}/fig3_ecg_strips_004490_014079.png", dpi=200)
     plt.close()

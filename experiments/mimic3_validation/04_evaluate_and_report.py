@@ -38,12 +38,17 @@ def decode_intervals(df_det, strategy="raw"):
     # strategy: raw | min60s | bridge30s | bridge60s_min60s
     gap_tol = 30.0 if "bridge30s" in strategy else (60.0 if "bridge60s" in strategy else 0.0)
     min_dur = 60.0 if "min60s" in strategy else 0.0
-    pos = df_det[df_det["usable"] & (df_det["pred"] == 1)]
-    ivs = [(float(r.start_sec), float(r.end_sec)) for r in pos.itertuples(index=False)]
-    merged = merge_intervals(ivs, gap_tol=gap_tol)
-    if min_dur > 0:
-        merged = [(a, b) for a, b in merged if (b - a) >= min_dur]
-    return merged
+    decoded = []
+    for _, block in df_det[df_det["usable"]].groupby("block_idx"):
+        known = merge_intervals(list(zip(block["start_sec"], block["end_sec"])))
+        positive = block[block["pred"] == 1]
+        intervals = list(zip(positive["start_sec"], positive["end_sec"]))
+        for lo, hi in known:
+            runs = merge_intervals([(a, b) for a, b in intervals if lo <= a and b <= hi],
+                                   gap_tol=gap_tol)
+            decoded.extend((a, b) for a, b in runs if b - a >= min_dur)
+    return sorted(decoded)
+
 
 def patient_bootstrap_ci(vals, weights=None, n_boot=1000, seed=42):
     arr = np.asarray(vals, dtype=float)
@@ -67,6 +72,8 @@ def patient_bootstrap_ci(vals, weights=None, n_boot=1000, seed=42):
 
 def main():
     rdf = pd.read_csv(f"{BASE}/tables/bashar_45_records_reconciled.csv")
+    mismatched_subjects = rdf.loc[rdf["id_mismatch"].fillna(False), "subject_id"]
+    rdf = rdf[rdf["found"] & ~rdf["subject_id"].isin(mismatched_subjects)]
     pqs = sorted(glob.glob(f"{PRED_DIR}/*.parquet"))
     if not pqs:
         print("No prediction parquets found.")
@@ -89,6 +96,8 @@ def main():
             # Window-level arrays for AUROC/AUPRC on verified AF+ intervals vs AF- records
             y_true_w, y_prob_w = [], []
             for wf, g_wf in d_sub.groupby("wf_filename"):
+                if wf not in rec_map:
+                    continue
                 r = rec_map[wf]
                 sid = int(r.subject_id)
                 st = pat_stats.setdefault(sid, {

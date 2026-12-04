@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+plt.rcParams.update({"pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False})
 
 root = Path(__file__).resolve().parent
 tables = root / "tables"
@@ -33,7 +34,8 @@ def estimate(data, label, time_col, event_col, horizons):
         denom, numer = weights @ risk, weights @ failures
         hazard = np.divide(numer, denom, where=denom>0, out=np.zeros_like(denom, dtype=float))
         survival = np.c_[np.ones(len(weights)), np.cumprod(1-hazard, axis=1)]
-        curves.append((label, cohort, bool(near_one), np.r_[0,grid], survival[0]))
+        end = min(max(horizons), max(times))
+        curves.append((label, cohort, bool(near_one), np.r_[0,grid,end], np.r_[survival[0],survival[0,-1]]))
         for horizon in horizons:
             at_risk = (times >= horizon).sum()
             # Support includes observed events by the horizon and those observed to it.
@@ -69,13 +71,13 @@ for label, xlim, name in [
                 continue
             n = out.query("analysis==@key and cohort==@c and density_ge_099==@high").patients.iloc[0]
             if n>=10:
-                ax.step(x/60,1-y,where="post",color="#9e452a" if high else "#154766",
+                ax.step(x/60,1-y,where="post",ls="--" if high else "-",color="#9e452a" if high else "#154766",
                         label=f"{'≥0.99' if high else '<0.99'} ({n} patients)")
         ax.set(title=cohort,xlabel="Minutes since landmark" if label.startswith("offset") else "Minutes since offset",
                xlim=(0,xlim),ylim=(0,1))
         ax.legend(frameon=False,fontsize=7)
         ax.spines[["right","top"]].set_visible(False)
-    axes[0].set_ylabel("Cumulative observed event probability")
+    axes[0].set_ylabel("Probability of AF offset" if label.startswith("offset") else "Probability of AF recurrence")
     fig.tight_layout()
     for ext in ("pdf","svg","png"):
         fig.savefig(root/"figures"/f"{name}.{ext}",dpi=600)
@@ -112,14 +114,16 @@ for ax,cohort in zip(axes,["IRIDIA","SHDB","LTAFDB"]):
             color="#9e452a" if row.density_ge_099 else "#154766"
             ax.errorbar(i+(.1 if row.density_ge_099 else -.1),row.probability,
                         yerr=[[max(0,row.probability-row.ci_lo)],[max(0,row.ci_hi-row.probability)]],
-                        fmt="o",color=color,capsize=3)
+                        fmt="s" if row.density_ge_099 else "o",color=color,capsize=3)
     if not positions:
         ax.text(.5,.5,"No supported pairs",transform=ax.transAxes,ha="center")
     ax.set(title=cohort,xticks=list(positions),xticklabels=list(positions.values()),ylim=(0,1))
     ax.spines[["top","right"]].set_visible(False)
-axes[0].set_ylabel("Probability of an AF offset in the next hour")
-fig.suptitle("Recent density ≥0.99 (orange) and <0.99 (blue)")
-fig.tight_layout()
+axes[0].set_ylabel("Next-hour offset probability")
+axes[0].plot([],[], "o",color="#154766",label="Recent density <0.99")
+axes[0].plot([],[], "s",color="#9e452a",label="Recent density ≥0.99")
+fig.legend(loc="upper center",ncol=2,frameon=False)
+fig.tight_layout(rect=(0,0,1,.90))
 for ext in ("pdf","svg","png"):
     fig.savefig(root/"figures"/f"landmark_by_burden.{ext}",dpi=450)
 plt.close(fig)

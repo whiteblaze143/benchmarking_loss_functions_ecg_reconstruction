@@ -1,3 +1,4 @@
+from importlib import import_module
 import os
 import numpy as np
 import pandas as pd
@@ -9,6 +10,8 @@ BASE = "/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstr
 TAB = f"{BASE}/tables"
 FIG = f"{BASE}/figures"
 os.makedirs(FIG, exist_ok=True)
+
+decode_intervals = import_module("04_evaluate_and_report").decode_intervals
 
 edf = pd.read_csv(f"{TAB}/bashar_45_detector_evaluation.csv")
 tdf = pd.read_csv(f"{TAB}/bashar_45_timing_errors.csv")
@@ -32,7 +35,7 @@ u_sum = ldf[ldf["strategy"] == "raw"].groupby("detector").agg(
     total_usable_h=("usable_h", "sum"),
     total_pred_af_h=("pred_af_h", "sum"),
 ).reset_index()
-print("\n=== USABLE COVERAGE BY DETECTOR (out of 1938.34 h header / 1914.12 h union) ===")
+print("\n=== USABLE COVERAGE BY DETECTOR ===")
 print(u_sum.to_string(index=False))
 
 # 3. Highlighted cases: p004490, p022954, p014079
@@ -55,7 +58,7 @@ for ax, col, title, ylab in [
     (axes[0, 0], "af_sens_pat_wt", "A  AF Sensitivity (patient-weighted)", "Sensitivity"),
     (axes[0, 1], "nonaf_spec_pat_wt", "B  Non-AF Specificity (patient-weighted)", "Specificity"),
     (axes[1, 0], "false_int_per_af_h", "C  False Interruptions per Annotated AF Hour", "False interruptions / AF h"),
-    (axes[1, 1], "false_ep_per_nonaf_h", "D  False AF Episodes per Verified Non-AF Hour", "False episodes / non-AF h"),
+    (axes[1, 1], "false_ep_per_nonaf_h", "D  Predicted AF Episodes per Workbook AF-negative Hour", "False episodes / non-AF h"),
 ]:
     for i, (st, sl, c) in enumerate(zip(strats, slabels, colors)):
         sub = edf[edf["strategy"] == st].set_index("detector").reindex(dets)
@@ -92,17 +95,9 @@ for ax, (wf, title) in zip(axes, target_wfs):
         ax.barh(5, (r["offset_sec"] - r["onset_sec"]) / 3600.0, left=r["onset_sec"] / 3600.0, height=0.6, color="#111111")
     # Helper to plot intervals
     def plot_det(y_idx, det, decoded, col):
-        sub = pq[(pq["detector"] == det) & pq["usable"] & (pq["pred"] == 1)]
-        ivs = sorted((float(a), float(b)) for a, b in zip(sub["start_sec"], sub["end_sec"]))
-        if decoded:
-            merged = []
-            for a, b in ivs:
-                if merged and a <= merged[-1][1] + 60.0:
-                    merged[-1][1] = max(merged[-1][1], b)
-                else:
-                    merged.append([a, b])
-            ivs = [(a, b) for a, b in merged if (b - a) >= 60.0]
-        bars = [(a / 3600.0, max((b - a) / 3600.0, dur_h * 0.002)) for a, b in ivs]
+        sub = pq[pq["detector"] == det]
+        ivs = decode_intervals(sub, "bridge60s_min60s" if decoded else "raw")
+        bars = [(a / 3600.0, (b - a) / 3600.0) for a, b in ivs]
         if bars:
             ax.broken_barh(bars, (y_idx - 0.3, 0.6), facecolors=col, edgecolors="none")
     plot_det(4, "ArNet2", False, "#1D4E89")

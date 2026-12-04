@@ -1,0 +1,6 @@
+detector,status,checkpoint,input_fs_hz,window_spec,lead_req
+ECGFounder_ZNorm_10s,ACTIVE,experiments/af_density_prediction_v7p/checkpoints/1_lead_ECGFounder.pth,500.0,"10s (5000 samples), per-window Z-norm + IRIDIA-AF frozen linear probe",1-lead ECG (Lead II preferred)
+ArNetECG,ACTIVE,/data/mithunmanivannan/datasets/AFtoolkit/detection/ArNetECG_exported_model,200.0,"30s (6000 samples), raw ECG (mV), TF SavedModel predict_fixed",1-lead ECG (Lead II preferred)
+ArNet2,ACTIVE,/data/mithunmanivannan/datasets/AFtoolkit/detection/exported_model,125.0,"60-beat RR windows (s) + GRU full sequence, TF SavedModel predict_fixed",R-peaks from ECG (NeuroKit2 QRS)
+RR_GBDT_AutoQRS,ACTIVE,/data/mithunmanivannan/codex_artifacts/af_density_20261120/rr_baseline_v1/model.joblib,125.0,"60-beat RR windows (ms), GBDT thr=0.48",R-peaks from ECG (NeuroKit2 QRS)
+SE-ResNet-34,UNAVAILABLE,NONE_FOUND,,Authentic published checkpoint not present locally,Single-lead ECG

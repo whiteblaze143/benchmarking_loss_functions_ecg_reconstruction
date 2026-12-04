@@ -890,8 +890,16 @@ def compute_f09_f10_s_tables() -> None:
     itv = pd.read_parquet(RUN_DIR / "stage1/rhythm_intervals.parquet")
     runs_all = pd.read_parquet(RUN_DIR / "stage2/runs_g0.parquet")
     runs_known = runs_all[~runs_all["boundary_censored_start"].astype(bool)].copy()
-    runs_known["next_rhythm_grp"] = runs_known["next_rhythm_class"].fillna("unknown").map(lambda x: x if x in {"N_sinus", "SB", "OAT", "V", "unknown", "end_of_recording"} else "other_non_af")
-    # Also handle boundary_censored_end explicitly
+    rhythm_map = {
+        "CONFIRMED_SINUS_N": "CONFIRMED_SINUS_N",
+        "SINUS_BRADYCARDIA": "SINUS_BRADYCARDIA",
+        "ORGANIZED_ATRIAL": "ORGANIZED_ATRIAL",
+        "VENTRICULAR_OR_ECTOPIC": "VENTRICULAR_OR_ECTOPIC",
+        "IRIDIA_NON_AF_UNSPECIFIED": "IRIDIA_NON_AF_UNSPECIFIED",
+        "UNKNOWN": "UNKNOWN",
+        "unknown": "UNKNOWN",
+    }
+    runs_known["next_rhythm_grp"] = runs_known["next_rhythm_class"].fillna("UNKNOWN").map(lambda x: rhythm_map.get(str(x), "OTHER_NON_AF"))
     runs_known.loc[runs_known["boundary_censored_end"].astype(bool), "next_rhythm_grp"] = "end_of_recording"
     # Map exact following interval duration from rhythm_intervals
     itv_sorted = {k: g.sort_values("start_sec") for k, g in itv.groupby(["cohort", "record"])}

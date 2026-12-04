@@ -234,19 +234,27 @@ def main() -> None:
     # -----------------------------------------------------------------------
     # 1. Final Concise HRS 2027 Abstract (`reports/HRS_2027_Abstract.md`)
     # -----------------------------------------------------------------------
-    hrs_abs_md = f"""# HRS 2027 Structured Abstract
+    hrs_abs_md = f"""# Reconstructing Atrial Fibrillation Episodes From Daily Burden on Holter Monitoring
 
-**Title:** Temporal Aggregation Alters Inferred Atrial Fibrillation Termination Dynamics Across Holter Cohorts
+**Background**
 
-**Background:** Recent investigations of atrial fibrillation (AF) entrenchment have reconstructed episode durations from daily AF burden. However, cumulative AF exposure may comprise multiple discrete episodes, potentially altering inferred termination dynamics.
+Studies of atrial fibrillation (AF) termination have reconstructed episode duration from daily AF burden. Rhythm-annotated Holter recordings allow a direct test of what that reconstruction changes.
 
-**Objective:** To quantify the effect of daily AF aggregation on estimated duration-dependent termination and agreement with uninterrupted AF duration.
+**Objective**
 
-**Methods:** Annotated Holter recordings from `IRIDIA-AF`, `SHDB-AF`, and `LTAFDB` were retrospectively analyzed. Shared-gamma-frailty Weibull models characterized termination dynamics in {n_g0_known:,} known-onset AF runs from {n_g0_pts} patients. Harmonized episodes were compared with daily-burden reconstructions (`>=6 min/day`, `>=1,400 min` bridging across consecutive 24-h blocks) on matched observation support using paired patient-clustered bootstrap (`n = {int(pb_pool['n_boot_requested'])}`). Sensitivity to rhythm continuity, `>=6-min` minimum duration, non-frailty Weibull estimation, calendar-day bridging (`IRIDIA-AF`), and `>=95%` / `>=99%` known-rhythm coverage was evaluated.
+To quantify, within the same recordings, how daily burden changes the classification of episodes lasting at least 6 hours and estimates of duration-dependent termination.
 
-**Results:** In matched analyses of {int(pb_pool['n_native_runs']):,} AF runs and {int(pb_pool['n_recon_episodes'])} daily reconstructions from {int(pb_pool['n_patients'])} patients, aggregation increased frailty-adjusted Weibull shape from `{pb_pool['native_frailty_k']:.3f}` to `{pb_pool['recon_frailty_k']:.3f}` (`Δk = {pb_pool['delta_frailty_k']:.3f}`, 95% CI `{pb_pool['delta_frailty_k_ci_lo']:.3f}–{pb_pool['delta_frailty_k_ci_hi']:.3f}`), attenuating estimated negative duration dependence. Estimated 1-h termination after reaching 5 min decreased from `{100*pb_pool['native_p_term_lm_1h']:.1f}%` to `{100*pb_pool['recon_p_term_lm_1h']:.1f}%` (`{100*pb_pool['delta_p_term_lm_1h']:+.1f}` pp). The shape shift persisted without frailty (`Δk = {pb_pool['delta_unfrailty_k']:.3f}`, 95% CI `{pb_pool['delta_unfrailty_k_ci_lo']:.3f}–{pb_pool['delta_unfrailty_k_ci_hi']:.3f}`), under `IRIDIA-AF` calendar-day bridging (`Δk = {pb_wc_ir['delta_frailty_k']:.3f}`), and at `>=99%` known-rhythm coverage (`Δk = {ca_99['delta_frailty_k']:.3f}`), but attenuated with a 6-min minimum duration (`Δk = {pb_pool_360['delta_frailty_k']:.3f}`, CI `{pb_pool_360['delta_frailty_k_ci_lo']:.3f}–{pb_pool_360['delta_frailty_k_ci_hi']:.3f}`). Among {int(td_pool_6h['n_windows_daily_ge_T'])} windows with `>=6 h` cumulative AF, {int(td_pool_6h['n_windows_disagree'])} (`{100*td_pool_6h['prop_daily_ge_T_disagree_win']:.1f}%`; `{100*td_cov99_6h['prop_daily_ge_T_disagree_win']:.1f}%` at `>=99%` coverage) had no single annotated AF run `>=6 h`.
+**Methods**
 
-**Conclusion:** Daily AF aggregation attenuates inferred negative duration dependence and obscures episode fragmentation. Distinguishing cumulative AF exposure from uninterrupted episode duration is important when interpreting AF termination dynamics.
+Using rhythm annotations from three ambulatory Holter cohorts, we compared total AF time with the longest episode within each recording window of up to 24 hours. For the termination analysis, we summed AF time in 24-hour blocks with at least 6 minutes of AF and joined adjacent qualifying blocks if either contained at least 1,400 minutes of AF. We compared completed durations using Weibull models with shared patient frailty and paired bootstrap resampling by patient. A shape parameter below 1 indicates that the estimated termination rate falls as an episode continues.
+
+**Results**
+
+Among {int(td_pool_6h['n_windows_daily_ge_T'])} windows with at least 6 hours of AF, {int(td_pool_6h['n_windows_disagree'])} ({100*td_pool_6h['prop_daily_ge_T_disagree_win']:.1f}%, 95% CI {100*td_pool_6h["prop_daily_ge_T_disagree_win_ci_lo"]:.1f}% to {100*td_pool_6h["prop_daily_ge_T_disagree_win_ci_hi"]:.1f}%) had a longest annotated episode under 6 hours (Figure 1). The matched termination analysis included {int(pb_pool['n_native_runs']):,} annotated runs and {int(pb_pool['n_recon_episodes'])} reconstructed durations from {int(pb_pool['n_patients'])} patients. Weibull shape was {pb_pool['native_frailty_k']:.3f} for annotated runs and {pb_pool['recon_frailty_k']:.3f} for daily reconstructions (difference {pb_pool['delta_frailty_k']:.3f}, 95% CI {pb_pool['delta_frailty_k_ci_lo']:.3f} to {pb_pool['delta_frailty_k_ci_hi']:.3f}). With a common 6-minute minimum, the difference fell to {pb_pool_360['delta_frailty_k']:.3f} (95% CI {pb_pool_360['delta_frailty_k_ci_lo']:.3f} to {pb_pool_360['delta_frailty_k_ci_hi']:.3f}).
+
+**Conclusion**
+
+Daily aggregation classified more windows as reaching 6 hours and made the estimated termination rate appear less dependent on episode duration. Reporting the longest annotated episode alongside total AF time preserves the distinction between cumulative exposure and continuous AF.
 """
     (rep_dir / "HRS_2027_Abstract.md").write_text(hrs_abs_md, encoding="utf-8")
 

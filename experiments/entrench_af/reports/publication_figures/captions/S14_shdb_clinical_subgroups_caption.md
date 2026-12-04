@@ -1,0 +1,1 @@
+Supplementary Figure S14. SHDB-AF clinical subgroup analyses stratified by AF classification, prior ablation, antiarrhythmic therapy (A), and Holter indication (B), showing independent patient/recording counts. Observational differences do not establish causal treatment effects.

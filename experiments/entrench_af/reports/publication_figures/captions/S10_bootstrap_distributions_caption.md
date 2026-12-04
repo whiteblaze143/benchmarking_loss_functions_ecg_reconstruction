@@ -1,0 +1,1 @@
+Supplementary Figure S10. Paired patient-clustered bootstrap distributions (n = 300 replicates, 173 matched patients) for the primary pooled Weibull-shape shift Δk (A), median duration ratio (B), and 1-h conditional termination change from 5 min in percentage points (C). Solid vertical lines denote point estimates; dashed lines denote 2.5th and 97.5th percentile bounds.

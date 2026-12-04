@@ -1,0 +1,22 @@
+frozen_input: run_20261128T042010Z_cc84d8b0
+primary_reference: harmonized_g0_episode_spans
+primary_exposure_support: complete_known_rhythm
+primary_same_window_hours: 6
+history_hours: [6, 3, 1, 12]
+index_event: known_annotation_defined_onset
+primary_termination_endpoint: observed_annotation_offset
+clinical_sensitivity: cause_specific_documented_sinus
+landmark_minutes: [6, 30, 60, 120]
+primary_landmark_minutes: 30
+primary_landmark_horizon_seconds: 3600
+recurrence_horizons_seconds: [30, 60, 360, 1800, 3600]
+near_one_threshold: 0.99
+seeds:
+  density_fixture_equivalence: 13
+  characterization: 271
+  clinical_packet: 327
+  internal_validation: 388
+  conditional_curves: 828
+influence_sensitivity:
+  exclusion: top_five_percent_by_eligible_episode_count_within_each_cohort_including_ties
+  endpoint: observed_annotation_offset

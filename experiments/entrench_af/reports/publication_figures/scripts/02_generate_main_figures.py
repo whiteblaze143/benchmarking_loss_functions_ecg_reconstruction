@@ -787,7 +787,7 @@ def make_f06() -> None:
     axB.set_xlim(0.15, 1.18)
     axB.set_xlabel("Weibull shape k (k < 1 declining)")
     axB.set_title("Weibull k: unadjusted vs frailty", loc="left", fontsize=8.4)
-    axB.legend(loc="upper right", fontsize=6.4)
+    axB.legend(loc="lower left", fontsize=6.4)
 
     # Panel C: Delayed-entry minimum duration sensitivity (30s to 1h)
     axC = fig.add_subplot(gs[1, 0])
@@ -997,7 +997,9 @@ def make_f08() -> None:
     axA.set_ylabel("Longest uninterrupted AF run L_W (hours)")
     axA.set_title("383 complete 24-h windows (267 pts; L_W ≤ A_W)", loc="left", fontsize=8.6)
     axA.legend(loc="upper left", fontsize=6.6)
-    axA.text(14.5, 1.3, "Discordant region:\nA_W ≥ 6 h, L_W < 6 h\n(25 / 142 = 17.6%)", fontsize=6.9, color="#7F1D1D", ha="center", va="bottom")
+    axA.text(15.5, 4.3, "Discordant region:\nA_W ≥ 6 h, L_W < 6 h\n(25 / 142 = 17.6%)",
+             fontsize=6.6, color="#7F1D1D", ha="center", va="center",
+             bbox=dict(boxstyle="square,pad=0.2", fc="#FFFFFF", ec="none", alpha=0.82), zorder=4)
 
     # Panel B: Cohort-specific 6-h threshold discordance horizontal CI plot
     axB = fig.add_subplot(gs[0, 1])

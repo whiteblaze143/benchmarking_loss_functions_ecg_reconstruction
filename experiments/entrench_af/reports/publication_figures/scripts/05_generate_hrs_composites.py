@@ -31,7 +31,7 @@ def _draw_real_timeline(ax: plt.Axes, records: list[str], show_legend: bool = Fa
     itvs = pd.read_csv(ps.SOURCE_DATA_DIR / "F02_patient_examples_intervals.csv")
     n = len(records)
     ax.set_xlim(0, 92)
-    ax.set_ylim(-0.45, n - 0.15)
+    ax.set_ylim(-0.45, n + (0.35 if show_legend else -0.15))
     for d in [24, 48, 72]:
         ax.axvline(d, color="#9CA3AF", linestyle=":", lw=0.8)
     for idx, rec_id in enumerate(records):
@@ -103,12 +103,12 @@ def _draw_compact_forest(ax: plt.Axes) -> None:
     wc_ir = pb[(pb["rhythm_tier"] == "wall_clock_spitaler") & (pb["cohort"] == "IRIDIA")].iloc[0]
 
     items = [
-        ("Primary frailty (173 pts)", prim["delta_frailty_k"], prim["delta_frailty_k_ci_lo"], prim["delta_frailty_k_ci_hi"], ps.COLOR_NATIVE),
-        ("No frailty (unadjusted)", prim["delta_unfrailty_k"], prim["delta_unfrailty_k_ci_lo"], prim["delta_unfrailty_k_ci_hi"], "#374151"),
-        ("≥99% known coverage", cov99["delta_frailty_k"], cov99["delta_frailty_k_ci_lo"], cov99["delta_frailty_k_ci_hi"], "#374151"),
-        ("Non-sinus continuity", nonsin["delta_frailty_k"], nonsin["delta_frailty_k_ci_lo"], nonsin["delta_frailty_k_ci_hi"], "#374151"),
-        ("≥6-min min dur (inconc.)", min6["delta_frailty_k"], min6["delta_frailty_k_ci_lo"], min6["delta_frailty_k_ci_hi"], "#6B7280"),
-        ("IRIDIA calendar (≥36h)", wc_ir["delta_frailty_k"], wc_ir["delta_frailty_k_ci_lo"], wc_ir["delta_frailty_k_ci_hi"], "#374151"),
+        ("Primary frailty", prim["delta_frailty_k"], prim["delta_frailty_k_ci_lo"], prim["delta_frailty_k_ci_hi"], ps.COLOR_NATIVE),
+        ("No frailty", prim["delta_unfrailty_k"], prim["delta_unfrailty_k_ci_lo"], prim["delta_unfrailty_k_ci_hi"], "#374151"),
+        ("≥99% coverage", cov99["delta_frailty_k"], cov99["delta_frailty_k_ci_lo"], cov99["delta_frailty_k_ci_hi"], "#374151"),
+        ("Non-sinus gaps", nonsin["delta_frailty_k"], nonsin["delta_frailty_k_ci_lo"], nonsin["delta_frailty_k_ci_hi"], "#374151"),
+        ("≥6-min (inconc.)", min6["delta_frailty_k"], min6["delta_frailty_k_ci_lo"], min6["delta_frailty_k_ci_hi"], "#6B7280"),
+        ("IRIDIA calendar", wc_ir["delta_frailty_k"], wc_ir["delta_frailty_k_ci_lo"], wc_ir["delta_frailty_k_ci_hi"], "#374151"),
     ]
     y = np.arange(len(items))[::-1]
     ax.axvline(0.0, color="#222222", linestyle="--", lw=0.95)
@@ -126,7 +126,7 @@ def make_hrs_options() -> None:
     # 1. HRS Option A (4-panel preferred)
     w, h = 190.0, 145.0
     fig = plt.figure(figsize=ps.mm_size(w, h))
-    gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.34)
+    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.55)
     axA = fig.add_subplot(gs[0, 0]); ps.add_panel_label(axA, "A", -0.05, 1.05); _draw_real_timeline(axA, ["record_141", "record_038", "record_009"], show_legend=True); axA.set_title("Observed Holter histories: fragmentation vs bridging", loc="left", fontsize=8.4)
     axB = fig.add_subplot(gs[0, 1]); ps.add_panel_label(axB, "B", -0.15, 1.05); _draw_matched_survival(axB); axB.set_title("Matched completed-duration survival", loc="left", fontsize=8.4)
     axC = fig.add_subplot(gs[1, 0]); ps.add_panel_label(axC, "C", -0.15, 1.05); _draw_matched_cond_1h(axC); axC.set_title("Conditional 1-h termination (matched cohort)", loc="left", fontsize=8.4)
@@ -137,7 +137,7 @@ def make_hrs_options() -> None:
     # Compact A (2-panel)
     wc, hc = 178.0, 76.0
     fig = plt.figure(figsize=ps.mm_size(wc, hc))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.05], wspace=0.45)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.05], wspace=0.55)
     ax1 = fig.add_subplot(gs[0, 0]); ps.add_panel_label(ax1, "A", -0.16, 1.06); _draw_matched_cond_1h(ax1); ax1.set_title("1-h conditional termination", loc="left", fontsize=8.4)
     ax2 = fig.add_subplot(gs[0, 1]); ps.add_panel_label(ax2, "B", -0.35, 1.06); _draw_compact_forest(ax2); ax2.set_title("Paired Weibull Δk sensitivity", loc="left", fontsize=8.4)
     ps.save_pub_figure(fig, "hrs", "HRS_OptionA_compact", capA, [ps.SOURCE_DATA_DIR / "F04_matched_conditional_termination.csv"], "scripts/05_generate_hrs_composites.py", "Matched 173 patients", wc, hc)
@@ -149,7 +149,7 @@ def make_hrs_options() -> None:
     prim = pb[(pb["rhythm_tier"] == "harmonized_annotation") & (pb["cohort"] == "POOLED")].iloc[0]
 
     fig = plt.figure(figsize=ps.mm_size(w, h))
-    gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.30)
+    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.45)
     axA = fig.add_subplot(gs[0, 0]); ps.add_panel_label(axA, "A", -0.05, 1.05); _draw_real_timeline(axA, ["record_141", "record_009", "record_091"], show_legend=True); axA.set_title("Observed IRIDIA-AF rhythm timelines", loc="left", fontsize=8.4)
 
     axB = fig.add_subplot(gs[0, 1]); ps.add_panel_label(axB, "B", -0.15, 1.05)
@@ -210,7 +210,7 @@ def make_hrs_options() -> None:
     sp = pd.read_csv(ps.SOURCE_DATA_DIR / "F05_spitaler_table3_published.csv")
     sg = pd.read_csv(ps.RUN_DIR / "aim1/table1_spitaler_grid.csv")
     fig = plt.figure(figsize=ps.mm_size(w, h))
-    gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.34)
+    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.55)
     axA = fig.add_subplot(gs[0, 0]); ps.add_panel_label(axA, "A", -0.15, 1.05)
     axA.errorbar(sp["threshold_h"], 100 * sp["p_24h"], yerr=[100 * (sp["p_24h"] - sp["ci_low"]), 100 * (sp["ci_high"] - sp["p_24h"])],
                  color=ps.COLOR_SPITALER, ls="--", marker="D", markersize=3.5, lw=1.45, capsize=2.0, label="Spitaler Table 3 (pacemaker)")

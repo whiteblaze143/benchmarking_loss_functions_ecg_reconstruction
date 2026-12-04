@@ -1,0 +1,1 @@
+HRS Option C (Contemporary literature comparison, distinct horizons plotted separately). A, Published Spitaler Table 3 pacemaker 24-h conditional termination (1 h–7 d). B, Supported Holter 24-h KM conditional termination (1 h–12 h). C, Matched native vs daily-aggregated 1-h conditional termination. D, Sensitivity of paired Weibull Δk.

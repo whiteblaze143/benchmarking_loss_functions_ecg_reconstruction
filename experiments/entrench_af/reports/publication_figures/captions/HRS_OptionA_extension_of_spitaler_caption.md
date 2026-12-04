@@ -1,0 +1,1 @@
+HRS Option A (Direct extension of Spitaler et al.). A, Observed IRIDIA-AF Holter histories. B, Matched completed-duration survival (2,195 runs vs 210 daily reconstructions, 173 patients). C, Conditional 1-h termination across elapsed duration. D, Robustness of paired Weibull Δk.

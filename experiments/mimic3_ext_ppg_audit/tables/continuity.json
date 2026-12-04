@@ -1,0 +1,46 @@
+{
+ "segments_sharing_record_and_start": 0,
+ "segments_after_dedupe": 6399754,
+ "duplicate_start_groups": 0,
+ "duplicate_start_groups_with_conflicting_rhythm": 0,
+ "records": 92077,
+ "adjacent_pairs_within_record": 6307677,
+ "pairs_contiguous(|gap|<=1s)": 4614699,
+ "pairs_overlap(gap<-1s)": 0,
+ "pairs_gap(gap>1s)": 1692978,
+ "gap_hist": {
+  "overlap": 0,
+  "contiguous": 4614699,
+  "1-30s": 735823,
+  "30-60s": 275605,
+  "1-5min": 342142,
+  "5-15min": 34808,
+  "15-60min": 282394,
+  "1-6h": 21757,
+  "6-24h": 449,
+  ">24h": 0
+ },
+ "cross_record_pairs": 85040,
+ "cross_record_pairs_contiguous": 3,
+ "cross_record_pairs_overlapping": 308,
+ "segments_with_ecg_sqi": 6286140,
+ "segments_ecg_all_three_windows_sqi1": 4753284,
+ "strict_blocks_total": 1741709,
+ "local_strict_blocks": 6158,
+ "local_max_block_span_h": 0.008333333333333333,
+ "local_blocks_ge_15min": 0,
+ "local_blocks_ge_1h": 0,
+ "local_block_span_h_quantiles": {
+  "0.5": 0.008333333333333333,
+  "0.9": 0.008333333333333333,
+  "0.99": 0.008333333333333333
+ },
+ "strict_block_span_h_quantiles": {
+  "0.5": 0.016666666666666666,
+  "0.9": 0.06666666666666667,
+  "0.99": 0.25,
+  "0.999": 0.25
+ },
+ "strict_block_max_h": 1.5083333333333333,
+ "chain5_block_max_h": 6.591666666666667
+}

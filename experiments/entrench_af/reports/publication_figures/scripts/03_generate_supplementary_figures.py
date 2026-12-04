@@ -82,24 +82,29 @@ def make_s01() -> None:
         ("Rec duration (h)", "Recording duration"),
         ("Sampling rate", "Sampling frequency"),
     ]
-    axB.set_xlim(0, 100)
+    axB.set_xlim(0, 106)
     axB.set_ylim(0, len(prefixes) + 1.5)
-    axB.text(0, len(prefixes) + 0.6, "Cohort variable", fontsize=7.6, fontweight="bold")
-    axB.text(30, len(prefixes) + 0.6, "IRIDIA-AF", fontsize=7.6, fontweight="bold", color=ps.COLOR_IRIDIA)
-    axB.text(55, len(prefixes) + 0.6, "SHDB-AF", fontsize=7.6, fontweight="bold", color=ps.COLOR_SHDB)
-    axB.text(80, len(prefixes) + 0.6, "LTAFDB", fontsize=7.6, fontweight="bold", color=ps.COLOR_LTAFDB)
-    axB.plot([0, 99], [len(prefixes) + 0.35, len(prefixes) + 0.35], color="#222222", lw=0.8)
+    axB.text(0, len(prefixes) + 0.6, "Cohort variable", fontsize=7.4, fontweight="bold")
+    axB.text(32, len(prefixes) + 0.6, "IRIDIA-AF", fontsize=7.4, fontweight="bold", color=ps.COLOR_IRIDIA)
+    axB.text(59, len(prefixes) + 0.6, "SHDB-AF", fontsize=7.4, fontweight="bold", color=ps.COLOR_SHDB)
+    axB.text(83, len(prefixes) + 0.6, "LTAFDB", fontsize=7.4, fontweight="bold", color=ps.COLOR_LTAFDB)
+    axB.plot([0, 105], [len(prefixes) + 0.35, len(prefixes) + 0.35], color="#222222", lw=0.8)
 
     for idx, (short_lbl, pref) in enumerate(prefixes):
         y = len(prefixes) - 0.5 - idx
-        axB.text(0, y, short_lbl, fontsize=7.0, va="center", color="#111111")
-        for xcol, coh in [(30, "IRIDIA-AF"), (55, "SHDB-AF"), (80, "LTAFDB")]:
+        axB.text(0, y, short_lbl, fontsize=6.8, va="center", color="#111111")
+        for xcol, coh in [(32, "IRIDIA-AF"), (59, "SHDB-AF"), (83, "LTAFDB")]:
             val, avail = lookup(coh, pref)
-            if len(val) > 22:
-                val = val.replace(" (100% inclusion criterion)", "\n(inclusion)").replace(" (incl. BB)", "")
-            axB.text(xcol, y, val, fontsize=6.6, va="center", color="#111111" if avail else "#888888",
+            val = (
+                val.replace(" (100% inclusion criterion)", " (incl.)")
+                   .replace(" (incl. BB)", "")
+                   .replace("Unavailable in metadata", "Unavailable")
+                   .replace("Unavailable in PhysioNet v1.0.0", "Unavailable")
+                   .replace("PAF/sustained AF history (subtype unspecified)", "Unspecified")
+            )
+            axB.text(xcol, y, val, fontsize=6.3, va="center", color="#111111" if avail else "#888888",
                      style="normal" if avail else "italic")
-        axB.plot([0, 99], [y - 0.45, y - 0.45], color="#F3F4F6", lw=0.6)
+        axB.plot([0, 105], [y - 0.45, y - 0.45], color="#F3F4F6", lw=0.6)
 
     cap = (
         "Supplementary Figure S1. Baseline cohort characteristics and clinical metadata availability across IRIDIA-AF, SHDB-AF, and LTAFDB. "
@@ -176,14 +181,14 @@ def make_s03() -> None:
     harm = rv5[rv5["tier"] == "harmonized_annotation"].set_index("cohort")
     onset = pd.read_csv(ps.RUN_DIR / "aim1/onset_censoring_audit.csv").set_index("cohort")
 
-    w_mm, h_mm = 178.0, 96.0
+    w_mm, h_mm = 178.0, 98.0
     fig = plt.figure(figsize=ps.mm_size(w_mm, h_mm))
-    gs = fig.add_gridspec(1, 2, wspace=0.28)
+    gs = fig.add_gridspec(1, 2, wspace=0.58)
 
     axA = fig.add_subplot(gs[0, 0])
-    ps.add_panel_label(axA, "A", x=-0.15, y=1.06)
+    ps.add_panel_label(axA, "A", x=-0.16, y=1.06)
     cohs = ["IRIDIA", "SHDB", "LTAFDB"]
-    steps = ["Canonical\nAF intervals", "Short-gap\nmerged (<5 b)", "Dropped\n(<5 AF b)", "Harmonized\nruns (g=0 s)", "Excluded\nunknown onset", "Known-onset\nruns"]
+    steps = ["Canonical\nAF", "Merged\n(<5 gap)", "Dropped\n(<5 AF b)", "Harm.\n(g=0 s)", "Unk.\nonset", "Known\nonset"]
     x = np.arange(len(steps))
     bw = 0.24
     for idx, c in enumerate(cohs):
@@ -194,21 +199,21 @@ def make_s03() -> None:
         axA.bar(x + (idx - 1) * bw, np.maximum(vals, 0.8), width=bw, color=ps.COHORT_COLORS[c], label=ps.COHORT_LABELS[c])
         for xi, v in zip(x + (idx - 1) * bw, vals):
             if v > 0:
-                axA.text(xi, max(v, 1) * 1.12, f"{v:,}", ha="center", va="bottom", fontsize=5.8, rotation=60)
+                axA.text(xi, max(v, 1) * 1.15, f"{v:,}", ha="center", va="bottom", fontsize=5.5, rotation=70)
     axA.set_yscale("log")
-    axA.set_ylim(0.7, 25000)
+    axA.set_ylim(0.7, 32000)
     axA.set_xticks(x)
-    axA.set_xticklabels(steps, fontsize=6.8)
-    axA.set_ylabel("Interval / run count (log scale)")
-    axA.set_title("Exact interval harmonization accounting", loc="left", fontsize=8.8)
-    axA.legend(loc="upper right", fontsize=6.8)
+    axA.set_xticklabels(steps, fontsize=6.4)
+    axA.set_ylabel("Interval / run count (log)")
+    axA.set_title("Exact interval harmonization", loc="left", fontsize=8.4)
+    axA.legend(loc="upper right", fontsize=6.4)
 
     axB = fig.add_subplot(gs[0, 1])
-    ps.add_panel_label(axB, "B", x=-0.15, y=1.06)
+    ps.add_panel_label(axB, "B", x=-0.22, y=1.06)
     tiers = [
-        ("harmonized_annotation", "Harmonized (g = 0 s)"),
-        ("continuity_nonsinus_gaps", "Continuity: non-sinus gaps"),
-        ("continuity_except_normal", "Continuity: except confirmed normal"),
+        ("harmonized_annotation", "Harmonized\n(g = 0 s)"),
+        ("continuity_nonsinus_gaps", "Non-sinus\ncontinuity"),
+        ("continuity_except_normal", "Except confirmed\nnormal"),
     ]
     y = np.arange(len(tiers))[::-1]
     for yi, (tk, tlbl) in zip(y, tiers):
@@ -243,37 +248,38 @@ def make_s03() -> None:
 def make_s04() -> None:
     tax = pd.read_csv(ps.SOURCE_DATA_DIR / "S04_rhythm_transition_taxonomy.csv")
     classes = [
-        ("N_sinus", "Normal sinus rhythm"),
-        ("SB", "Sinus bradycardia"),
-        ("OAT", "Organized atrial tachyarrhythmia"),
-        ("V", "Ventricular rhythm"),
-        ("unknown", "Unknown rhythm"),
+        ("CONFIRMED_SINUS_N", "Confirmed normal sinus (SHDB/LTAFDB)"),
+        ("SINUS_BRADYCARDIA", "Sinus bradycardia"),
+        ("ORGANIZED_ATRIAL", "Organized atrial tachyarrhythmia"),
+        ("VENTRICULAR_OR_ECTOPIC", "Ventricular / ectopic rhythm"),
+        ("IRIDIA_NON_AF_UNSPECIFIED", "IRIDIA non-AF (subtype unspecified)"),
+        ("UNKNOWN", "Unknown / unannotated rhythm"),
         ("end_of_recording", "Recording boundary (censored)"),
     ]
 
-    w_mm, h_mm = 178.0, 96.0
+    w_mm, h_mm = 178.0, 102.0
     fig = plt.figure(figsize=ps.mm_size(w_mm, h_mm))
-    gs = fig.add_gridspec(1, 2, wspace=0.35)
+    gs = fig.add_gridspec(1, 2, wspace=0.22)
 
     for p_i, (col_metric, xlab, title) in enumerate([
         ("n_offsets", "AF offset count (log scale)", "Transitions by offset event count"),
-        ("cum_next_interval_hours", "Cumulative subsequent interval duration (h, log)", "Transitions by cumulative post-offset duration"),
+        ("cum_next_interval_hours", "Cumulative subsequent duration (h, log)", "Transitions by cumulative post-offset hours"),
     ]):
         ax = fig.add_subplot(gs[0, p_i])
-        ps.add_panel_label(ax, "A" if p_i == 0 else "B", x=-0.18, y=1.06)
+        ps.add_panel_label(ax, "A" if p_i == 0 else "B", x=-0.14, y=1.06)
         y = np.arange(len(classes))[::-1]
         sub_p = tax[tax["cohort"] == "POOLED"].set_index("next_rhythm_grp")
         for yi, (ck, clbl) in zip(y, classes):
             val = float(sub_p.loc[ck, col_metric]) if ck in sub_p.index else 0.0
-            ax.barh([yi], [max(val, 0.01)], height=0.52, color=ps.COLOR_UNKNOWN if ck == "unknown" else ps.COLOR_NATIVE)
+            ax.barh([yi], [max(val, 0.05)], height=0.52, color=ps.COLOR_UNKNOWN if ck == "UNKNOWN" else ps.COLOR_NATIVE)
             lbl_v = f"{int(round(val)):,}" if p_i == 0 else f"{val:,.1f} h"
-            ax.text(max(val, 0.05) * 1.15, yi, lbl_v, va="center", ha="left", fontsize=7.0, color="#111111")
+            ax.text(max(val, 0.08) * 1.18, yi, lbl_v, va="center", ha="left", fontsize=6.8, color="#111111")
         ax.set_xscale("log")
         ax.set_yticks(y)
-        ax.set_yticklabels([c[1] for c in classes] if p_i == 0 else [""] * len(classes), fontsize=7.3)
-        ax.set_xlim(0.5 if p_i == 0 else 0.05, 18000 if p_i == 0 else 12000)
+        ax.set_yticklabels([c[1] for c in classes] if p_i == 0 else [""] * len(classes), fontsize=7.0)
+        ax.set_xlim(0.5 if p_i == 0 else 0.05, 18000 if p_i == 0 else 25000)
         ax.set_xlabel(xlab)
-        ax.set_title(title, loc="left", fontsize=8.8)
+        ax.set_title(title, loc="left", fontsize=8.4)
 
     cap = (
         "Supplementary Figure S4. Rhythm transition taxonomy following 4,337 known-onset AF runs, reported separately by event count (A) "
@@ -359,7 +365,7 @@ def make_s06() -> None:
             ax_top.set_ylabel("Empirical CDF F(t)")
         ax_top.step(dn, np.arange(1, len(dn) + 1) / len(dn), where="post", color=ps.COLOR_NATIVE, lw=1.35, label="Harmonized")
         ax_top.step(dr, np.arange(1, len(dr) + 1) / len(dr), where="post", color=ps.COLOR_RECON, linestyle="--", lw=1.35, label="Daily recon")
-        ps.apply_log_duration_axis(ax_top, ticks_sec=(30, 600, 3600, 21600, 86400), xlim=(5, 250000))
+        ps.apply_log_duration_axis(ax_top, ticks_sec=(30, 3600, 86400), xlim=(5, 250000))
         ax_top.set_ylim(0, 1.02)
         ax_top.set_title(f"{ps.COHORT_LABELS[coh]} ({len(dn):,} / {len(dr)})", fontsize=8.0)
         if j == 0:
@@ -373,7 +379,7 @@ def make_s06() -> None:
         ax_bot.step(dn, np.arange(len(dn), 0, -1) / len(dn), where="post", color=ps.COLOR_NATIVE, lw=1.35)
         ax_bot.step(dr, np.arange(len(dr), 0, -1) / len(dr), where="post", color=ps.COLOR_RECON, linestyle="--", lw=1.35)
         ax_bot.set_yscale("log")
-        ps.apply_log_duration_axis(ax_bot, ticks_sec=(30, 600, 3600, 21600, 86400), xlim=(5, 250000))
+        ps.apply_log_duration_axis(ax_bot, ticks_sec=(30, 3600, 86400), xlim=(5, 250000))
         ax_bot.set_ylim(0.0005, 1.15)
         ax_bot.set_xlabel("Duration (log)")
 
@@ -435,9 +441,9 @@ def make_s07() -> None:
         ax.set_xlabel("Completed episode duration (s, log scale)")
         ax.set_ylabel("CCDF P(T ≥ t) (log scale)")
         ax.set_title(ttl, loc="left", fontsize=8.4)
-        ax.legend(loc="lower left", fontsize=6.2)
-        ax.text(0.98, 0.96, f"Vuong PL vs LN: R={fit['vuong_R_pl_vs_ln']:.2f}, p={fit['vuong_p_pl_vs_ln']:.2g}",
-                transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color="#111111")
+        ax.legend(loc="lower left", fontsize=6.1)
+        ax.text(0.97, 0.56, f"Vuong PL vs LN:\nR = {fit['vuong_R_pl_vs_ln']:.2f}, p = {fit['vuong_p_pl_vs_ln']:.2g}",
+                transform=ax.transAxes, ha="right", va="center", fontsize=6.3, color="#111111")
 
     cap = (
         "Supplementary Figure S7. Power-law, lognormal, and Weibull tail fits on empirical completed-episode CCDFs. "
@@ -763,7 +769,7 @@ def make_s13() -> None:
 
     w_mm, h_mm = 178.0, 88.0
     fig = plt.figure(figsize=ps.mm_size(w_mm, h_mm))
-    gs = fig.add_gridspec(1, 2, wspace=0.28)
+    gs = fig.add_gridspec(1, 2, wspace=0.58)
 
     axA = fig.add_subplot(gs[0, 0])
     ps.add_panel_label(axA, "A", x=-0.16, y=1.06)
@@ -775,33 +781,32 @@ def make_s13() -> None:
         m = lopo_s["cohort"] == coh
         axA.scatter(np.where(m)[0], lopo_s.loc[m, "lopo_delta_k"], s=10, color=ps.COHORT_COLORS[coh], alpha=0.8, label=ps.COHORT_LABELS[coh])
     axA.set_ylim(-0.02, 0.55)
-    axA.set_xlabel("Omitted patient rank (173 leave-one-patient-out fits)")
-    axA.set_ylabel("Leave-one-patient-out paired Δk")
-    axA.set_title("Leave-one-patient-out stability of paired Δk", loc="left", fontsize=8.6)
+    axA.set_xlabel("Omitted patient rank (173 LOPO fits)")
+    axA.set_ylabel("Leave-one-patient-out Δk")
+    axA.set_title("LOPO stability of paired Δk", loc="left", fontsize=8.4)
     axA.legend(loc="lower right", fontsize=6.4)
     axA.text(0.04, 0.94, f"Range across all 173 LOPO omits:\n[{lopo_s['lopo_delta_k'].min():+.3f}, {lopo_s['lopo_delta_k'].max():+.3f}]",
              transform=axA.transAxes, va="top", fontsize=6.8, color="#111111")
 
     axB = fig.add_subplot(gs[0, 1])
-    ps.add_panel_label(axB, "B", x=-0.16, y=1.06)
-    # High-contributor exclusion sensitivity on Aim 1 frailty k
+    ps.add_panel_label(axB, "B", x=-0.22, y=1.06)
     mc = pd.read_csv(ps.RUN_DIR / "aim1/model_comparison_frailty.csv").set_index("stratum")
     items = [
-        ("POOLED_all", "All pooled runs (n=4,337; 268 pts)"),
-        ("POOLED_no_super_contributors", "Excl top-12 high-frequency pts (n=1,973; 256 pts)"),
+        ("POOLED_all", "All pooled runs\n(n=4,337; 268 pts)"),
+        ("POOLED_no_super_contributors", "Excl top-12 pts\n(n=1,973; 256 pts)"),
     ]
     for yi, (st, lbl) in enumerate(items):
         r = mc.loc[st]
         k, lo, hi = float(r["frailty_wb_k"]), float(r["frailty_wb_k_ci_lo"]), float(r["frailty_wb_k_ci_hi"])
         axB.errorbar([k], [yi], xerr=[[k - lo], [hi - k]], fmt="D", markersize=4.8, color=ps.COLOR_NATIVE, ecolor=ps.COLOR_NATIVE, lw=1.4, capsize=2.5)
-        axB.text(k, yi + 0.16, f"k = {k:.3f} [{lo:.3f}–{hi:.3f}]", ha="center", va="bottom", fontsize=7.0)
+        axB.text(hi + 0.02, yi, f"k = {k:.3f}\n[{lo:.3f}–{hi:.3f}]", ha="left", va="center", fontsize=6.8)
     axB.axvline(1.0, color="#444444", linestyle=":", lw=1.0)
     axB.set_yticks([0, 1])
-    axB.set_yticklabels([x[1] for x in items], fontsize=7.1)
+    axB.set_yticklabels([x[1] for x in items], fontsize=7.0)
     axB.set_ylim(-0.5, 1.6)
-    axB.set_xlim(0.45, 1.05)
-    axB.set_xlabel("Native AF frailty Weibull shape k")
-    axB.set_title("Native k without high-contributor patients", loc="left", fontsize=8.6)
+    axB.set_xlim(0.45, 1.08)
+    axB.set_xlabel("Native AF frailty Weibull k")
+    axB.set_title("Native k without top-12 pts", loc="left", fontsize=8.4)
 
     cap = (
         "Supplementary Figure S13. Patient-level influence diagnostics. A, Exhaustive leave-one-patient-out (LOPO) sensitivity of the paired "
@@ -952,23 +957,23 @@ def make_s16() -> None:
     t3 = pd.read_csv(ps.RUN_DIR / "aim3/table3_primary_hrs.csv")
     pmv = pd.read_csv(ps.RUN_DIR / "aim3/pmva_specification_curve.csv")
 
-    w_mm, h_mm = 178.0, 125.0
+    w_mm, h_mm = 178.0, 128.0
     fig = plt.figure(figsize=ps.mm_size(w_mm, h_mm))
-    gs = fig.add_gridspec(1, 2, wspace=0.42)
+    gs = fig.add_gridspec(1, 2, wspace=0.72)
 
     axA = fig.add_subplot(gs[0, 0])
     ps.add_panel_label(axA, "A", x=-0.28, y=1.05)
     preds = [
-        ("log_dur", "Log AF episode duration"),
-        ("AFR_DF_mean", "Atrial fibrillatory rate (mean)"),
-        ("AFR_DF_slope", "AFR slope (final 5 min)"),
-        ("fwave_SampEn_mean", "Terminal f-wave SampEn"),
-        ("VCC", "Ventricular cycle coherence"),
-        ("RR_mean", "Mean R–R interval"),
-        ("PMV_A", "Post-AF PMV (0–120 s)"),
-        ("PAC_count_A", "Post-AF PAC count (0–120 s)"),
-        ("first_PAC_coupling_ms", "First PAC coupling (complete case)"),
-        ("cum_af_sec_before_t0", "Prior cumulative AF exposure"),
+        ("log_dur", "Log AF duration"),
+        ("AFR_DF_mean", "AFR mean"),
+        ("AFR_DF_slope", "AFR slope (5m)"),
+        ("fwave_SampEn_mean", "f-wave SampEn"),
+        ("VCC", "VCC"),
+        ("RR_mean", "Mean R–R"),
+        ("PMV_A", "PMV (0–120 s)"),
+        ("PAC_count_A", "PAC count"),
+        ("first_PAC_coupling_ms", "1st PAC coupling"),
+        ("cum_af_sec_before_t0", "Prior AF sum"),
     ]
     y = np.arange(len(preds))[::-1]
     axA.axvline(1.0, color="#333333", linestyle="--", lw=0.9)
@@ -981,36 +986,38 @@ def make_s16() -> None:
             r = src_df.loc[pk]
             hr, lo, hi = float(r["hr_per_sd"]), float(r["hr_ci_lo"]), float(r["hr_ci_hi"])
             axA.errorbar([hr], [yi + 0.12], xerr=[[hr - lo], [hi - hr]], fmt="o", markersize=4.0, color=ps.COLOR_NATIVE, ecolor=ps.COLOR_NATIVE, lw=1.3, capsize=2.0,
-                         label="Primary / Window A (n=336–449)" if yi == y[0] else "")
+                         label="Primary / Win A (336–449)" if yi == y[0] else "")
         if pk in m120.index:
             r2 = m120.loc[pk]
             hr2, lo2, hi2 = float(r2["hr_per_sd"]), float(r2["hr_ci_lo"]), float(r2["hr_ci_hi"])
             axA.errorbar([hr2], [yi - 0.12], xerr=[[hr2 - lo2], [hi2 - hr2]], fmt="s", markersize=3.6, color="#6B7280", ecolor="#6B7280", lw=1.2, capsize=2.0,
-                         label="Unbiased ≥120-s landmark (n=339)" if yi == y[0] else "")
+                         label="≥120-s landmark (339)" if yi == y[0] else "")
     axA.set_xscale("log")
-    axA.set_xticks([0.35, 0.5, 0.75, 1.0, 1.4, 2.0])
-    axA.set_xticklabels(["0.35", "0.5", "0.75", "1.0", "1.4", "2.0"])
+    from matplotlib.ticker import NullFormatter
+    axA.set_xticks([0.4, 0.7, 1.0, 1.5, 2.2])
+    axA.set_xticklabels(["0.4", "0.7", "1.0", "1.5", "2.2"])
+    axA.xaxis.set_minor_formatter(NullFormatter())
     axA.set_yticks(y)
     axA.set_yticklabels([p[1] for p in preds], fontsize=7.0)
-    axA.set_xlim(0.30, 2.3)
-    axA.set_xlabel("Hazard ratio per SD (95% robust CI)")
-    axA.set_title("Prespecified surface-ECG & history predictors", loc="left", fontsize=8.4)
-    axA.legend(loc="lower right", fontsize=6.0)
+    axA.set_xlim(0.30, 2.5)
+    axA.set_xlabel("Hazard ratio per SD (95% CI)")
+    axA.set_title("Prespecified ECG & history HRs", loc="left", fontsize=8.4)
+    axA.legend(loc="lower left", fontsize=5.8)
 
     axB = fig.add_subplot(gs[0, 1])
-    ps.add_panel_label(axB, "B", x=-0.24, y=1.05)
+    ps.add_panel_label(axB, "B", x=-0.28, y=1.05)
     yp = np.arange(len(pmv))[::-1]
     axB.axvline(1.0, color="#333333", linestyle="--", lw=0.9)
     pmv_lbls = {
-        "primary_marker_eligible_complete_case": "Complete-case PAC (n=336)",
-        "marker_eligible_449_pac_count": "Marker-eligible Window A (n=449)",
-        "ecg_markers_only_449": "ECG-only model (n=449)",
-        "landmark_120s_untruncated": "Landmark 120 s untruncated (n=339)",
-        "landmark_720s_H4b_PMV_A": "Landmark 720 s (PMV_A; n=270)",
-        "landmark_720s_H4b_PMV_D": "Landmark 720 s (PMV_D; n=270)",
-        "H4b_ge30s_landmark720_PMV_A": "Episodes ≥30s, lm 720 s (PMV_A; n=322)",
-        "H4b_ge30s_landmark720_PMV_D": "Episodes ≥30s, lm 720 s (PMV_D; n=322)",
-        "no_super_contributors_clean": "Excl top-12 pts (n=414)",
+        "primary_marker_eligible_complete_case": "Complete-case (336)",
+        "marker_eligible_449_pac_count": "Window A (449)",
+        "ecg_markers_only_449": "ECG-only (449)",
+        "landmark_120s_untruncated": "Landmark 120 s (339)",
+        "landmark_720s_H4b_PMV_A": "Lm 720 s PMV_A (270)",
+        "landmark_720s_H4b_PMV_D": "Lm 720 s PMV_D (270)",
+        "H4b_ge30s_landmark720_PMV_A": "≥30s, lm 720s A (322)",
+        "H4b_ge30s_landmark720_PMV_D": "≥30s, lm 720s D (322)",
+        "no_super_contributors_clean": "Excl top-12 pts (414)",
     }
     for yi, r in zip(yp, pmv.itertuples(index=False)):
         axB.errorbar([r.hr_per_sd], [yi], xerr=[[r.hr_per_sd - r.hr_ci_lo], [r.hr_ci_hi - r.hr_per_sd]],
@@ -1047,7 +1054,7 @@ def make_s17() -> None:
 
     axA = fig.add_subplot(gs[0, 0])
     ps.add_panel_label(axA, "A", x=-0.16, y=1.06)
-    models = [("history_only_matched_449", "History-only", ps.COLOR_NATIVE), ("ecg_markers_only_449", "ECG-only", "#6B7280"), ("combined_matched_449", "Combined", ps.COLOR_RECON)]
+    models = [("history_only_matched_449", "History-only", ps.COLOR_NATIVE), ("ecg_markers_only_449", "ECG-only", "#6B7280"), ("marker_eligible_449_pac_count", "Combined", ps.COLOR_RECON)]
     splits = [("5fold_patient_CV", "5-fold CV\n(mean)"), ("IRIDIA", "LOCO:\nIRIDIA-AF"), ("SHDB", "LOCO:\nSHDB-AF"), ("LTAFDB", "LOCO:\nLTAFDB")]
     x = np.arange(len(splits))
     bw = 0.25
@@ -1076,7 +1083,7 @@ def make_s17() -> None:
     axB.plot([0, 1], [0, 1], color="#333333", linestyle="--", lw=0.9, label="Ideal calibration")
     for coh in ["IRIDIA", "SHDB", "LTAFDB"]:
         sub = cal[cal["held_out_cohort"] == coh].sort_values("bin")
-        sl = loco[(loco["model_spec"] == "combined_matched_449") & (loco["validation_type"] == "LOCO") & (loco["split"] == coh)].iloc[0]["calibration_slope"]
+        sl = loco[(loco["model_spec"] == "marker_eligible_449_pac_count") & (loco["validation_type"] == "LOCO") & (loco["split"] == coh)].iloc[0]["calibration_slope"]
         axB.plot(sub["pred_risk_360s"], sub["obs_risk_360s"], marker=ps.COHORT_MARKERS[coh], markersize=4.2,
                  color=ps.COHORT_COLORS[coh], lw=1.4, label=f"{ps.COHORT_LABELS[coh]} (slope={sl:.2f})")
     axB.set_xlim(0, 1.03)
@@ -1132,11 +1139,11 @@ def make_s18() -> None:
     ax.set_xticks([0, 1, 2])
     ax.set_xticklabels(["Visit 1", "Visit 2", "Visit 3"])
     ax.set_title("All 9 repeat-eligible IRIDIA-AF patients (6-min recurrence numerator/denominator)", loc="left", fontsize=8.8)
-    ax.text(0.98, 0.96,
+    ax.text(0.98, 0.04,
             f"1/9 patients (patient_045) had nonzero\nrapid recurrence across eligible visits.\n"
             f"Raw ICC(1,1)={r_icc['icc_1_1']:.2f} collapses without patient_045\n"
             f"({int(r_icc['n_boot_undefined_zero_var'])}/500 bootstrap resamples zero-var).",
-            transform=ax.transAxes, ha="right", va="top", fontsize=6.7, color="#111111",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5, color="#111111",
             bbox=dict(boxstyle="square,pad=0.25", facecolor="#FFFFFF", edgecolor="#D1D5DB", lw=0.6))
 
     cap = (
@@ -1184,9 +1191,9 @@ def make_s19() -> None:
     ax.set_xlabel("Recording clock time bin (4-hour intervals)")
     ax.set_ylabel("6-min AF recurrence proportion (%)")
     ax.set_title("Lack of cross-cohort circadian replication (recording start-time headers)", loc="left", fontsize=8.8)
-    ax.legend(loc="center right", fontsize=6.6)
-    ax.text(0.02, 0.36, "Note: PhysioNet LTAFDB archival dates\nare de-identified; clock validity across\nsites is not independently confirmed.",
-            transform=ax.transAxes, fontsize=6.5, color="#444444", va="center")
+    ax.legend(bbox_to_anchor=(0.98, 0.44), loc="center right", ncol=2, fontsize=6.2)
+    ax.text(0.02, 0.44, "Note: PhysioNet LTAFDB archival dates\nare de-identified; clock validity across\nsites is not independently confirmed.",
+            transform=ax.transAxes, fontsize=6.4, color="#444444", va="center")
 
     cap = (
         "Supplementary Figure S19. Six-minute AF recurrence across 4-h clock-time intervals by cohort using WFDB/metadata recording start timestamps. "

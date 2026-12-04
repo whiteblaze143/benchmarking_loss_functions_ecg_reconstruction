@@ -1,0 +1,1 @@
+HRS Option B (Clinical measurement emphasis). A, Observed IRIDIA-AF Holter histories. B, Cumulative 24-h AF exposure vs longest run across 383 complete 24-h windows. C, Six-hour threshold discordance across cohorts. D, Primary paired frailty-adjusted Weibull hazard shift.

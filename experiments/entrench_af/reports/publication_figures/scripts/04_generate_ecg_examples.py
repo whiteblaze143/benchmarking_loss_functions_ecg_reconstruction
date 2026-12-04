@@ -80,7 +80,14 @@ def is_usable_ecg(sig: np.ndarray) -> bool:
     if not np.all(np.isfinite(sig)):
         return False
     ptp = np.ptp(sig, axis=0)
-    return bool(np.all(ptp > 0.15) and np.all(ptp < 12.0))
+    if not (np.all(ptp > 0.15) and np.all(ptp < 12.0)):
+        return False
+    # Reject hardware calibration square-waves or flat-segments (>35% exact-zero diffs in either channel)
+    for ch in (0, 1):
+        d = np.abs(np.diff(sig[:, ch]))
+        if float(np.mean(d < 1e-6)) > 0.35:
+            return False
+    return True
 
 
 def plot_ecg_example(
@@ -137,7 +144,7 @@ def plot_ecg_example(
     axA.plot(t_ov - event_time_sec, c0 + span * 0.55, color="#111111", lw=0.6)
     axA.plot(t_ov - event_time_sec, c1 - span * 0.55, color="#374151", lw=0.6)
     axA.axvline(0.0, color=ps.COLOR_RECON, lw=1.1, linestyle="-")
-    if second_marker_sec is not None:
+    if second_marker_sec is not None and (t_ov[0] <= second_marker_sec <= t_ov[-1]):
         axA.axvline(second_marker_sec - event_time_sec, color=ps.COLOR_NATIVE, lw=1.0, linestyle="--")
         axA.text(second_marker_sec - event_time_sec + 0.3, span * 0.95, second_marker_lbl or "", fontsize=6.5, color=ps.COLOR_NATIVE, va="top")
     axA.axvspan(diag_s - event_time_sec, diag_e - event_time_sec, color="#DCE8F2", alpha=0.45, zorder=0)
@@ -261,23 +268,27 @@ def select_and_build_ecg_gallery() -> None:
     try_candidates(c2, "onset_sec", "ECG02", "Clearly observed AF onset", "AF onset after sinus baseline (SHDB-AF)",
                    lambda r: str(r.prev_rhythm_class or "Sinus"), lambda r: "AF onset")
 
-    # ECG03: AF offset followed by organized atrial / sinus rhythm (IRIDIA-AF)
-    c3 = ev[(ev["cohort"] == "IRIDIA") & (ev["terminates_to_confirmed_sinus"].astype(bool)) & (ev["dur_sec"] >= 300) & (ev["sqi_bsqi_postA"].fillna(0) >= 0.85)]
-    try_candidates(c3, "t0", "ECG03", "AF offset -> organized non-AF rhythm", "AF offset to non-AF rhythm (IRIDIA-AF)",
-                   lambda r: "AF", lambda r: str(r.next_rhythm_class or "Non-AF"))
+    # ECG03: AF offset followed by non-AF rhythm (IRIDIA-AF, >=60 s)
+    c3 = ev[(ev["cohort"] == "IRIDIA") & (ev["event"] == 1) & (ev["dur_sec"] >= 120) & (ev["followup_rem_sec"] >= 30) & (ev["sqi_bsqi_postA"].fillna(0) >= 0.70)]
+    if c3.empty:
+        c3 = ev[(ev["cohort"] == "IRIDIA") & (ev["dur_sec"] >= 60) & (ev["followup_rem_sec"] >= 30)]
+    try_candidates(c3, "t0", "ECG03", "AF offset -> non-AF rhythm", "AF offset to non-AF rhythm (IRIDIA-AF)",
+                   lambda r: "AF", lambda r: "IRIDIA non-AF")
 
-    # ECG04: AF offset followed by organized atrial rhythm (SHDB-AF, OAT or strict N)
-    c4 = ev[(ev["cohort"] == "SHDB") & (ev["next_rhythm_class"] == "OAT") & (ev["dur_sec"] >= 30) & (ev["followup_rem_sec"] > 30)]
+    # ECG04: AF offset followed by organized atrial tachyarrhythmia (SHDB-AF / LTAFDB ORGANIZED_ATRIAL)
+    c4 = ev[(ev["cohort"] == "SHDB") & (ev["next_rhythm_class"] == "ORGANIZED_ATRIAL") & (ev["dur_sec"] >= 30) & (ev["followup_rem_sec"] >= 20)]
     if c4.empty:
-        c4 = ev[(ev["cohort"] == "SHDB") & (ev["terminates_to_strict_n"].astype(bool)) & (ev["dur_sec"] >= 120) & (ev["sqi_bsqi_postA"].fillna(0) >= 0.85)]
-    try_candidates(c4, "t0", "ECG04", "AF offset -> organized atrial rhythm", "AF offset to organized rhythm (SHDB-AF)",
-                   lambda r: "AF", lambda r: str(r.next_rhythm_class or "N_sinus"))
+        c4 = ev[(ev["cohort"] == "LTAFDB") & (ev["next_rhythm_class"] == "ORGANIZED_ATRIAL") & (ev["dur_sec"] >= 30) & (ev["followup_rem_sec"] >= 20)]
+    try_candidates(c4, "t0", "ECG04", "AF offset -> organized atrial rhythm", "AF offset to organized atrial tachyarrhythmia",
+                   lambda r: "AF", lambda r: "Organized atrial (OAT)")
 
-    # ECG05: AF offset followed by rapid reinitiation (IRIDIA-AF, gap 5-18s so visible in overview!)
-    c5 = ev[(ev["cohort"] == "IRIDIA") & (ev["event"] == 1) & (ev["time_to_reinit_sec"].between(4.0, 20.0))].copy()
+    # ECG05: AF offset followed by rapid reinitiation (IRIDIA-AF, gap <= 25s so both boundaries fit overview!)
+    c5 = ev[(ev["cohort"] == "IRIDIA") & (ev["event"] == 1) & (ev["time_to_reinit_sec"].between(4.0, 25.0))].copy()
+    if c5.empty:
+        c5 = ev[(ev["cohort"] == "IRIDIA") & (ev["event"] == 1) & (ev["time_to_reinit_sec"].between(4.0, 60.0))].copy()
     c5["next_on"] = c5["t0"] + c5["time_to_reinit_sec"]
     try_candidates(c5, "t0", "ECG05", "AF offset -> rapid reinitiation", "Rapid post-termination AF reinitiation (IRIDIA-AF)",
-                   lambda r: "AF", lambda r: f"Gap ({r.time_to_reinit_sec:.1f} s)", ov_pre=10.0, ov_post=24.0,
+                   lambda r: "AF", lambda r: f"Non-AF gap ({r.time_to_reinit_sec:.1f} s)", ov_pre=10.0, ov_post=30.0,
                    second_col="next_on", second_lbl="Next AF onset")
 
     # ECG06: AF offset followed by rapid reinitiation (LTAFDB, gap 5-18s)
@@ -288,16 +299,16 @@ def select_and_build_ecg_gallery() -> None:
                    second_col="next_on", second_lbl="Next AF onset")
 
     # ECG07: Ventricular rhythm interruption with uncertain atrial activity (LTAFDB)
-    c7 = ev[(ev["cohort"] == "LTAFDB") & (ev["next_rhythm_class"] == "V") & (ev["followup_rem_sec"] > 20)]
+    c7 = ev[(ev["cohort"] == "LTAFDB") & (ev["next_rhythm_class"] == "VENTRICULAR_OR_ECTOPIC") & (ev["followup_rem_sec"] > 20)]
     try_candidates(c7, "t0", "ECG07", "Ventricular rhythm interruption", "Ventricular rhythm interruption (atrial rhythm uncertain; LTAFDB)",
-                   lambda r: "AF", lambda r: "V rhythm label")
+                   lambda r: "AF", lambda r: "Ventricular label")
 
-    # ECG08: Ventricular rhythm interruption or OAT in SHDB-AF
-    c8 = ev[(ev["cohort"] == "SHDB") & (ev["next_rhythm_class"] == "V") & (ev["followup_rem_sec"] > 20)]
+    # ECG08: Ventricular rhythm / sinus bradycardia interruption (SHDB-AF / LTAFDB)
+    c8 = ev[(ev["cohort"] == "SHDB") & (ev["next_rhythm_class"] == "VENTRICULAR_OR_ECTOPIC") & (ev["followup_rem_sec"] > 15)]
     if c8.empty:
-        c8 = ev[(ev["cohort"] == "SHDB") & (ev["next_rhythm_class"] == "N_sinus") & (ev["time_to_reinit_sec"].between(5.0, 20.0))]
-    try_candidates(c8, "t0", "ECG08", "Ventricular / short interruption", "Annotated interruption in SHDB-AF",
-                   lambda r: "AF", lambda r: str(r.next_rhythm_class))
+        c8 = ev[(ev["cohort"] == "LTAFDB") & (ev["next_rhythm_class"] == "SINUS_BRADYCARDIA") & (ev["followup_rem_sec"] > 20)]
+    try_candidates(c8, "t0", "ECG08", "Ventricular / bradycardia transition", "Annotated non-AF transition",
+                   lambda r: "AF", lambda r: str(r.next_rhythm_class).replace("_", " ").title())
 
     # ECG09: Sustained continuous AF (mid-episode IRIDIA-AF > 6 h)
     c9 = runs_ko[(runs_ko["cohort"] == "IRIDIA") & (runs_ko["dur_sec"] >= 21600)].copy()
@@ -310,21 +321,23 @@ def select_and_build_ecg_gallery() -> None:
     try_candidates(c10, "t0", "ECG10", "Fragmented PAF contributing to ≥6-h daily day", "Fragmented PAF episode transition inside ≥6-h day (IRIDIA-AF record_141)",
                    lambda r: "AF run", lambda r: str(r.next_rhythm_class or "Non-AF"))
 
-    # ECG11: Cross-day boundary during continuous bridged AF (IRIDIA record_009 at t = 86,400 s)
-    c11 = runs_ko[(runs_ko["cohort"] == "IRIDIA") & (runs_ko["record"] == "record_009")].copy()
+    # ECG11: Cross-day boundary during continuous bridged AF (test all cross-day AF runs at t=86,400 or 172,800s!)
+    cross_recs = list(audit["record"].unique())
+    c11 = runs_ko[(runs_ko["cohort"] == "IRIDIA") & (runs_ko["record"].isin(cross_recs)) & (runs_ko["onset_sec"] < 86380.0) & (runs_ko["offset_sec"] > 86420.0)].copy()
     c11["boundary_24h"] = 86400.0
-    try_candidates(c11, "boundary_24h", "ECG11", "Cross-day boundary during bridged AF", "24-h observation boundary inside continuous 41.5-h AF run (IRIDIA-AF record_009)",
+    try_candidates(c11, "boundary_24h", "ECG11", "Cross-day boundary during continuous AF", "24-h observation boundary inside continuous multi-day AF (IRIDIA-AF)",
                    lambda r: "Day 0 AF", lambda r: "Day 1 AF (continuous)")
 
-    # ECG12: Indeterminate / unknown rhythm boundary adjoining AF (LTAFDB / SHDB / IRIDIA)
-    c12 = ev[(ev["next_rhythm_class"] == "unknown") & (ev["dur_sec"] >= 30) & (ev["followup_rem_sec"] > 20)]
-    if c12.empty:
-        c12 = runs_ko[(runs_ko["prev_rhythm_class"] == "unknown") & (runs_ko["onset_sec"] > 30)]
-        t_col12 = "onset_sec"
+    # ECG12: Indeterminate / unknown rhythm boundary strictly inside recording (>120 s from start)
+    itv = pd.read_parquet(ps.RUN_DIR / "stage1/rhythm_intervals.parquet").sort_values(["cohort", "record", "start_sec"])
+    unk_df = itv[(itv["rhythm"].astype(str).str.lower() == "unknown") & (itv["start_sec"] > 120.0) & (itv["dur_sec"] >= 3.0)].copy()
+    if unk_df.empty:
+        unk_df = itv[(itv["rhythm"].astype(str).str.lower() == "unknown") & (itv["end_sec"] > 120.0)].copy()
+        unk_df["t_bound"] = unk_df["end_sec"]
     else:
-        t_col12 = "t0"
-    try_candidates(c12, t_col12, "ECG12", "Indeterminate / unknown rhythm transition", "AF adjoining indeterminate/unknown rhythm label",
-                   lambda r: "AF" if t_col12 == "t0" else "Unknown", lambda r: "Unknown" if t_col12 == "t0" else "AF")
+        unk_df["t_bound"] = unk_df["start_sec"]
+    try_candidates(unk_df, "t_bound", "ECG12", "Indeterminate / unknown rhythm transition", "Indeterminate or unannotated rhythm boundary",
+                   lambda r: "Known rhythm", lambda r: "Unknown / unannotated")
 
     man_df = pd.DataFrame(manifest_rows)
     out_man = ps.PUB_ROOT / "ecg_examples" / "ecg_case_selection_manifest.csv"

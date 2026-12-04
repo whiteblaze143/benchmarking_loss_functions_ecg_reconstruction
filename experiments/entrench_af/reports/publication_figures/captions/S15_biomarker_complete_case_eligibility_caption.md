@@ -1,0 +1,1 @@
+Supplementary Figure S15. Selection from 2,346 qualifying AF terminations to 336–449 surface-ECG biomarker-eligible events (A), and corresponding reduction in observed rapid reinitiations across post-termination landmark windows (B). Post-termination sinus window requirements selectively exclude rapid reinitiations occurring during the initial 120–720 s.

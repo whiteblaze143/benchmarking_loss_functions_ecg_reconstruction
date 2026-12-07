@@ -1,0 +1,81 @@
+study,horizon_sec,cohort,subgroup,supported,episodes,patients,events,controls,event_patients,control_patients
+onset_360s,360,IRIDIA,Overall,True,140,44,60,80,22,37
+onset_360s,360,SHDB,Overall,True,551,42,433,118,36,33
+onset_1800s,1800,IRIDIA,Overall,True,140,44,82,57,28,33
+onset_1800s,1800,SHDB,Overall,True,551,42,499,52,37,27
+onset_3600s,3600,IRIDIA,Overall,True,140,44,94,44,32,29
+onset_3600s,3600,IRIDIA,Female,True,43,19,28,14,13,12
+onset_3600s,3600,IRIDIA,Male,True,97,25,66,30,19,17
+onset_3600s,3600,IRIDIA,Age <65,False,24,9,17,7,6,6
+onset_3600s,3600,IRIDIA,Age 65–74,True,45,14,31,13,11,8
+onset_3600s,3600,IRIDIA,Age ≥75,True,71,21,46,24,15,15
+onset_3600s,3600,IRIDIA,Age <75,True,69,23,48,20,17,14
+onset_3600s,3600,SHDB,Overall,True,551,42,518,33,40,22
+onset_3600s,3600,SHDB,Female,True,155,17,139,16,16,13
+onset_3600s,3600,SHDB,Male,True,396,25,379,17,24,9
+onset_3600s,3600,SHDB,Paroxysmal AF,True,454,36,423,31,34,20
+onset_3600s,3600,SHDB,Persistent AF,False,97,6,95,2,6,2
+onset_3600s,3600,SHDB,Age <65,False,58,9,54,4,9,4
+onset_3600s,3600,SHDB,Age 65–74,True,312,17,296,16,15,10
+onset_3600s,3600,SHDB,Age ≥75,True,181,16,168,13,16,8
+onset_3600s,3600,SHDB,Age <75,True,370,26,350,20,24,14
+onset_3600s,3600,SHDB,Prior ablation,False,135,12,131,4,12,4
+onset_3600s,3600,SHDB,No prior ablation,True,416,30,387,29,28,18
+onset_7200s,7200,IRIDIA,Overall,True,140,44,105,32,35,23
+onset_7200s,7200,SHDB,Overall,True,551,42,532,19,42,15
+onset_21600s,21600,IRIDIA,Overall,False,140,44,129,8,41,8
+onset_21600s,21600,SHDB,Overall,False,551,42,543,8,42,8
+onset_last_duration,3600,IRIDIA,Overall,True,124,38,88,34,31,23
+onset_last_duration,3600,IRIDIA,Female,False,34,14,25,8,12,7
+onset_last_duration,3600,IRIDIA,Male,True,90,24,63,26,19,16
+onset_last_duration,3600,IRIDIA,Age <65,False,23,8,17,6,6,5
+onset_last_duration,3600,IRIDIA,Age 65–74,True,37,12,26,10,10,7
+onset_last_duration,3600,IRIDIA,Age ≥75,True,64,18,45,18,15,11
+onset_last_duration,3600,IRIDIA,Age <75,True,60,20,43,16,16,12
+onset_last_duration,3600,SHDB,Overall,True,544,42,513,31,38,22
+onset_last_duration,3600,SHDB,Female,True,151,17,136,15,15,13
+onset_last_duration,3600,SHDB,Male,True,393,25,377,16,23,9
+onset_last_duration,3600,SHDB,Paroxysmal AF,True,447,36,418,29,32,20
+onset_last_duration,3600,SHDB,Persistent AF,False,97,6,95,2,6,2
+onset_last_duration,3600,SHDB,Age <65,False,58,9,54,4,9,4
+onset_last_duration,3600,SHDB,Age 65–74,True,309,17,293,16,14,10
+onset_last_duration,3600,SHDB,Age ≥75,True,177,16,166,11,15,8
+onset_last_duration,3600,SHDB,Age <75,True,367,26,347,20,23,14
+onset_last_duration,3600,SHDB,Prior ablation,False,134,12,130,4,12,4
+onset_last_duration,3600,SHDB,No prior ablation,True,410,30,383,27,26,18
+minute30_density,3600,IRIDIA,Overall,True,57,33,20,35,16,24
+minute30_density,3600,IRIDIA,Female,False,20,14,10,9,9,8
+minute30_density,3600,IRIDIA,Male,True,37,19,10,26,7,16
+minute30_density,3600,IRIDIA,Age <65,False,9,6,2,7,2,6
+minute30_density,3600,IRIDIA,Age 65–74,False,18,9,8,10,5,7
+minute30_density,3600,IRIDIA,Age ≥75,True,30,18,10,18,9,11
+minute30_density,3600,IRIDIA,Age <75,True,27,15,10,17,7,13
+minute30_density,3600,SHDB,Overall,True,52,27,30,22,17,16
+minute30_density,3600,SHDB,Female,True,22,15,11,11,9,9
+minute30_density,3600,SHDB,Male,True,30,12,19,11,8,7
+minute30_density,3600,SHDB,Paroxysmal AF,True,49,25,28,21,16,15
+minute30_density,3600,SHDB,Persistent AF,False,3,2,2,1,1,1
+minute30_density,3600,SHDB,Age <65,False,5,4,2,3,1,3
+minute30_density,3600,SHDB,Age 65–74,True,25,12,15,10,8,7
+minute30_density,3600,SHDB,Age ≥75,False,22,11,13,9,8,6
+minute30_density,3600,SHDB,Age <75,True,30,16,17,13,9,10
+minute30_density,3600,SHDB,Prior ablation,False,9,7,6,3,5,3
+minute30_density,3600,SHDB,No prior ablation,True,43,20,24,19,12,13
+minute30_last_duration,3600,IRIDIA,Overall,True,46,27,17,27,13,20
+minute30_last_duration,3600,IRIDIA,Female,False,13,9,8,4,7,4
+minute30_last_duration,3600,IRIDIA,Male,False,33,18,9,23,6,16
+minute30_last_duration,3600,IRIDIA,Age <65,False,8,5,2,6,2,5
+minute30_last_duration,3600,IRIDIA,Age 65–74,False,14,7,6,8,3,7
+minute30_last_duration,3600,IRIDIA,Age ≥75,False,24,15,9,13,8,8
+minute30_last_duration,3600,IRIDIA,Age <75,False,22,12,8,14,5,12
+minute30_last_duration,3600,SHDB,Overall,True,49,27,29,20,16,16
+minute30_last_duration,3600,SHDB,Female,True,20,15,10,10,8,9
+minute30_last_duration,3600,SHDB,Male,True,29,12,19,10,8,7
+minute30_last_duration,3600,SHDB,Paroxysmal AF,True,46,25,27,19,15,15
+minute30_last_duration,3600,SHDB,Persistent AF,False,3,2,2,1,1,1
+minute30_last_duration,3600,SHDB,Age <65,False,5,4,2,3,1,3
+minute30_last_duration,3600,SHDB,Age 65–74,True,24,12,14,10,7,7
+minute30_last_duration,3600,SHDB,Age ≥75,False,20,11,13,7,8,6
+minute30_last_duration,3600,SHDB,Age <75,True,29,16,16,13,8,10
+minute30_last_duration,3600,SHDB,Prior ablation,False,8,7,5,3,4,3
+minute30_last_duration,3600,SHDB,No prior ablation,True,41,20,24,17,12,13

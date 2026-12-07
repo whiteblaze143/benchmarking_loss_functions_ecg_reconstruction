@@ -104,3 +104,7 @@ Average precision depends on the frequency of the positive outcome. Read each ch
 ## Longer pre-onset histories
 
 A matched comparison of six hours with 12 and 18 hours found no reproducible improvement in one-hour Brier score. A 24-hour lookback left too few episodes for cross-cohort comparison. [Longer-lookback ablation and full results](AMBULATORY_LONGER_LOOKBACK_ABLATION.md)
+
+## Age and sex sensitivity
+
+The original ambulatory models had no age or sex terms. The matched two-cohort refits and subgroup denominators are in the [age and sex sensitivity report](AMBULATORY_AGE_SEX_SENSITIVITY.md).

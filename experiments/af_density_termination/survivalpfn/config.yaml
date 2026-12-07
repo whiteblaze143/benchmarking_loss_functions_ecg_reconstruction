@@ -1,0 +1,15 @@
+package: survivalpfn==0.1.0
+checkpoint:
+  repository: shi-ang/SurvivalPFN
+  filename: survivalpfn_v0.1.pt
+  revision: a4ccf9950c73723ca20296f624e649f344e2165a
+  sha256: a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb
+primary_history_hours: 6
+horizons_seconds: [360, 900, 1800, 3600, 7200, 21600]
+primary_horizon_seconds: 3600
+original_patient_fold_seed: 388
+repeat_patient_fold_seeds: [389, 390]
+context_sizes: [512, 1024, 2048]
+context_draw_seeds: [388, 389, 390, 391, 392]
+bootstrap_replicates: 1000
+bootstrap_seed: 921

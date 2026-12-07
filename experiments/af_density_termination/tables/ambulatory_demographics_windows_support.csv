@@ -1,0 +1,21 @@
+study,horizon_sec,cohort,subgroup,supported,episodes,patients,events,controls,event_patients,control_patients,fit_issue
+6_vs_1_on_6h,3600,IRIDIA,Overall,True,85,32,65,18,26,14,
+6_vs_1_on_6h,3600,SHDB,Overall,True,514,37,483,31,34,20,
+6_vs_1_on_1h,3600,IRIDIA,Overall,True,85,32,65,18,26,14,
+6_vs_1_on_1h,3600,SHDB,Overall,True,514,37,483,31,34,20,
+6_vs_3_on_6h,3600,IRIDIA,Overall,True,115,35,82,31,29,22,
+6_vs_3_on_6h,3600,SHDB,Overall,True,540,42,508,32,39,21,
+6_vs_3_on_3h,3600,IRIDIA,Overall,True,115,35,82,31,29,22,
+6_vs_3_on_3h,3600,SHDB,Overall,True,540,42,508,32,39,21,
+6_vs_12_on_6h,3600,IRIDIA,Overall,True,117,36,78,37,24,24,
+6_vs_12_on_6h,3600,SHDB,Overall,True,398,30,376,22,27,15,
+6_vs_12_on_12h,3600,IRIDIA,Overall,True,117,36,78,37,24,24,
+6_vs_12_on_12h,3600,SHDB,Overall,True,398,30,376,22,27,15,
+6_vs_18_on_6h,3600,IRIDIA,Overall,True,72,22,45,25,16,14,
+6_vs_18_on_6h,3600,SHDB,Overall,True,280,19,270,10,17,9,
+6_vs_18_on_18h,3600,IRIDIA,Overall,True,72,22,45,25,16,14,
+6_vs_18_on_18h,3600,SHDB,Overall,True,280,19,270,10,17,9,
+6_vs_24_on_6h,3600,IRIDIA,Overall,False,44,13,21,23,8,12,Training model did not converge or was rank deficient
+6_vs_24_on_6h,3600,SHDB,Overall,False,1,1,1,0,1,0,
+6_vs_24_on_24h,3600,IRIDIA,Overall,False,44,13,21,23,8,12,Training model did not converge or was rank deficient
+6_vs_24_on_24h,3600,SHDB,Overall,False,1,1,1,0,1,0,

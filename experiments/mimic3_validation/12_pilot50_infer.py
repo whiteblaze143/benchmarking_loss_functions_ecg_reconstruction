@@ -100,11 +100,11 @@ def main():
             hdr = wfdb.rdheader(f"{DEST}/{rel_dir}/{sn}")
             if hdr.fs != fs or hdr.sig_len != round(s1 * fs) - round(s0 * fs):
                 raise ValueError(f"Segment clock disagrees with master: {wf}/{sn}")
-            verify_signal_lengths(hdr, f"{DEST}/{rel_dir}")
             ci, ch = pick_ecg(hdr.sig_name)
             if ci is None:
                 if cur: blocks.append(cur); cur = []
                 continue
+            verify_signal_lengths(hdr, f"{DEST}/{rel_dir}")
             cur.append((sn, s0, s1, ci, ch))
         if cur: blocks.append(cur)
 

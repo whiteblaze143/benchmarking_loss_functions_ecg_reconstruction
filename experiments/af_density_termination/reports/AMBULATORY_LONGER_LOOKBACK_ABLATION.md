@@ -53,3 +53,17 @@ Six hours remains the best-supported primary window. Twelve and eighteen hours a
 We compared six and 24 hours in the **same 44 episodes from 13 IRIDIA-AF patients**, with 21 observed endings within one hour and 23 episodes observed continuing past one hour. This was a separate within-cohort evaluation. All episodes from a patient were held out together. We used logistic models with fixed L2 regularization (C=1) and predictor scaling fit inside each training split. This choice limits unstable coefficients in the small sample. Both lookbacks used the same procedure and no tuning. The 500 patient bootstrap draws repeated the full leave-one-patient-out procedure, keeping duplicated draws of the same patient together. A second analysis deleted each patient and refit the cross-validation comparison to assess sensitivity to individual patients.
 
 The median absolute density change across paired episodes was 0.095, with rank correlation 0.043. Median six-hour density was 1 in both outcome groups. Median 24-hour density was approximately 0.907 in both. Density alone had descriptive AUROC of 0.487 at six hours and 0.490 at 24 hours for observed one-hour ending. Those unadjusted scores are calculated within the sample.
+
+| Evaluation | Histories compared | Change in AUROC | Change in Brier |
+|---|---|---:|---:|
+| At onset, 44 episodes / 13 patients | History alone, 24 h minus 6 h | −0.021 (−0.363 to +0.524) | +0.026 (−0.122 to +0.152) |
+| At onset, 44 episodes / 13 patients | History plus density, 24 h minus 6 h | +0.058 (−0.338 to +0.546) | +0.001 (−0.151 to +0.126) |
+| At onset, 36 episodes / 11 patients with a completed prior run at both widths | History plus last duration, 24 h minus 6 h | −0.244 (−0.457 to +0.405) | +0.071 (−0.123 to +0.178) |
+| At minute 30, 27 episodes / 12 patients | History alone, 24 h minus 6 h | +0.550 | −0.072 |
+| At minute 30, 27 episodes / 12 patients | History plus density, 24 h minus 6 h | +0.293 | −0.041 |
+
+At onset, neither window gave strong discrimination. Adding density to 24-hour history improved the Brier point estimate by 0.018, with a 95% interval spanning both benefit and harm. For the direct lookback comparison of history plus density, refitting after deleting each patient gave Brier changes from −0.041 to +0.023. In the completed-prior subset the last-duration model got worse at 24 hours on the point estimates, with wide intervals.
+
+The minute-30 subset had only seven next-hour endings from four patients. The stronger 24-hour point estimate for history alone was driven partly by the very low six-hour AUROC (0.171 versus 0.721). The direction held across single-patient deletions, but only 438/500 patient draws had both outcome classes in every training split, so the 95% intervals were withheld under the 90% usability rule. The landmark gain is exploratory and needs more independent episodes. Adding density to the 24-hour landmark model changed AUROC by +0.014 and worsened Brier by +0.002 on the point estimates.
+
+[All 14 point scores, bootstrap support and patient-deletion ranges](../tables/long_lookback_24h_iridia_metrics.csv) · [Within-cohort analysis code](../ambulatory_24h_iridia_sensitivity.py)

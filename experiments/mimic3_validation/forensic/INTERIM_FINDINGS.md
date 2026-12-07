@@ -1,0 +1,13 @@
+# Interim Bashar boundary audit
+
+The inventory records the original workbook value and type, number format, the previously parsed seconds, master recording clock, sample index and old and corrected ArNet2 matching outcomes for all 136 workbook boundary slots. Forty-six boundary values are populated. The populated values comprise 33 time objects, 8 timedeltas, 4 strings and 1 datetime. All populated parsed values lie within the corresponding master recording bounds. This inventory reproduces the existing parser's values. Independent conversion, deduplication eligibility and local waveform or prediction inspection are still needed before classifying them as verified.
+
+For decoded ArNet2, the original timing table has 14 onsets and 13 offsets. Four onset errors and one offset error are exactly zero. The original evaluator clips the predicted interval to the reference AF interval before calculating the first onset and last offset. Consequently, a prediction extending past a reference boundary is forced to equal that boundary and can produce a zero error. The corrected evaluator chooses the single overlapping predicted episode with the greatest overlap and requires its relevant endpoint to lie strictly inside usable coverage. It reports 14 unmatched onsets and 13 unmatched offsets. This change in endpoint construction and eligibility can explain why the methods differ, but the individual causes of nonmatches have not yet been determined.
+
+The currently available corrected and original timing estimates should not be interpreted as independent confirmation of transition accuracy. Manual waveform review and a boundary-by-boundary investigation remain open.
+
+## Boundary trace and independent duration conversion
+
+An independent conversion using the workbook epoch and openpyxl's Excel serial conversion agrees with all 46 populated onset and offset values to within 10 microseconds. Synthetic tests cover time, timedelta, numeric Excel day, long-duration string, datetime, reference clipping, usable-mask gaps and endpoints.
+
+The decoded ArNet2 trace reproduces every one of the 27 eligible unmatched results from the corrected table. In all 27, the selected maximum-overlap predicted episode ends or begins exactly at the boundary of usable coverage, which makes the strict-interior test fail. Twenty reference boundaries fall outside the interior of usable coverage and seven lie inside it. This finding establishes the immediate matching failure, while waveform review and inspection of local rhythm predictions are still necessary to explain each underlying transition. See arnet2_boundary_match_trace.csv.

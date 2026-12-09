@@ -1,0 +1,8 @@
+stage,n_ep,n_pt,notes
+1_frozen_6m_landmarks,618,201,All 618 frozen 6m landmarks
+2_active_AF_at_landmark,615,201,Excludes 3 LTAFDB nonAF-at-landmark exceptions
+3_complete_1h_followup,583,196,"Complete known rhythm [t_L, t_L+1h)"
+4_complete_3h_followup,520,175,"Complete known rhythm [t_L, t_L+3h)"
+5_complete_6h_followup_PRIMARY,435,162,Primary 6h observed-window population
+6_complete_6h_and_defined_density,305,84,Primary 6h + defined 6h pre-onset Charitos density
+7_complete_12h_followup,249,113,"Complete known rhythm [t_L, t_L+12h)"

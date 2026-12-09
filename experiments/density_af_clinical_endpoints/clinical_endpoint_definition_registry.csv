@@ -1,0 +1,14 @@
+endpoint_id,name,category,landmark,horizon,population_eligibility,units_range,primary_or_secondary,notes
+EP01,future_af_minutes_6h,cumulative_exposure,onset+360s,6h (21600s),Active AF at landmark + 6h pre-onset + 6h known follow-up,minutes [0..360],primary,Raw annotated AF occupancy clipped to [t_L t_L+6h)
+EP02,future_af_burden_6h,cumulative_exposure,onset+360s,6h (21600s),Same as EP01,fraction [0..1],primary,EP01 / 360 min
+EP03,future_index_remaining_min_6h,decomposition,onset+360s,6h (21600s),Same as EP01,minutes [0..360],secondary,Remaining duration of index AF episode in [t_L t_L+6h)
+EP04,future_recurrent_af_min_6h,decomposition,onset+360s,6h (21600s),Same as EP01,minutes [0..360],secondary,EP01 minus EP03 (subsequent AF episodes)
+EP05,reinit_any_6h,sustained_reinitiation,offset_sec,6h (21600s),Observed AF->nonAF offset + 6h known follow-up,binary + time-to-event,secondary,Any AF onset within 6h post-offset
+EP06,reinit_ge6m_6h,sustained_reinitiation,offset_sec,6h (21600s),Same as EP05,binary + time-to-event,secondary,Uninterrupted AF >= 6 min attained within 6h
+EP07,reinit_gt1h_6h,sustained_reinitiation,offset_sec,6h (21600s),Same as EP05,binary + time-to-event,secondary,Uninterrupted AF > 1 h attained within 6h
+EP08,durable_nonaf_60m,durable_recovery,offset_sec,6h (21600s),Observed AF->nonAF offset + 6h follow-up,binary,secondary,Continuous known nonAF >= 60 min (not confirmed sinus)
+EP09,durable_sinus_60m,durable_recovery,offset_sec,6h (21600s),SHDB+LTAFDB only; observed offset + 6h follow-up,binary (competing risks),secondary,Continuous CONFIRMED_SINUS_N or SINUS_BRADYCARDIA >= 60 min
+EP10,landmark_recovery_60m_in_6h,durable_recovery,onset+360s,6h (21600s),Same as EP01,binary,secondary,>=60 min AF-free interval completely observed in [t_L t_L+6h)
+EP11,prolonged_af_gt1h_in_6h,prolonged_exposure,onset+360s,6h (21600s),Same as EP01,binary,secondary,Any AF run (index or new) > 1 h within [t_L t_L+6h)
+EP12,post_af_pause_3s_5s,safety_feasibility,offset_sec,initial recovery,LTAFDB+SHDB beat annotations,feasibility counts,exploratory,Research characterization only; not sick sinus diagnosis
+EP13,arc_30s_vs_6m_discordance,trial_discordance,recording,full recording,All 349 canonical recordings,recording counts & burden,exploratory,Rhythm-duration criteria sensitivity; not ablation efficacy

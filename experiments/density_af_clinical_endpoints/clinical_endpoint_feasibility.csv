@@ -1,0 +1,5 @@
+cohort,n_active_af_landmarks,n_patients_active,n_complete_1h,n_complete_3h,n_complete_6h,n_patients_complete_6h,n_complete_6h_defined_density,n_patients_6h_def_dens,n_complete_12h,n_patients_complete_12h,n_nonoverlapping_6h_windows,n_patients_nonoverlapping_6h,n_one_per_patient_6h,n_patients_with_within_outcome_var,n_prolonged_gt1h_in_6h,n_landmark_recovery_60m_in_6h,screen_pass_ge50_pts
+ALL,615,201,583,520,435,162,305,84,249,113,225,162,162,65,326,187,True
+IRIDIA,226,121,218,201,179,99,60,29,132,70,149,99,99,33,155,112,True
+SHDB,137,43,129,103,88,31,78,24,49,21,36,31,31,11,53,37,False
+LTAFDB,252,37,236,216,168,32,167,31,68,22,40,32,32,21,118,38,False

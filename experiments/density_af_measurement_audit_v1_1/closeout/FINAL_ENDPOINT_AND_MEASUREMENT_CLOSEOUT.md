@@ -24,7 +24,9 @@ Exported row-level tables: `primary_618_endpoint_validity.csv`, `sustained_spell
 
 - **Zero false terminations at `unknown` boundaries:** Across all `559` terminated episodes in `primary_618`, **`0` episodes** have `adjacent_post_offset_rhythm == 'unknown'` (`559/559` transition immediately to `nonAF`). Similarly, `0` terminated sustained spells (`30 s, 60 s, 300 s`) transition immediately to `unknown`. Thus, the `(after["rhythm"] == "unknown").all()` check in `02_harmonize_runs.py` caused **zero** invalid termination labels in `primary_618`.
 - **Landmark rhythm state (`onset_sec + 360 s`):**
-  - `primary_618`: `615/618` (`99.5%`) are in annotated `AF` at the 6-min landmark; `3/618` (`0.5%`) fall inside `< 5`-beat bridged `nonAF` interruptions. Because `0/559` terminations are invalid and `99.5%` of landmarks are in `AF`, the primary V1.1 estimates (`HR_W = 1.076`, `HR_B = 0.844`, `LOCO AUROC = 0.714 vs 0.669`) are **preserved unchanged**.
+  - `primary_618`: `615/618` (`99.5%`) are in annotated `AF` at the 6-min landmark; `3/618` (`0.5%`, all in `LTAFDB`: records `26, 39, 74`) fall inside `< 5`-beat bridged `nonAF` interruptions.
+  - **Sensitivity excluding the `3` `nonAF`-at-landmark episodes (`excl_3_nonaf_landmark_sensitivity.csv`):** Preserving full historical updates, `449` defined-density episodes give `HR_within = 1.0753 (p = 0.0146)` vs `1.0759 (p = 0.0136)` and `HR_between = 0.8450 (p = 0.00021)` vs `0.8436 (p = 0.00017)`; `615` target episodes give `Ordinary PE = 0.6697 -> BayesPost = 0.7138` (`dAUROC = +0.0440`, `dBrier = -0.0154`) vs `0.6688 -> 0.7141` (`+0.0453`, `-0.0153`). The impact is negligible.
+  - **Verification of the `27` IRIDIA episodes with `terminated = False` and `adjacent_post_offset_rhythm == 'nonAF'` (`iridia_27_censored_nonaf_audit.csv`):** All `27/27` episodes (including the `4` within the 1-h horizon) end **exactly `0.0050 s` (`1` sample at `200 Hz`)** before `rec_end_sec`, followed by a single-sample `IRIDIA_NON_AF_UNSPECIFIED` boundary interval. Under `02_harmonize_runs.py` (`eps = 1/fs + 1e-6 = 0.005001 s`), all `27` are **legitimately right-censored at the recording-end boundary**, not missed terminations.
   - `sustained_spell_30s` (`417` spells): `412` `AF`, `5` `nonAF` at landmark.
   - `sustained_spell_60s` (`396` spells): `375` `AF`, `21` `nonAF` at landmark.
   - `sustained_spell_300s` (`379` spells): `316` `AF`, `63` `nonAF` at landmark (reflecting spells that permit `< 5 min` non-AF interruptions rather than continuous AF).
@@ -43,15 +45,17 @@ Exported table: `timescale_raw_vs_harmonized_261.csv`. Both `raw_occupancy` and 
 | `6 h` | `1.114` (`1.049–1.183`, `0.0004`) | `1.136` (`1.073–1.204`, `1.3e-5`) | `0.904` (`0.830–0.984`, `0.020`) |
 | `12 h` | `1.165` (`1.060–1.280`, `0.0016`) | `1.151` (`1.052–1.259`, `0.0022`) | `0.900` (`0.817–0.992`, `0.033`) |
 
-- **Paired patient-bootstrap contrasts (`1,000` replicates):**
-  - `raw_occupancy` (Burden-adj): `6h - 1h`: observed `+0.1449`, bootstrap mean `+0.1514` (`[+0.0419, +0.2429]`, `n_ok = 1000/1000`); `12h - 1h`: observed `+0.1896`, bootstrap mean `+0.1950` (`[+0.0574, +0.3289]`, `n_ok = 1000/1000`).
-  - `raw_occupancy` (Conv-history-adj): `6h - 1h`: observed `+0.1587`, bootstrap mean `+0.1806` (`[+0.0163, +0.3305]`, `n_ok = 1000/1000`); `12h - 1h`: observed `+0.1916`, bootstrap mean `+0.2047` (`[+0.0378, +0.3560]`, `n_ok = 1000/1000`).
-  - `harmonized_runs` (Burden-adj): `6h - 1h`: observed `+0.1566`, bootstrap mean `+0.1636` (`[+0.0655, +0.2485]`, `n_ok = 1000/1000`); `12h - 1h`: observed `+0.1691`, bootstrap mean `+0.1759` (`[+0.0489, +0.3029]`, `n_ok = 1000/1000`). *(Note: Conv-history-adj on `harmonized_runs` failed convergence in `989–991/1000` replicates due to `longest_share == 1.0` collinearity with `log_runs` at `1 h`.)*
+- **Exploratory 12-h within-patient association excluding LTAFDB (`97` identical episodes from `IRIDIA + SHDB`):** At `12 h`, a positive within-patient association appears outside LTAFDB for both `raw_occupancy` (`HR 1.260`, 95% CI `1.092–1.453`) and `harmonized_runs` (`HR 1.260`, 95% CI `1.093–1.453`), compared with `1.017` at `6 h`. This remains an exploratory subgroup finding without a formal paired `6 h vs 12 h` subgroup contrast.
+- **Paired patient-bootstrap contrasts (`1,000` replicates; finite-estimate counts, not formal per-replicate optimizer convergence verification):**
+  - `raw_occupancy` (Burden-adj): `6h - 1h`: observed `+0.1449`, bootstrap mean `+0.1514` (`[+0.0419, +0.2429]`, `1000/1000` finite); `12h - 1h`: observed `+0.1896`, bootstrap mean `+0.1950` (`[+0.0574, +0.3289]`, `1000/1000` finite).
+  - `raw_occupancy` (Conv-history-adj): `6h - 1h`: observed `+0.1587`, bootstrap mean `+0.1806` (`[+0.0163, +0.3305]`, `1000/1000` finite); `12h - 1h`: observed `+0.1916`, bootstrap mean `+0.2047` (`[+0.0378, +0.3560]`, `1000/1000` finite).
+  - `harmonized_runs` (Burden-adj): `6h - 1h`: observed `+0.1566`, bootstrap mean `+0.1636` (`[+0.0655, +0.2485]`, `1000/1000` finite); `12h - 1h`: observed `+0.1691`, bootstrap mean `+0.1759` (`[+0.0489, +0.3029]`, `1000/1000` finite).
+  - `harmonized_runs` (Conv-history-adj): **Non-estimable** (`longest_share == 1.0` collinearity with `log_runs` at `1 h`); preserved as `NaN` / non-estimable.
 
 ---
 
 ## 4. Statistical Housekeeping
 
 - **Butkuvienė continuous-time numerical integration convergence (`butkuviene_grid_convergence.csv`):** Across `50` representative histories, `n_grid = 401` matches `n_grid = 1601` to median `2.03e-6` (`max = 3.60e-4`).
-- **Optimizer gradient diagnostics (`optimizer_and_ci_diagnostics.csv`):** `Ordinary_PE_618` (`success=True, NLL=682.733, max|grad|=0.00863, nit=24`) and `Gamma_Frailty_PE_618` (`success=True, NLL=655.363, max|grad|=0.00315, nit=22`) both converged cleanly.
+- **Full-sample optimizer gradient diagnostics (`optimizer_and_ci_diagnostics.csv`):** On all `618` episodes, `Ordinary_PE_618` (`success=True, NLL=682.733, max|grad|=0.00863, nit=24`) and `Gamma_Frailty_PE_618` (`success=True, NLL=655.363, max|grad|=0.00315, nit=22`) converged cleanly (full-sample diagnostics, distinct from fold-specific LOCO convergence already verified in `measurement_specification_corrected.csv`).
 - **Confirmed-sinus models:** Explicitly classified as **cause-specific termination hazard** analyses (non-sinus transitions treated as censoring), restricted to `LTAFDB + SHDB`.

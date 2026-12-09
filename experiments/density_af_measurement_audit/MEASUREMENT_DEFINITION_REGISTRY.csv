@@ -1,0 +1,24 @@
+variable,clinical_interpretation,exact_math_definition,units_range,role,observation_window,literature_ref,sensitivity_alternatives,prediction_time_available,primary_vs_exploratory,verification_status
+w6h_burden,6-hour preceding AF burden,A_6h / T_6h where T_6h=21600s and unknown=0,"fraction [0,1]",Exposure/Covariate,"[t_on-6h, t_on]",Charitos 2012; ESC/EHRA 2025,Observed-time denom; 95%/90% cov; 30m-12h,True,Primary,VERIFIED
+w6h_density,6-hour Charitos AF density,"2 * int_0^1 |F(p;b)-p| dp / (1-b), b in (0,1)","unitless [0,1]",Primary Exposure,"[t_on-6h, t_on]","Charitos 2012, 2013",Butkuviene aggregation; 3h/12h; bridge 5-60s,True,Primary,VERIFIED
+w6h_zero,Zero preceding AF indicator,I(A_6h <= 1e-6),"binary {0,1}",State Indicator,"[t_on-6h, t_on]",DENSITY-AF V1,Retain vs exclude,True,Primary,VERIFIED
+w6h_log_runs,Log prior AF episode count (6h),log(1 + N_runs_6h),log count,Covariate,"[t_on-6h, t_on]",DENSITY-AF V1,Raw count/hr; bridged count,True,Primary,VERIFIED
+w6h_log_recency,Log time since last AF offset,"log(1 + (t_on - t_last_off)), 21600s if none",log sec,Covariate,"[t_on-6h, t_on]",DENSITY-AF V1,Unclipped recency,True,Primary,VERIFIED
+w6h_longest_share_fill,Longest prior AF share (6h),"max(dur_clip) / A_6h, 0 if zero AF","fraction [0,1]",Covariate,"[t_on-6h, t_on]",DENSITY-AF V1,Longest absolute sec,True,Primary,VERIFIED
+log_exact_last_dur,Log duration of immediately prior AF run,"log(1 + dur_last_AF), 0 if none",log sec,Covariate,"[0, t_on]",DENSITY-AF V1,Truncated 6h vs exact,True,Primary,VERIFIED
+has_prior_af,Any prior AF before onset,I(prior_AF_exists),"binary {0,1}",Covariate,"[0, t_on]",DENSITY-AF V1,In 6h vs full record,True,Primary,VERIFIED
+d_between_10,"Patient mean density (x10, retrospective)",mean_j(D_ij) * 10,0.10 units,Descriptive Exposure,Full patient record,Mundlak 1978; V2.1,Past-only mean,False,Primary,VERIFIED
+d_within_10,Within-patient density deviation (x10),(D_ij - mean_j(D_ij)) * 10,0.10 units,Descriptive Exposure,Full patient record,Mundlak 1978; V2.1,Past-only deviation; multirun,False,Primary,VERIFIED
+hist_mean_density_shrunk,Shrunk past-only patient mean density,"w*mean_{<j}(D) + (1-w)*mu_dev, w=n/(n+2)","unitless [0,1]",Prospective Covariate,"[0, t_on) strictly past",PERSIST-AF,"k=0, 2, 5, 10 shrinkage; median",True,Primary,VERIFIED
+rel_density_shrunk,Prospective patient-relative density,D_ij - hist_mean_density_shrunk,"unitless [-1,1]",Prospective Exposure,"[0, t_on] strictly past",PERSIST-AF,Observed-prior subset only,True,Primary,VERIFIED
+z_post_mean,Bayesian Gamma-frailty posterior mean,"(a + N_{i,<j}) / (a + Lam_{i,<j})",hazard multiplier >0,Latent Frailty,"[0, t_on) strictly past",Wang 2020 adapted,All >=6m vs recent k=1..5,True,Primary,VERIFIED
+exp_occ_15m_60m,Exponentially decaying AF occupancy,int exp(-(t_on-s)/tau) I_AF(s) ds / (tau*(1-e^-T/tau)),"fraction [0,1]",Covariate,"[t_on-6h, t_on]",DENSITY-AF V1,"tau=5,15,30,60,180m (time const)",True,Primary,VERIFIED
+exp_trans_15m_60m,Exponential transition-memory count,sum exp(-(t_on-t_trans)/tau),count >0,Covariate,"[t_on-6h, t_on]",DENSITY-AF V1,tau=5..180m,True,Primary,VERIFIED
+hawkes_p_1h_prob,Alternating Hawkes 1h termination prob,1 - exp(-int_{t_L}^{t_L+60m} lam2(s) ds),"prob [0,1]",Comparator Feature,"[0, t_on] strictly past",Henriksson 2021 adapted,d=0 vs d=3s,True,Primary,VERIFIED
+afr_hz,Atrial Fibrillatory Rate (0-300s),"argmax_{f in [3,12]} PSD_Welch(QRST_residual)",Hz,Exploratory EP,"[t_on, t_on+300s]",Platonov/LOOP 2026,4-10 Hz plausibility gate,True,Exploratory,VERIFIED
+fwave_env_mv,F-wave Hilbert envelope amplitude,median(|Hilbert(BP_{2.5-12}(residual))|),mV,Exploratory EP,"[t_on, t_on+300s]",LOOP 2026,Cross-cohort gain check,True,Exploratory,VERIFIED
+vent_rate_bpm,Ventricular rate (0-300s),60000 / median(RR_ms),bpm,Exploratory EP,"[t_on, t_on+300s]",Standard ECG,bSQI >= 0.80,True,Exploratory,VERIFIED
+remaining_sec_terminated,Time from 6m landmark to AF offset,"offset_sec - (onset_sec + 360s), event=~cens_end","sec >0, {0,1}",Primary Outcome,"[t_on+360s, t_end]",Spitaler 2026,Sustained nonAF >=30s/60s/5m; Sinus,False,Primary,VERIFIED
+event_60m,1-hour termination indicator,terminated & (remaining_sec <= 3600s),"binary {0,1}",Primary Horizon,"[t_on+360s, t_on+3960s]",DENSITY-AF V1,"15m, 30m, 120m horizons",False,Primary,VERIFIED
+ipcw_brier_1h,1-hour IPCW Brier score,sum w_i (y_i - p_i)^2 / sum w_i,"error [0,1]",Primary Metric,Post-landmark 1h,Graf 1999; Riley 2024,Episode vs Patient weighted,False,Primary,VERIFIED
+auroc_1h,1-hour IPCW time-dependent AUROC,"Weighted concordance P(p_i > p_j | y_i=1, y_j=0)","rank [0,1]",Discrimination Metric,Post-landmark 1h,Uno/Blanche,Cohort-specific & 3-cohort macro,False,Primary,VERIFIED

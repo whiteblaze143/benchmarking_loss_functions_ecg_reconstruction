@@ -1,0 +1,11 @@
+window,detector,header_eligible,phys_ecg_ge90pct,detector_cov_ge90pct,fully_observed_100pct,mixed_rhythm_ge90pct,defined_density_ge90pct,multiple_runs_ge90pct,eligible_index_episodes,observed_offsets,right_censored_episodes
+6h,ArNet2_decoded,50,50,42,16,24,24,26,86,76,10
+6h,ArNetECG_decoded,50,50,42,25,19,19,16,40,31,9
+12h,ArNet2_decoded,50,50,45,17,34,34,33,199,177,22
+12h,ArNetECG_decoded,50,50,45,22,24,24,22,66,52,14
+24h,ArNet2_decoded,50,50,45,21,36,36,37,310,282,28
+24h,ArNetECG_decoded,50,50,46,24,29,29,27,125,103,22
+48h,ArNet2_decoded,32,32,27,10,23,23,22,220,181,39
+48h,ArNetECG_decoded,32,32,28,15,21,21,20,101,87,14
+72h,ArNet2_decoded,14,14,13,0,11,11,11,137,125,12
+72h,ArNetECG_decoded,14,14,13,0,9,9,10,97,86,11

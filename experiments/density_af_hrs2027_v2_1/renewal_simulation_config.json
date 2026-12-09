@@ -1,0 +1,17 @@
+{
+  "purpose": "Illustrative null scenario demonstrating that patient-level rate heterogeneity + 6h/6m selection can induce opposing within/between associations without a direct causal effect of density.",
+  "not_a_formal_hypothesis_test": true,
+  "seed": 2027,
+  "n_patients_simulated": 106,
+  "cohort_sampling_probs": {
+    "IRIDIA": 0.35,
+    "SHDB": 0.31,
+    "LTAFDB": 0.34
+  },
+  "patient_mean_af_min_dist": "lognormal(mu=log(12.0), sigma=0.9)",
+  "patient_mean_nonaf_min_dist": "lognormal(mu=log(25.0), sigma=0.9)",
+  "episode_duration_dist": "weibull(k=0.75) * mu_af * 60s (independent of prior history)",
+  "gap_duration_dist": "exponential(mu_sr * 60s)",
+  "recording_duration_sec": 86400.0,
+  "eligibility_pipeline": "onset >= 21600s, dur > 360s, 0 < af_6h < 21600s"
+}

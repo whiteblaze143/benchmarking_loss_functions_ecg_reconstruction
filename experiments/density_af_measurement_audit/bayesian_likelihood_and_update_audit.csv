@@ -1,0 +1,10 @@
+audit_check,split,scope,n_episodes,auroc,ipcw_brier,max_abs_diff,notes
+pareto_vs_gamma_quadrature_max_diff,full_fit,25_episodes_1h,618,,,3.3306690738754696e-14,"a_hat=1.8811; verified shape-rate Gamma(a+N, a+Lam) exact integral"
+baseline_record_all_ge6m,leave_one_cohort_out,618_episodes_1h,618,0.7139888363534056,0.1914500852627186,0.04527015378217558,"delta_vs_ordinary_AUROC=+0.0453, delta_Brier=-0.0151"
+baseline_record_all_ge6m,patient_5fold_cv,618_episodes_1h,618,0.8185057059753726,0.1709244815829919,0.011954021179050645,"delta_vs_ordinary_AUROC=+0.0120, delta_Brier=-0.0054"
+patient_level_all_ge6m,leave_one_cohort_out,618_episodes_1h,618,0.7166798171928029,0.1903267556793402,0.04796113462157292,"delta_vs_ordinary_AUROC=+0.0480, delta_Brier=-0.0162"
+patient_level_all_ge6m,patient_5fold_cv,618_episodes_1h,618,0.8196318402710224,0.17043638993971147,0.013080155474700428,"delta_vs_ordinary_AUROC=+0.0131, delta_Brier=-0.0058"
+record_last_5_ge6m,leave_one_cohort_out,618_episodes_1h,618,0.709460790186586,0.19246856366131937,0.040742107615356016,"delta_vs_ordinary_AUROC=+0.0407, delta_Brier=-0.0141"
+record_last_5_ge6m,patient_5fold_cv,618_episodes_1h,618,0.8159109878346502,0.17250767209098397,0.009359303038328215,"delta_vs_ordinary_AUROC=+0.0094, delta_Brier=-0.0038"
+record_last_1_ge6m,leave_one_cohort_out,618_episodes_1h,618,0.7041858878477947,0.2003568613229928,0.03546720527656466,"delta_vs_ordinary_AUROC=+0.0355, delta_Brier=-0.0062"
+record_last_1_ge6m,patient_5fold_cv,618_episodes_1h,618,0.8143633594031849,0.17430399973942848,0.0078116746068629395,"delta_vs_ordinary_AUROC=+0.0078, delta_Brier=-0.0020"

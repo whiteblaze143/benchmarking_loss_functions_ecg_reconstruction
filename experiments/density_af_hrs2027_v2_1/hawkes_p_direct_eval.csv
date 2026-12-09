@@ -1,0 +1,11 @@
+split_type,model,arm,cohort,auroc_1h,ipcw_brier_1h
+patient_5fold_cv,Hawkes_P_Direct,HawkesP_Direct,IRIDIA,0.5349104497769565,0.2681343834563227
+patient_5fold_cv,Hawkes_P_Direct,HawkesP_Direct,LTAFDB,0.5953243151702136,0.20676972651879294
+patient_5fold_cv,Hawkes_P_Direct,HawkesP_Direct,SHDB,0.6727238095061877,0.22505392958010176
+patient_5fold_cv,Hawkes_P_Direct,HawkesP_Direct,MACRO_3COHORT_MEAN,0.6009861914844525,0.2333193465184058
+patient_5fold_cv,Hawkes_P_Direct,HawkesP_Direct,SUPPLEMENTARY_POOLED,0.6812030408506184,0.23335973041886682
+leave_one_cohort_out,Hawkes_P_Direct,HawkesP_Direct,IRIDIA,0.6120236979341298,0.31514120656996614
+leave_one_cohort_out,Hawkes_P_Direct,HawkesP_Direct,LTAFDB,0.6526167793282626,0.20635042892813057
+leave_one_cohort_out,Hawkes_P_Direct,HawkesP_Direct,SHDB,0.6791888204185799,0.22552412860782603
+leave_one_cohort_out,Hawkes_P_Direct,HawkesP_Direct,MACRO_3COHORT_MEAN,0.6479430992269907,0.24900525470197424
+leave_one_cohort_out,Hawkes_P_Direct,HawkesP_Direct,SUPPLEMENTARY_POOLED,0.4741842843591217,0.2505045836602429

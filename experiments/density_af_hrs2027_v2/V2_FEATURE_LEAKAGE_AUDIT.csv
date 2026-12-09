@@ -1,0 +1,37 @@
+audit_category,item,temporal_window,leakage_detected,train_only_transform,status
+prediction_feature,w6h_burden,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w6h_zero,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w6h_density_fill,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w6h_log_runs,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w6h_log_recency,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w6h_longest_share_fill,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,log_exact_last_dur,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,has_prior_af,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w30m_burden,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w30m_density_fill,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w1h_burden,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,w1h_density_fill,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,exp_occ_15m,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,exp_occ_60m,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,exp_trans_15m,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,exp_trans_60m,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,ord_last1_dur,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,ord_last2_dur,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,ord_last_gap,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,ord_dur_trend,"[onset_sec - lookback, onset_sec]",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,sqi_pass_f,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,afr_hz,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,org_index,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,fwave_env_mv,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,vent_rate_bpm,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+prediction_feature,rr_iqr_over_med,"[onset_sec, onset_sec + 300s] (strictly pre-360s landmark)",False,SimpleImputer(median) + StandardScaler inside dev folds,PASS
+pipeline_integrity,unique_run_id_6m_landmark,618 unique run_ids,False,Verified directly against V1 parquet & code,PASS
+pipeline_integrity,patient_overlap_5fold_cv,overlap=0 patients,False,Verified directly against V1 parquet & code,PASS
+pipeline_integrity,patient_overlap_loco,overlap=0 patients,False,Verified directly against V1 parquet & code,PASS
+pipeline_integrity,fixed_bin_boundaries_exp1_2_4_6,Bin midpoints fixed at 0.5*(t0+t1) after V1 leakage fix,False,Verified directly against V1 parquet & code,PASS
+pipeline_integrity,delayed_entry_landmark_risk_sets,"dur_sec > landmark_sec enforced at 6, 30, 60, 120m",False,Verified directly against V1 parquet & code,PASS
+pipeline_integrity,hawkes_mem_audit,"V1 exp_trans_60m is a fixed exponential transition-memory feature, NOT a fitted Henriksson alternating Hawkes MLE",False,Verified directly against V1 parquet & code,RENAMED_IN_V2
+pipeline_integrity,bootstrap_refit_vs_oof_resample,"Exp 1 & 2 refit models in 1,000 bootstraps; Exp 6 06c resampled saved OOF predictions conditioned on fitted models",False,Verified directly against V1 parquet & code,DOCUMENTED
+bridging_sensitivity,bridge_0s,"total_runs=8540, lm6_defined=530, pts=115, ev=504",False,"HR=0.9113 (0.8704-0.9541), p=0.0001",VERIFIED
+bridging_sensitivity,bridge_30s,"total_runs=2694, lm6_defined=281, pts=94, ev=270",False,"HR=0.9434 (0.8742-1.0179), p=0.1331",VERIFIED
+bridging_sensitivity,bridge_60s,"total_runs=2214, lm6_defined=261, pts=89, ev=251",False,"HR=0.9279 (0.8656-0.9947), p=0.0349",VERIFIED

@@ -1,0 +1,7 @@
+test,true_val,est_val,abs_err,passed
+analytic_vs_numerical_integral_m1,0.715104961117551,0.7151049611175531,2.1094237467877974e-15,True
+analytic_vs_numerical_integral_m2,0.29401337298548363,0.2940133729854849,1.27675647831893e-15,True
+state_alternation_check,1.0,1.0,0.0,True
+sim_recovery_20reps_log_mu_bias,-1.3862943611198906,-1.2530518146514213,0.4053375861932359,True
+sim_recovery_20reps_beta1_bias,0.05,0.0562391201019285,0.0187347140566926,True
+sim_time_rescaling_ks_pass_rate,0.9,1.0,0.0,True

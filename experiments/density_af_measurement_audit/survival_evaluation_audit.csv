@@ -1,0 +1,21 @@
+audit_type,horizon,cohort,n_episodes,n_events,n_censored_before_h,min_km_surv,floor_hits_005,max_weight,p99_weight,ess_ratio,notes
+ipcw_diagnostics,15m,ALL,618,231,4,0.9923504379631123,0,1.001186143606607,1.001186143606607,0.9999951214630175,IPCW positivity & effective sample size
+ipcw_diagnostics,15m,IRIDIA,226,26,2,0.9906595209449844,0,1.0004955502092412,1.0004955502092412,0.9999972682772293,IPCW positivity & effective sample size
+ipcw_diagnostics,15m,SHDB,137,58,0,1.0,0,1.0,1.0,1.0,IPCW positivity & effective sample size
+ipcw_diagnostics,15m,LTAFDB,255,147,2,0.990174725327912,0,1.002001805708108,1.002001805708108,0.9999860195002941,IPCW positivity & effective sample size
+ipcw_diagnostics,30m,ALL,618,288,8,0.9808006796270877,0,1.0063767661300167,1.0063767661300167,0.9999473965686972,IPCW positivity & effective sample size
+ipcw_diagnostics,30m,IRIDIA,226,42,3,0.985275501809414,0,1.0014718339233406,1.0014718339233406,0.9999884943763893,IPCW positivity & effective sample size
+ipcw_diagnostics,30m,SHDB,137,75,0,1.0,0,1.0,1.0,1.0,IPCW positivity & effective sample size
+ipcw_diagnostics,30m,LTAFDB,255,171,5,0.9571381304014407,0,1.024295371506671,1.024295371506671,0.9996867645911774,IPCW positivity & effective sample size
+ipcw_diagnostics,60m,ALL,618,347,12,0.9666089285984146,0,1.0144563072614001,1.0144563072614001,0.9998134800563856,IPCW positivity & effective sample size
+ipcw_diagnostics,60m,IRIDIA,226,59,6,0.9677858626350248,0,1.0058540479018547,1.0058540479018547,0.9998946645457601,IPCW positivity & effective sample size
+ipcw_diagnostics,60m,SHDB,137,95,0,1.0,0,1.0,1.0,1.0,IPCW positivity & effective sample size
+ipcw_diagnostics,60m,LTAFDB,255,193,6,0.9411858282280838,0,1.0374896847667563,1.0374896847667563,0.9994374528872438,IPCW positivity & effective sample size
+ipcw_diagnostics,120m,ALL,618,419,18,0.9405535983519292,0,1.0322365340039816,1.0322365340039816,0.999361742747595,IPCW positivity & effective sample size
+ipcw_diagnostics,120m,IRIDIA,226,91,10,0.9413497777699844,0,1.0152997695006782,1.0152997695006782,0.9995215924655836,IPCW positivity & effective sample size
+ipcw_diagnostics,120m,SHDB,137,111,0,1.0,0,1.0,1.0,1.0,IPCW positivity & effective sample size
+ipcw_diagnostics,120m,LTAFDB,255,217,8,0.8970439591952846,0,1.079799313123208,1.079799313123208,0.9985197666908238,IPCW positivity & effective sample size
+schoenfeld_ph_test,60m,ALL_452,452,314,0,,0,0.08366016484363666,0.7723972115364319,,"var=dens_W, stat=0.084, p=0.7724"
+schoenfeld_ph_test,60m,ALL_452,452,314,0,,0,1.1069031461628704,0.292756127873734,,"var=dens_B, stat=1.107, p=0.2928"
+schoenfeld_ph_test,60m,ALL_452,452,314,0,,0,1.0515980678393042,0.3051393243986559,,"var=burd_W, stat=1.052, p=0.3051"
+schoenfeld_ph_test,60m,ALL_452,452,314,0,,0,1.9412964074730823,0.16352784132610804,,"var=burd_B, stat=1.941, p=0.1635"

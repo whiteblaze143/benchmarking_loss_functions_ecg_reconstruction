@@ -8,7 +8,7 @@ AF density provides conditional/incremental value after dynamic adaptation.
 Outputs in experiments/dynamic_persist_af/:
   - dynamic_persist_af_metrics.csv
   - dynamic_persist_af_contrasts.csv
-  - dynamic_persist_af_cohort_and_transfer.csv
+  - dynamic_persist_af_cohort_metrics.csv
   - dynamic_persist_af_halflife_sweep.csv
 """
 import sys
@@ -125,7 +125,7 @@ def compute_recency_weighted_frailty(
     return N_w, Lam_w, z_dyn
 
 
-def select_nested_halflife(
+def select_dev_halflife(
     df_tr: pd.DataFrame,
     X_tr: np.ndarray,
     g_gf: np.ndarray,
@@ -135,9 +135,8 @@ def select_nested_halflife(
     w_tr: np.ndarray,
     d_1h: np.ndarray,
 ) -> float:
-    """Select halflife strictly inside training fold using 3-fold patient-grouped IPCW Brier."""
+    """Select halflife via in-sample development-set IPCW Brier (no held-out cohort access)."""
     df_tr_r = df_tr.reset_index(drop=True)
-    gkf = GroupKFold(n_splits=min(3, df_tr_r["patient"].nunique()))
     eta_tr = np.clip(X_tr @ b_gf, -15.0, 15.0)
     Lam_new_tr = np.exp(eta_tr) * float(d_1h @ np.exp(np.clip(g_gf, -12.0, 8.0)))
 
@@ -160,7 +159,7 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
         "ArmA_Ordinary_PE",
         "ArmB_Static_PriorOnly",
         "ArmC_Static_Posterior",
-        "ArmD_Dynamic_NestedHL",
+        "ArmD_Dynamic_DevelopmentSelectedHL",
         "ArmD6h_Dynamic_Fixed6h",
         "ArmE_Dynamic_AbsDensity",
         "ArmF_Dynamic_RelDensity",
@@ -201,13 +200,13 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
         Np_c, Lp_c, _ = gf_mod.compute_strictly_past_frailty(df, X_all, g_gf, b_gf, a_gf)
         preds["ArmC_Static_Posterior"][te_idx] = 1.0 - ((a_gf + Lp_c[te_idx]) / (a_gf + Lp_c[te_idx] + Lam_new_te)) ** (a_gf + Np_c[te_idx])
 
-        # Nested half-life selection on training fold only
-        hl_nested = select_nested_halflife(df.iloc[tr_idx], X_tr, g_gf, b_gf, a_gf, y_tr, w_tr, d_1h)
-        selected_hls.append(hl_nested)
+        # In-sample development-set half-life selection (no held-out cohort access)
+        hl_dev = select_dev_halflife(df.iloc[tr_idx], X_tr, g_gf, b_gf, a_gf, y_tr, w_tr, d_1h)
+        selected_hls.append(hl_dev)
 
-        # Arm D (Nested HL) & Arm D6h (Fixed 6h)
-        Np_d, Lp_d, z_dyn = compute_recency_weighted_frailty(df, X_all, g_gf, b_gf, a_gf, hl_nested)
-        preds["ArmD_Dynamic_NestedHL"][te_idx] = 1.0 - ((a_gf + Lp_d[te_idx]) / (a_gf + Lp_d[te_idx] + Lam_new_te)) ** (a_gf + Np_d[te_idx])
+        # Arm D (Development-Selected HL) & Arm D6h (Fixed 6h)
+        Np_d, Lp_d, z_dyn = compute_recency_weighted_frailty(df, X_all, g_gf, b_gf, a_gf, hl_dev)
+        preds["ArmD_Dynamic_DevelopmentSelectedHL"][te_idx] = 1.0 - ((a_gf + Lp_d[te_idx]) / (a_gf + Lp_d[te_idx] + Lam_new_te)) ** (a_gf + Np_d[te_idx])
 
         Np_6, Lp_6, _ = compute_recency_weighted_frailty(df, X_all, g_gf, b_gf, a_gf, 6.0)
         preds["ArmD6h_Dynamic_Fixed6h"][te_idx] = 1.0 - ((a_gf + Lp_6[te_idx]) / (a_gf + Lp_6[te_idx] + Lam_new_te)) ** (a_gf + Np_6[te_idx])
@@ -219,7 +218,7 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
         XE_te = scE.transform(impE.transform(df[cols_E].iloc[te_idx]))
         XE_all = scE.transform(impE.transform(df[cols_E]))
         gE, bE, aE = gf_mod.fit_gamma_frailty_pe(d_tr, lb_tr, ev_tr, XE_tr, pt_tr, len(pt_u))
-        Np_E, Lp_E, _ = compute_recency_weighted_frailty(df, XE_all, gE, bE, aE, hl_nested)
+        Np_E, Lp_E, _ = compute_recency_weighted_frailty(df, XE_all, gE, bE, aE, hl_dev)
         Lam_E = np.exp(np.clip(XE_te @ bE, -15.0, 15.0)) * float(d_1h @ np.exp(np.clip(gE, -12.0, 8.0)))
         preds["ArmE_Dynamic_AbsDensity"][te_idx] = 1.0 - ((aE + Lp_E[te_idx]) / (aE + Lp_E[te_idx] + Lam_E)) ** (aE + Np_E[te_idx])
 
@@ -230,7 +229,7 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
         XF_te = scF.transform(impF.transform(df[cols_F].iloc[te_idx]))
         XF_all = scF.transform(impF.transform(df[cols_F]))
         gF, bF, aF = gf_mod.fit_gamma_frailty_pe(d_tr, lb_tr, ev_tr, XF_tr, pt_tr, len(pt_u))
-        Np_F, Lp_F, _ = compute_recency_weighted_frailty(df, XF_all, gF, bF, aF, hl_nested)
+        Np_F, Lp_F, _ = compute_recency_weighted_frailty(df, XF_all, gF, bF, aF, hl_dev)
         Lam_F = np.exp(np.clip(XF_te @ bF, -15.0, 15.0)) * float(d_1h @ np.exp(np.clip(gF, -12.0, 8.0)))
         preds["ArmF_Dynamic_RelDensity"][te_idx] = 1.0 - ((aF + Lp_F[te_idx]) / (aF + Lp_F[te_idx] + Lam_F)) ** (aF + Np_F[te_idx])
 
@@ -245,11 +244,11 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
         XG_all = scG.transform(impG.transform(df_g[cols_G]))
         # Stronger L2 regularization (l2_reg=0.1) on interaction model
         gG, bG, aG = gf_mod.fit_gamma_frailty_pe(d_tr, lb_tr, ev_tr, XG_tr, pt_tr, len(pt_u), l2_reg=0.1)
-        Np_G, Lp_G, _ = compute_recency_weighted_frailty(df, XG_all, gG, bG, aG, hl_nested)
+        Np_G, Lp_G, _ = compute_recency_weighted_frailty(df, XG_all, gG, bG, aG, hl_dev)
         Lam_G = np.exp(np.clip(XG_te @ bG, -15.0, 15.0)) * float(d_1h @ np.exp(np.clip(gG, -12.0, 8.0)))
         preds["ArmG_Dynamic_DensPropInteract"][te_idx] = 1.0 - ((aG + Lp_G[te_idx]) / (aG + Lp_G[te_idx] + Lam_G)) ** (aG + Np_G[te_idx])
 
-    print(f"[{split_type}] Nested selected half-lives (h): {selected_hls}")
+    print(f"[{split_type}] Development-selected half-lives (h): {selected_hls}")
 
     # Compute metrics
     metric_rows, cohort_rows = [], []
@@ -259,7 +258,7 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
             ew_aucs = [weighted_auc(y_eval[df["cohort"] == c], p[df["cohort"] == c], w_eval[df["cohort"] == c]) for c in coh_levels]
             ew_brs = [ipcw_brier(y_eval[df["cohort"] == c], p[df["cohort"] == c], w_eval[df["cohort"] == c]) for c in coh_levels]
             pw_aucs, pw_brs = [], []
-            for c in coh_levels:
+            for i, c in enumerate(coh_levels):
                 m = (df["cohort"].values == c) & (w_eval > 0)
                 sub = pd.DataFrame({"pt": df["patient"].values[m], "y": y_eval[m], "p": p[m], "w": w_eval[m]})
                 pw = sub["w"] / np.maximum(sub.groupby("pt")["w"].transform("sum"), 1e-12)
@@ -269,8 +268,8 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
                 cohort_rows.append({
                     "split_type": split_type, "cohort": c, "arm": arm,
                     "n_episodes": int((df["cohort"] == c).sum()),
-                    "auroc_ew": ew_aucs[-1], "brier_ew": ew_brs[-1],
-                    "auroc_pw": pw_aucs[-1], "brier_pw": pw_brs[-1],
+                    "auroc_ew": ew_aucs[i], "brier_ew": ew_brs[i],
+                    "auroc_pw": pw_aucs[i], "brier_pw": pw_brs[i],
                     "cal_intercept": cal_i, "cal_slope": cal_s,
                 })
             ew_a, ew_b = float(np.mean(ew_aucs)), float(np.mean(ew_brs))
@@ -295,12 +294,12 @@ def run_split_evaluation(df: pd.DataFrame, split_type: str, splits: list):
     pts_by_coh = {c: df.loc[df["cohort"] == c, "patient"].unique() for c in coh_levels}
     pt_to_idx = {p: np.where(df["patient"].to_numpy() == p)[0] for p in df["patient"].unique()}
     contrasts = [
-        ("ArmD_Dynamic_NestedHL", "ArmC_Static_Posterior", "Dynamic_vs_Static"),
+        ("ArmD_Dynamic_DevelopmentSelectedHL", "ArmC_Static_Posterior", "Dynamic_vs_Static"),
         ("ArmD6h_Dynamic_Fixed6h", "ArmC_Static_Posterior", "Dynamic6h_vs_Static"),
-        ("ArmD_Dynamic_NestedHL", "ArmA_Ordinary_PE", "Dynamic_vs_Ordinary"),
-        ("ArmE_Dynamic_AbsDensity", "ArmD_Dynamic_NestedHL", "DynamicAbsDens_vs_Dynamic"),
-        ("ArmF_Dynamic_RelDensity", "ArmD_Dynamic_NestedHL", "DynamicRelDens_vs_Dynamic"),
-        ("ArmG_Dynamic_DensPropInteract", "ArmD_Dynamic_NestedHL", "DynamicInteract_vs_Dynamic"),
+        ("ArmD_Dynamic_DevelopmentSelectedHL", "ArmA_Ordinary_PE", "Dynamic_vs_Ordinary"),
+        ("ArmE_Dynamic_AbsDensity", "ArmD_Dynamic_DevelopmentSelectedHL", "DynamicAbsDens_vs_Dynamic"),
+        ("ArmF_Dynamic_RelDensity", "ArmD_Dynamic_DevelopmentSelectedHL", "DynamicRelDens_vs_Dynamic"),
+        ("ArmG_Dynamic_DensPropInteract", "ArmD_Dynamic_DevelopmentSelectedHL", "DynamicInteract_vs_Dynamic"),
     ]
     cont_rows = []
     for a1, a2, cname in contrasts:
@@ -383,7 +382,7 @@ def main():
 
     pd.DataFrame(all_metrics).to_csv(OUT_DIR / "dynamic_persist_af_metrics.csv", index=False)
     pd.DataFrame(all_contrasts).to_csv(OUT_DIR / "dynamic_persist_af_contrasts.csv", index=False)
-    pd.DataFrame(all_cohorts).to_csv(OUT_DIR / "dynamic_persist_af_cohort_and_transfer.csv", index=False)
+    pd.DataFrame(all_cohorts).to_csv(OUT_DIR / "dynamic_persist_af_cohort_metrics.csv", index=False)
     pd.DataFrame(hl_rows).to_csv(OUT_DIR / "dynamic_persist_af_halflife_sweep.csv", index=False)
 
     print("\n=== DYNAMIC-PERSIST-AF METRICS ===")

@@ -1,0 +1,14 @@
+test_name,value,expected,abs_err,passed
+single_run_b=0.01,1.0,1.0,0.0,True
+single_run_b=0.10,1.0000000000000002,1.0,2.220446049250313e-16,True
+single_run_b=0.50,1.0,1.0,0.0,True
+single_run_b=0.99,1.0000000000000056,1.0,5.551115123125783e-15,True
+zero_af_prod,,,0.0,True
+continuous_af_prod,,,0.0,True
+reject_negative_dur,1.0,1.0,0.0,True
+reject_out_of_window,1.0,1.0,0.0,True
+reject_overlap,1.0,1.0,0.0,True
+row_order_invariance,0.2675736961451246,0.2675736961451246,0.0,True
+rearrangement_changes_density,0.9714285714285714,0.2675736961451246,0.7038548752834468,True
+randomized_20_oracle_max_err,0.003232879462051863,0.0,0.003232879462051863,True
+quantization_diagnosis_1min_high_burden,0.7088000000000053,1.0000000000000104,0.2912000000000051,True

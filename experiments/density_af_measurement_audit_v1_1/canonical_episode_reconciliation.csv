@@ -1,0 +1,8 @@
+stage,count,delta,reason_code,explanation
+1_raw_rhythm_intervals_AF,8540,0,SOURCE_RAW_AF_INTERVALS,All AF-labeled intervals in stage1/rhythm_intervals.parquet
+2_raw_AF_known_onset,8452,-88,EXCL_LEFT_CENSORED_OR_UNKNOWN_PREV,Excludes AF intervals at recording start or preceded by unknown
+3_frozen_runs_g0_total,4425,-4115,COALESCE_1_TO_2_BEAT_NONAF_GAPS,stage2/runs_g0 coalesces short 1-2s nonAF (e.g. single ectopic beat) interruptions between AF intervals
+4_frozen_runs_g0_known_onset,4337,-88,EXCL_BOUNDARY_CENSORED_START,Excludes 88 left-censored runs at recording start or after unknown
+5_frozen_runs_g0_gt6m,800,-3537,EXCL_DUR_LE_360S,"Excludes 3,537 known-onset runs <= 360s before 6-min landmark"
+6_frozen_personalized_6m_ge6h,618,-180,EXCL_ONSET_LT_21600S,Excludes 180 >6m runs with onset < 6h (matched: 620 == 618)
+7_rebuilt_raw_6m_ge6h_uncoalesced,700,82,RAW_INTERVAL_SPLIT_VS_RUNS_G0,Rebuilding from raw rhythm_intervals without coalescing 1-2s ectopic interruptions yields 700 >6m intervals vs 618 in runs_g0

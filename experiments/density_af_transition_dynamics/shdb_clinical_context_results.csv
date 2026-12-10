@@ -1,0 +1,17 @@
+section,variable,n_patients_total,n_available,pct_available,estimate,p_value,notes
+availability_audit,Age_at_Holter,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Sex,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,BMI,93,90,96.7741935483871,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,AF_Type,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Echo_LAD,93,92,98.9247311827957,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Echo_LVEF,93,92,98.9247311827957,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Previous_AF_Ablation,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Antiarrhythmic_Drug_BB,93,27,29.032258064516128,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Antiarrhythmic_Drug_nonBB,93,24,25.806451612903224,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,HTN,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,CHF,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+availability_audit,Stroke,93,93,100.0,,,Unique patients=93; medication/ablation/stroke confounded & non-prospective
+structural_spearman,Echo_LAD_vs_init_rate_per_h,93,90,96.7741935483871,0.21278597073051256,0.04405472369942897,LAD vs AF initiation rate (per nonAF h)
+structural_spearman,Echo_LAD_vs_term_rate_per_h,93,63,67.74193548387096,-0.19702738852481005,0.12168127847619477,LAD vs AF termination rate (per AF h)
+structural_spearman,Echo_LVEF_vs_af_burden_pct,93,92,98.9247311827957,0.07622524057809989,0.4701825725293387,LVEF vs AF burden (%)
+parsimonious_age_sex_lad,Echo_LAD_on_af_burden_pct,93,63,67.74193548387096,1.3510955061729029,0.028963171111165087,Adjusted for Age_at_Holter + Sex (HC3 SE)

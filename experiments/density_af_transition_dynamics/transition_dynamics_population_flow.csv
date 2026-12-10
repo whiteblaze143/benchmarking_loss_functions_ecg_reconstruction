@@ -1,0 +1,9 @@
+population,n_units,n_patients,definition
+P0_Canonical_Recordings,349,329,All canonical annotated recordings in beat_summary.parquet
+P1_Active_AF_Landmarks,615,201,Frozen 618 minus 3 LTAFDB nonAF-at-landmark exceptions
+P2_Complete_6h_Future,435,162,P1 with complete 6h known-rhythm follow-up
+P3_Defined_Density_Primary,305,84,P2 with defined 6h pre-onset Charitos density
+P4_NonOverlapping_6h,225,162,Greedy non-overlapping 6h outcome windows from P2
+P4D_NonOverlapping_DefDens,109,84,Greedy non-overlapping 6h outcome windows from P3
+P6_All_gt6m_Observed_Offsets,731,200,All >6m known-onset runs with genuine nonAF offset
+P6M_Matched_DefDens_Offsets,425,99,Observed offsets from P1 with defined 6h pre-onset density

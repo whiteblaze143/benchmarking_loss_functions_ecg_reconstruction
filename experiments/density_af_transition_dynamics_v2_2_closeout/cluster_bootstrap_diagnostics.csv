@@ -1,0 +1,7 @@
+model,reference_type,adjustment,n_boot_requested,n_finite,n_failed,n_warnings,tied_event_times_T,tied_event_times_R,score_norm_joint,cond_num_joint
+ModelA_Full_CommonRef,fixed_retrospective_patient_mean,burden_adjusted,2000,2000,0,0,1,14,0.0038449587364400794,7.163137370702978
+ModelA_Full_CommonRef,fixed_retrospective_patient_mean,conv_history_adjusted,2000,2000,0,0,1,14,0.0032819430421462616,84.98113071843795
+ModelB_MatchedObs_CommonRef,fixed_retrospective_patient_mean,burden_adjusted,2000,2000,0,0,1,14,0.0034355031075437325,6.932390712845962
+ModelB_MatchedObs_CommonRef,fixed_retrospective_patient_mean,conv_history_adjusted,2000,2000,0,0,1,14,0.0030120113872116132,82.05391526206353
+ModelC_PastOnly_CommonRef,time_varying_past_only_historical_mean,burden_adjusted,2000,2000,0,0,1,14,0.019412400028671388,6.59965604239426
+ModelC_PastOnly_CommonRef,time_varying_past_only_historical_mean,conv_history_adjusted,2000,2000,0,0,1,14,0.002259532587440669,83.5048187600048

@@ -1,0 +1,20 @@
+history_seconds: 172800
+future_seconds: 172800
+primary_interbeat_cap_seconds: 3.0
+alternative_interbeat_caps_seconds: [2.0, 5.0]
+outer_edge_tolerance_seconds: 2.0
+alpha: 0.05
+minimum_patients: 20
+minimum_per_landmark_state: 5
+minimum_density_range: 0.10
+minimum_density_below_099: 5
+minimum_residual_density_sd: 0.05
+maximum_leverage: 0.95
+minimum_residual_df: 16
+research_margin_pp: 5
+simulation_seed: 20261212
+simulation_replicates: 2000
+wild_seed: 20261209
+wild_draws: 9999
+wild_calibration_draws: 999
+wild_calibration_replicates: 500

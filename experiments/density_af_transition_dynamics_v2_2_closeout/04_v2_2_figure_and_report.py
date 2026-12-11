@@ -131,24 +131,46 @@ def plot_v2_2_summary(cox_df: pd.DataFrame, opp_df: pd.DataFrame, rec_df: pd.Dat
     axB.set_title("B. Identical-Support Opportunity (N=268)", loc="left", fontweight="bold")
     axB.grid(alpha=0.2, axis="x")
 
-    # Panel C: Corrected 60m Durable Recovery (No 6h follow-up requirement; N=344, 87 pts)
+    # Panel C: Corrected 60m Durable Recovery (No 6h follow-up requirement; N=344, 87 pts) with 95% bootstrap CIs
     axC = fig.add_subplot(gs[0, 2])
     rec_map = rec_df.set_index("subset")
     bars = [
-        ("All Early Term. (Non-AF, n=333 det)", rec_map.loc["All_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0, COL_BAYES),
-        ("IRIDIA (Non-AF, n=55 det)", rec_map.loc["IRIDIA_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0, COL_BETWEEN),
-        ("SHDB (Non-AF, n=88 det)", rec_map.loc["SHDB_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0, COL_BETWEEN),
-        ("LTAFDB (Non-AF, n=190 det)", rec_map.loc["LTAFDB_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0, COL_WITHIN),
-        ("SHDB+LTAFDB (Conf. Sinus)", rec_map.loc["All_EarlyTerm_Harmonized", "p_durable_sinus_60m_eqpt_excl_ind"] * 100.0, COL_COMP),
+        ("All Early Term. (Non-AF, n=83 det pts)",
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0,
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_lo"] * 100.0,
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_hi"] * 100.0,
+         COL_BAYES),
+        ("IRIDIA (Non-AF, n=33 det pts)",
+         rec_map.loc["IRIDIA_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0,
+         rec_map.loc["IRIDIA_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_lo"] * 100.0,
+         rec_map.loc["IRIDIA_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_hi"] * 100.0,
+         COL_BETWEEN),
+        ("SHDB (Non-AF, n=24 det pts)",
+         rec_map.loc["SHDB_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0,
+         rec_map.loc["SHDB_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_lo"] * 100.0,
+         rec_map.loc["SHDB_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_hi"] * 100.0,
+         COL_BETWEEN),
+        ("LTAFDB (Non-AF, n=26 det pts)",
+         rec_map.loc["LTAFDB_EarlyTerm_Harmonized", "p_durable_nonaf_60m_eqpt_excl_ind"] * 100.0,
+         rec_map.loc["LTAFDB_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_lo"] * 100.0,
+         rec_map.loc["LTAFDB_EarlyTerm_Harmonized", "p_nonaf_60m_eqpt_ci95_hi"] * 100.0,
+         COL_WITHIN),
+        ("SHDB+LTAFDB (Conf. Sinus)",
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_durable_sinus_60m_eqpt_excl_ind"] * 100.0,
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_sinus_60m_eqpt_ci95_lo"] * 100.0,
+         rec_map.loc["All_EarlyTerm_Harmonized", "p_sinus_60m_eqpt_ci95_hi"] * 100.0,
+         COL_COMP),
     ]
     yC = np.arange(len(bars))[::-1]
-    axC.barh(yC, [b[1] for b in bars], height=0.55, color=[b[2] for b in bars])
-    for i, (_, val, _) in enumerate(bars):
-        axC.text(val + 1.8, yC[i], f"{val:.1f}%", va="center", fontsize=7.2)
+    vals_c = [b[1] for b in bars]
+    xerr_c = [[b[1] - b[2] for b in bars], [b[3] - b[1] for b in bars]]
+    axC.barh(yC, vals_c, height=0.55, color=[b[4] for b in bars], xerr=xerr_c, error_kw=dict(ecolor="#222222", lw=1.1, capsize=2.5))
+    for i, (_, val, _, hi, _) in enumerate(bars):
+        axC.text(hi + 2.0, yC[i], f"{val:.1f}%", va="center", fontsize=7.0)
     axC.set_yticks(yC)
-    axC.set_yticklabels([b[0] for b in bars], fontsize=7.0)
-    axC.set_xlim(0, 92)
-    axC.set_xlabel("Equal-patient 60m durable recovery (%)")
+    axC.set_yticklabels([b[0] for b in bars], fontsize=6.9)
+    axC.set_xlim(0, 102)
+    axC.set_xlabel("Equal-patient 60m recovery (%, 95% boot CI)")
     axC.set_title("C. Corrected 60m Recovery (N=344)", loc="left", fontweight="bold")
     axC.grid(alpha=0.2, axis="x")
 
@@ -221,17 +243,27 @@ def build_claim_ledger(cox_df: pd.DataFrame, fam_df: pd.DataFrame, fg_df: pd.Dat
 
 
 def write_final_report(cox_df, diag_df, fam_df, fg_df, rec_df, opp_df):
-    git_hash = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
+    git_hash = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
-    fg_key = fg_df[fg_df["stratum"].isin(["All_Patients_MacroCohort", "State_ZeroAF", "State_ContinuousAF", "State_DefinedDensity"])]
-    rec_key = rec_df[["subset", "n_ep", "n_pt", "nonaf_60m_success", "nonaf_60m_failure", "nonaf_60m_indeterminate", "p_durable_nonaf_60m_eqpt_excl_ind", "p_durable_sinus_60m_eqpt_excl_ind", "censoring_rate", "km_median_reinit_min", "km_reinit_prob_60m"]]
+    fg_key = fg_df[fg_df["stratum"].isin([
+        "All_Patients_MacroCohort", "State_ZeroAF", "State_ContinuousAF", "State_DefinedDensity",
+        "DefinedDensity_MacroCohort", "DefinedDensity_Pooled", "DefinedDensity_IRIDIA", "DefinedDensity_SHDB", "DefinedDensity_LTAFDB",
+    ])]
+    rec_key = rec_df[[
+        "subset", "n_ep", "n_eligible_patients", "n_determinate_patients", "n_indeterminate_only_patients",
+        "nonaf_60m_success", "nonaf_60m_failure", "nonaf_60m_indeterminate",
+        "p_durable_nonaf_60m_eqpt_excl_ind", "p_nonaf_60m_eqpt_ci95_lo", "p_nonaf_60m_eqpt_ci95_hi",
+        "p_nonaf_60m_bound_ind_as_fail", "p_nonaf_60m_bound_ind_as_succ",
+        "p_durable_sinus_60m_eqpt_excl_ind", "km_median_reinit_min", "km_reinit_prob_60m", "km_censoring_assumption",
+    ]]
     opp_key = opp_df[opp_df["outcome"].str.startswith("diff")][["outcome", "adjustment", "weighting", "beta_D_B", "boot_B_ci95_lo", "boot_B_ci95_hi", "p_B_cluster", "beta_D_W", "boot_W_ci95_lo", "boot_W_ci95_hi", "p_W_cluster"]]
 
-    md = f"""# DENSITY-AF V2.2 — Final Statistical & Clinical Endpoint Closeout
+    md = f"""# DENSITY-AF V2.2 — Final Statistical & Clinical Endpoint Closeout (with Reporting Errata)
 
-- **Git Commit:** `{git_hash}`
+- **Source / Output Git Commit:** `{git_hash}`
 - **Python Environment:** `{sys.version.split()[0]}` (`lifelines=={lifelines.__version__}`, `statsmodels=={statsmodels.__version__}`, `scipy=={scipy.__version__}`, `scikit-learn=={sklearn.__version__}`, `pandas=={pd.__version__}`, `numpy=={np.__version__}`)
-- **Note on R:** `R` / `Rscript` is not installed on this host; all Cox PH models were reconciled using `lifelines.CoxPHFitter` exact cluster-robust sandwich covariance (`_compute_sandwich_estimator`, verified `max diff = 0.0` against `summary['se(coef)']`) plus `2,000`-replicate cohort-stratified patient-clustered bootstrap via `statsmodels.duration.hazard_regression.PHReg(..., ties="efron")`.
+- **Covariance Provenance:** `R` / `Rscript` is not installed on this host. Cox PH models use the `lifelines` cluster-robust sandwich implementation (`_compute_sandwich_estimator`) rather than an independently verified exact tie-adjusted estimator; **2,000-replicate patient-bootstrap intervals are prioritized for all transition contrasts.** Full model-based and sandwich covariance matrices are exported in `cox_covariance_matrices.json`. Across all 6 model-adjustment combinations (`12,000` bootstrap fits), `PHReg` returned finite coefficients without recorded warnings or failures (this is a runtime log observation, not a comprehensive independent optimizer certification).
+- **Repository Integrity Note:** `.gitignore` excludes `*.parquet`, so `corrected_recovery_endpoint_manifest.parquet` is a local-only artifact (generated by `03_v2_2_recovery_and_paired_opportunity.py` and updated by `05_v2_2_errata_recovery_and_fixedgrid.py`). A de-identified, repository-accessible CSV manifest (`corrected_recovery_endpoint_manifest_deidentified.csv`) is provided in this directory.
 
 ---
 
@@ -260,7 +292,7 @@ In V2.1, `cph_J.variance_matrix_` (the non-robust model-based covariance) was mi
 
 ## 2. Task 2: Fixed-Grid 12h Prediction Error Decomposition (`N = 326` Independent Patients)
 
-Decomposing the `326`-patient fixed-grid LOCO prediction (`164` zero-AF, `34` continuous-AF, `128` defined-density) shows that `1_Burden_CarryForward` outperforms Ridge regression **both** overall (`53.09` vs `85.33 min` MAE) and inside the `128`-patient `State_DefinedDensity` subset (`89.35` vs `122.66 min` MAE, `Δ = -33.31 min`, 95% CI `[-47.87, -20.07]`), because Ridge shrinks extreme `0%`/`100%` and high-burden trajectories toward the training mean (`mean signed error = -28.84 min` in `State_DefinedDensity`). Adding Charitos density (`123.66 min`) or Butkuvienė aggregation (`122.99 min`) yields no improvement.
+Decomposing the `326`-patient fixed-grid LOCO prediction (`164` zero-AF, `34` continuous-AF, `128` defined-density) shows that `1_Burden_CarryForward` outperforms Ridge regression **both** overall (`53.09` vs `85.33 min` MAE) and inside the `128`-patient `State_DefinedDensity` subset (`89.35` vs `122.66 min` pooled MAE; `86.96` vs `120.13 min` equal-cohort macro MAE). However, **70.3% (`2,998.48 / 4,263.13` patient-minutes)** of the aggregate carry-forward advantage in the `128` defined-density patients is attributable to the `19` patients with `90–100%` historical burden (`27.60` vs `185.41 min` MAE), and cohort-specific performance varies substantially (`IRIDIA` `N=52`: `121.03` vs `122.06 min`; `SHDB` `N=31`: `82.08` vs `97.94 min`; `LTAFDB` `N=45`: `57.76` vs `140.39 min`). Carry-forward superiority is therefore **not** universal or independent of cohort composition and historical burden. Adding Charitos density or Butkuvienė aggregation provides no incremental improvement.
 
 ```
 {fg_key[['stratum', 'n_patients', 'model', 'mae_min', 'rmse_min', 'mean_signed_error_min', 'delta_mae_vs_conv_history', 'ci95_delta_mae_lo', 'ci95_delta_mae_hi']].to_string(index=False)}
@@ -270,7 +302,7 @@ Decomposing the `326`-patient fixed-grid LOCO prediction (`164` zero-AF, `34` co
 
 ## 3. Task 3: Corrected 60-min Durable Recovery & KM Reinitiation (No 6h Follow-Up Gate)
 
-Reconstructing 60-min post-offset recovery directly from `rhythm_intervals.parquet` and `runs_g0.parquet` without requiring `complete_6h` expands the early-termination cohort from `228` episodes (`67` pts) to **`344` episodes (`87` pts)**: `51` Success, `282` Failure, `11` Indeterminate (`42.8%` equal-patient durable non-AF excluding indeterminate; `22.3%` confirmed sinus in SHDB+LTAFDB; patient-weighted KM median reinitiation `8.79 min`, `10.8%` censored, `55.3%` KM 60-min reinitiation probability).
+Reconstructing 60-min post-offset recovery directly from `rhythm_intervals.parquet` and `runs_g0.parquet` without requiring `complete_landmark_6h` (renamed from `complete_6h_post`) expands the early-termination cohort from `228` episodes (`67` pts) to **`344` episodes (`87` eligible pts, `83` determinate pts, `4` indeterminate-only pts)**: `51` Success, `282` Failure, `11` Indeterminate. Complete-case equal-patient durable non-AF recovery is **`42.8%` (95% bootstrap CI `[34.2%, 51.3%]`)**, with all-eligible sensitivity bounds **`[40.1%, 46.6%]`** (treating Indeterminate as Failure vs. Success under original all-eligible patient weights). Confirmed sinus recovery in SHDB+LTAFDB is **`22.3%`** (`95% CI [11.9%, 33.7%]`). Patient-weighted KM 60-min reinitiation probability is `55.3%` (median `8.79 min`, `10.8%` censored; **dependent on the independent-censoring assumption**). Synthetic boundary-condition unit tests (`6/6`) passed and immediate post-offset checks confirmed `0` AF intervals starting at `t_off` (`344/344` `nonAF`).
 
 ```
 {rec_key.to_string(index=False)}
@@ -280,7 +312,7 @@ Reconstructing 60-min post-offset recovery directly from `rhythm_intervals.parqu
 
 ## 4. Task 4: Paired Opportunity Contrasts (`N = 268` Identical-Support Episodes, `68` Patients)
 
-On the percentage-point (`pp`) scale, `A_post_60_pct - Y_R_pct` is **`+6.50 pp`** (95% CI `[+2.84, +8.56]`, `p = 9.15e-8`) episode-weighted and **`+3.13 pp`** (CI `[+0.79, +5.63]`, `p = 0.0059`) equal-patient-weighted, confirming that fixed-window post-offset AF occupancy does not reproduce the negative between-patient association seen in the 6h landmark-bounded recurrent exposure `Y_R_pct`.
+On the percentage-point (`pp`) scale, `A_post_60_pct - Y_R_pct` is **`+6.50 pp`** (95% CI `[+2.84, +8.56]`, `p = 9.15e-8`) episode-weighted and **`+3.13 pp`** (CI `[+0.79, +5.63]`, `p = 0.0059`) equal-patient-weighted. However, in the **equal-duration 360-minute comparison**, `A_post_360_pct - Y_R_pct` is **`+0.635 pp`** (bootstrap 95% CI `[-0.306, +1.851]`) equal-patient-weighted and **`-0.014 pp`** (bootstrap 95% CI `[-1.432, +1.022]`) after duration adjustment. Because the 60-minute comparison changes both the observation origin and horizon, these results establish **observation-window dependence**, not that calendar opportunity explains the entire association or causal mediation.
 
 ```
 {opp_key.to_string(index=False)}

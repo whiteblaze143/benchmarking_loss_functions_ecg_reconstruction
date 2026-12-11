@@ -1,0 +1,5 @@
+# Acquisition deviation
+
+The investigator authorized downloading Zenodo record 23921320 during synthetic qualification, before the acquisition-order prerequisite in SAP V1.0. Downloading and integrity verification do not authorize inspection of patient-level clinical metadata, annotations, or outcomes. Synthetic qualification, independent review and investigator approval remain prerequisites to patient-level analysis.
+
+On December 10, 2026, the initial download was stopped while downloading 004_PPG.mat. The investigator directed acquisition of only the 39 ECG MAT files, subject_info.xlsx, LICENSE.txt and release metadata/checksums. A filtered downloader reuses previously verified files and records published MD5 and local SHA256 checksums. The partial PPG file was removed at the investigator’s request; PPG is not an input to this investigation. See the external provenance directory for acquisition progress and integrity records. No patient-level file content was inspected for this change.

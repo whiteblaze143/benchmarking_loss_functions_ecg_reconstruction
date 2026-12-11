@@ -47,6 +47,21 @@ class SyntheticTests(unittest.TestCase):
         exact = module.history_features(intervals, 80)["density"]
         self.assertLess(abs(exact-grid_oracle(binary)), .001)
 
+    def test_density_oracle_near_saturation_and_tiny(self):
+        # Multirun histories at B~0.95 (near-saturated) and B~0.02 (tiny). Oracle discretisation error
+        # scales with grid spacing/(1-B) and converges ~linearly (0.021, 0.0022, 0.0002 at 1x/10x/100x),
+        # so the oracle is evaluated at 100 cells per unit.
+        scale = 100
+        cases = {
+            "near_saturated": [(0, 100, 1), (100, 110, 0), (110, 600, 1), (600, 620, 0), (620, 1000, 1)],
+            "tiny": [(0, 300, 0), (300, 310, 1), (310, 800, 0), (800, 810, 1), (810, 1000, 0)],
+        }
+        for name, spans in cases.items():
+            binary = np.concatenate([np.full((b - a) * scale, s) for a, b, s in spans])
+            intervals = [(float(a), float(b), "af" if s else "nonaf") for a, b, s in spans]
+            exact = module.history_features(intervals, 1000.0)["density"]
+            self.assertLess(abs(exact - grid_oracle(binary)), 1e-3, name)
+
     def test_density_invariance(self):
         base = [(0, 20, "nonaf"), (20, 30, "af"), (30, 50, "nonaf"),
                 (50, 60, "af"), (60, 80, "nonaf")]

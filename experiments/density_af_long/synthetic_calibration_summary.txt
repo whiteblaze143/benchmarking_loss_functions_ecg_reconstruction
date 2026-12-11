@@ -1,0 +1,10 @@
+HC3 cells: 27; attempted datasets: 54000; gate disagreements: 0
+cells below 500 gate-passing datasets (uninformative): 9 -> n=20/eff=0/set=2(61), n=20/eff=5/set=2(55), n=20/eff=-5/set=2(50), n=30/eff=0/set=2(29), n=30/eff=5/set=2(33), n=30/eff=-5/set=2(30), n=39/eff=0/set=2(18), n=39/eff=5/set=2(17), n=39/eff=-5/set=2(18)
+informative null cells: 6; rejection outside [0.025,0.075]: 0
+informative cells with coverage outside [0.925,0.975]: 0
+wild bootstrap null calibration:
+ n  setting  attempted  gates_passed  valid  failed  rejected  rejection_rate     mcse  bootstrap_draws
+20        1        500           493    493       0        29        0.058824 0.010597              999
+20        3        500           493    493       0        30        0.060852 0.010767              999
+39        1        500           500    500       0        29        0.058000 0.010453              999
+39        3        500           500    500       0        22        0.044000 0.009172              999

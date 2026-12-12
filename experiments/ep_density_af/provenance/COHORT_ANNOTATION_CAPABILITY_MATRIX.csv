@@ -9,7 +9,7 @@ SHDB-AF,waveform and sampling,verified,Two leads resampled to 200 Hz; original 1
 SHDB-AF,AF rhythm transition,verified,atr reference rhythm changes; coverage differs by record,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,confirmed continuous sinus,unresolved,N includes unlabeled other rhythms; cannot equate to confirmed sinus,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,atrial premature beat labels,unresolved,qrs is unaudited detections; reference morphology classifications not established,https://physionet.org/content/shdb-af/1.0.1/ANNOTATORS
-SHDB-AF,medications and clinical covariates,partially verified,Clinical table described by source; fields and missingness must be audited,https://physionet.org/content/shdb-af/1.0.1/
+SHDB-AF,medications and clinical covariates,partially verified,Source specifies age sex beta-blocker non-beta-blocker antiarrhythmic use prior ablation left atrial diameter and other fields; patient-level completeness and time alignment unverified,https://physionet.org/content/shdb-af/1.0.1/
 IRIDIA-AF,waveform and sampling,verified,Two leads nominal 200 Hz,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,AF onset and offset,verified,Manual AF timing; offset at first sinus beat per authors,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,confirmed continuous sinus,unresolved,First sinus beat does not establish full subsequent five minutes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
@@ -19,7 +19,7 @@ LTAFDB,reference beat timestamps,verified,Reference atr contains beat type and t
 LTAFDB,supraventricular unspecified and junctional classification,unresolved,Published beat table lists A but does not establish separate S or J review sensitivity,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
 LTAFDB,ventricular ectopic labels,available but not clinically validated,V beat class appears in reviewed reference table,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
 LTAFDB,paced-beat annotations,unresolved,Reference beat table does not establish pacing identification sensitivity,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
-LTAFDB,noise and unknown rhythm,partially verified,Native rhythm and artifact labels exist; complete validity coverage not established,https://physionet.org/content/ltafdb/1.0.0/
+LTAFDB,noise and unknown rhythm,partially verified,Native rhythm labels and MISSB comment markers exist; full quality coverage and interpretation near conversion remain unverified,https://physionet.org/content/ltafdb/1.0.0/
 LTAFDB,patient identifiers,partially verified,Records described as subjects; identity and duplicate linkage need local provenance reconciliation,https://physionet.org/content/ltafdb/1.0.0/
 SHDB-AF,reference beat timestamps,available but not clinically validated,Automated qrs beat detections are unaudited,https://physionet.org/content/shdb-af/1.0.1/ANNOTATORS
 SHDB-AF,supraventricular and junctional premature beat labels,unresolved,Documented reference atr addresses rhythms rather than verified premature-beat morphology,https://physionet.org/content/shdb-af/1.0.1/

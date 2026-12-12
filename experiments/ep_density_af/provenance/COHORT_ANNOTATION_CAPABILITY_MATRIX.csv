@@ -3,7 +3,7 @@ LTAFDB,waveform and sampling,verified,Two leads 128 Hz,https://physionet.org/con
 LTAFDB,AF and rhythm changes,verified,atr includes rhythm changes; episode semantics and local lineage require further checks,https://physionet.org/content/ltafdb/1.0.0/
 LTAFDB,atrial premature beat labels,available but not clinically validated,A appears in manually technician reviewed atr stream; annotation error at post-termination not quantified,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
 LTAFDB,other ectopic beat types,partially verified,V and Q appear in release table; absence of other symbols does not validate their physiological absence,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
-LTAFDB,confirmed continuous sinus,partially verified,Native rhythm marks are available; exact eligibility and noise coverage require review,https://physionet.org/content/ltafdb/1.0.0/
+LTAFDB,confirmed continuous sinus,partially verified,Source rhythm table links N to normal sinus and SBR to sinus bradycardia; per-window accuracy and eligibility of atrial bigeminy require review,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
 LTAFDB,medications and clinical covariates,unresolved,Not established from source documentation reviewed,https://physionet.org/content/ltafdb/1.0.0/
 SHDB-AF,waveform and sampling,verified,Two leads resampled to 200 Hz; original 125 Hz,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,AF rhythm transition,verified,atr reference rhythm changes; coverage differs by record,https://physionet.org/content/shdb-af/1.0.1/

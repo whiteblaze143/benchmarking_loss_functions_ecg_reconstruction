@@ -16,3 +16,7 @@ flowchart TD
 ```
 
 This design selects episodes with a measurable early post-termination window. Patients with immediate AF reinitiation or poor signal may be systematically excluded; findings would not describe all terminations. IRIDIA's documented first sinus beat does not prove the next five minutes are sinus rhythm, and SHDB's `(N` does not by itself establish sinus rhythm. LTAFDB's reference beat types and rhythm markings require a source-specific validity review. A trial intervention or cardioversion cannot be assumed absent merely from an annotation.
+
+### Unresolved atrial-bigeminy rule
+
+The LTAFDB rhythm table contains `(AB` (atrial bigeminy). A rule requiring only `(N` or `(SBR` throughout the entire outcome window could systematically discard windows with an organized atrial ectopic pattern, changing the target population and potentially removing highly clustered examples. It is not enough to say that isolated PACs are allowed: investigator and clinical review must decide whether a source-confirmed sinus-context `(AB` interval can be retained, how its boundaries and morphology are validated, and how it differs from sustained tachyarrhythmia. Prespecify this without viewing density–ectopy associations, report exclusions, and do not silently merge `(AB` into confirmed sinus. Until then no cohort has passed the five-minute eligibility gate.

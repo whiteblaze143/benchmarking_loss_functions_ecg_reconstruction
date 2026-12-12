@@ -9,11 +9,19 @@ def clustering(ectopic, eligible, blocks, lag=5):
     Ineligible positions cannot be endpoints but retain their positions; block IDs must change
     across gaps or excluded rhythm. The null chooses K eligible vertices uniformly, holding K fixed.
     """
-    x = np.asarray(ectopic, dtype=bool)
-    valid = np.asarray(eligible, dtype=bool)
+    x = np.asarray(ectopic)
+    valid = np.asarray(eligible)
     blocks = np.asarray(blocks)
-    if x.ndim != 1 or x.shape != valid.shape or x.shape != blocks.shape or lag < 1:
+    if (x.ndim != 1 or x.shape != valid.shape or x.shape != blocks.shape
+            or isinstance(lag, (bool, np.bool_)) or not isinstance(lag, (int, np.integer)) or lag < 1):
         raise ValueError('Expected aligned one-dimensional arrays and positive lag')
+    for values in (x, valid):
+        if values.dtype.kind not in 'biuf' or not np.all(np.isfinite(values)) or not np.all((values == 0) | (values == 1)):
+            raise ValueError('Beat labels and eligibility must be finite binary values')
+    if blocks.dtype.kind not in 'biufUS' or (blocks.dtype.kind in 'f' and not np.all(np.isfinite(blocks))):
+        raise ValueError('Block IDs must be finite numeric values or strings')
+    x = x.astype(bool)
+    valid = valid.astype(bool)
     if np.any(x & ~valid):
         raise ValueError('Ectopic events must be eligible endpoints')
     n, k = int(valid.sum()), int(x.sum())

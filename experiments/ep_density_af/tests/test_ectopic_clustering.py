@@ -169,3 +169,16 @@ def test_invalid_block_reuse_rejected_even_for_undefined_statistic():
     for x in ([0, 0, 0], [1, 0, 0]):
         with pytest.raises(ValueError, match='contiguous'):
             m.clustering(x, [1, 1, 1], [0, 1, 0], 1)
+
+
+@pytest.mark.parametrize('ectopic,eligible,blocks,lag', [
+    ([1, np.nan, 0], [1, 1, 1], [0, 0, 0], 1),
+    ([1, 0, 0], [1, np.nan, 1], [0, 0, 0], 1),
+    ([1, 2, 0], [1, 1, 1], [0, 0, 0], 1),
+    ([1, 0, 0], [1, 1, 1], [0, np.nan, 0], 1),
+    ([1, 0, 0], [1, 1, 1], [0, 0, 0], 1.5),
+    ([1, 0, 0], [1, 1, 1], [0, 0, 0], True),
+])
+def test_missing_or_invalid_inputs_fail_instead_of_becoming_beats(ectopic, eligible, blocks, lag):
+    with pytest.raises(ValueError):
+        m.clustering(ectopic, eligible, blocks, lag)

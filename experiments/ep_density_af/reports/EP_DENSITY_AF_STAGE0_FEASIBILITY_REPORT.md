@@ -20,7 +20,7 @@
 
 For 300 beats and lag five, the exact count-preserving null SD of the pair fraction is approximately 0.056 for five ectopic beats, 0.026 for ten, and 0.012 for twenty. With two events, one missed label makes the statistic undefined. A **K≥20 planning sensitivity** would meet an illustrative maximum null SD of 0.02 across the tested 100–750-beat grid; it is not an approved eligibility threshold, clinical standard, repeatability estimate or sufficient condition for valid inference. Its acceptance requires a justified precision goal, real annotation validation and consideration of changing rates and missing beats. See `feasibility/ANALYTIC_NULL_REVIEW.md` and `feasibility/SYNTHETIC_ERROR_REVIEW.md`.
 
-A global count-preserving null redistributes target beats among blocks; a block-count-conditioned null instead fixes each block's target count. They answer different questions and neither handles within-block nonstationarity automatically. Fixed lag in beats also varies in elapsed time with heart rate. Excess clustering does not establish triggered activity or self-excitation.
+The recommended candidate primary is excess five-beat pair fraction in one uninterrupted valid window, where global and block-conditioned expectations agree. A global count-preserving null redistributes target beats among blocks; a block-count-conditioned null instead fixes each block's target count. They answer different questions and neither handles within-block nonstationarity automatically. Fixed lag in beats also varies in elapsed time with heart rate. Excess clustering does not establish triggered activity or self-excitation.
 
 ## Prior work and strongest counterargument
 

@@ -150,3 +150,22 @@ def test_feasibility_contract_keeps_outcome_and_exposure_separate():
         contract.validate_schemas(ex | {'clustering'}, ph)
     with pytest.raises(ValueError, match='mixed-domain'):
         contract.validate_schemas(ex, ph | {'density'})
+
+
+def test_missing_observation_requires_explicit_break_not_compression():
+    # True order has an unobserved beat between the two target events.
+    complete = m.clustering([1, 0, 1], [1, 1, 1], [0, 0, 0], 1)
+    assert complete['q'] == 0
+    # Naively deleting the unknown beat invents adjacency: this is intentionally wrong.
+    compressed = m.clustering([1, 1], [1, 1], [0, 0], 1)
+    assert compressed['q'] == 1
+    # When an interval is known to be missing, distinct blocks prevent the false pair.
+    interrupted = m.clustering([1, 1], [1, 1], [0, 1], 1)
+    assert interrupted['q'] == 0
+    assert interrupted['expected'] == 0
+
+
+def test_invalid_block_reuse_rejected_even_for_undefined_statistic():
+    for x in ([0, 0, 0], [1, 0, 0]):
+        with pytest.raises(ValueError, match='contiguous'):
+            m.clustering(x, [1, 1, 1], [0, 1, 0], 1)

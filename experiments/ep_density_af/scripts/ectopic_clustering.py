@@ -17,8 +17,6 @@ def clustering(ectopic, eligible, blocks, lag=5):
     if np.any(x & ~valid):
         raise ValueError('Ectopic events must be eligible endpoints')
     n, k = int(valid.sum()), int(x.sum())
-    if k < 2:
-        return None
     # A repeated block label after an interruption would falsely join separate segments.
     seen = set()
     for i, b in enumerate(blocks):
@@ -26,6 +24,8 @@ def clustering(ectopic, eligible, blocks, lag=5):
             if b in seen:
                 raise ValueError('Block IDs must identify contiguous segments')
             seen.add(b)
+    if k < 2:
+        return None
     edges = hits = 0
     for d in range(1, min(lag, len(x)-1) + 1):
         allowed = valid[:-d] & valid[d:] & (blocks[:-d] == blocks[d:])

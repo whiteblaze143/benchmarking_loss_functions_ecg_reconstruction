@@ -11,3 +11,5 @@ The ENTRENCH-AF stage-2 `_load_beat_times_sec` retains sample times after filter
 The source-to-adapter comparison and cohort-specific release gates are detailed in `ADAPTER_TRACE_AND_RELEASE_GATES.md`. It identifies an additional conditional SHDB NOD label concern, with no claim about affected records or results.
 
 A targeted external search found BUT PDB includes selected LTAFDB excerpts with expert P-wave annotations, but inherited QRS types and selected sampling do not establish independent PAC-label accuracy for five-minute post-termination windows. See `LTAFDB_INDEPENDENT_ANNOTATION_SEARCH.md`.
+
+Published-manifest and local annotation/header digest checks, including the absence of the separately published LTAFDB `.qrs` files from the configured directory, are recorded in `RELEASE_IDENTITY_CHECK.md`. No waveform or annotation content was decoded for that check.

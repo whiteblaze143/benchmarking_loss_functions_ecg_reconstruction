@@ -30,4 +30,7 @@ def fractional_average_derivative(y, X):
     if not fit.converged or not np.isfinite(fit.params).all():
         raise ValueError("Fractional-response fit did not converge")
     probabilities = fit.predict()
+    # Saturated fitted probabilities indicate (quasi-)complete separation: SAP says not estimable.
+    if np.any(probabilities < 1e-6) or np.any(probabilities > 1 - 1e-6) or not np.isfinite(fit.bse).all():
+        raise ValueError("Fractional-response separation or degenerate fit; not estimable")
     return 100 * np.mean(probabilities * (1-probabilities) * fit.params[-1])

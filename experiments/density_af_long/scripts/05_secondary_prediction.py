@@ -6,6 +6,8 @@ def predict_fold(X, y, patient_ids, held_out, multiplicity=None):
     X, y, patient_ids = np.asarray(X, float), np.asarray(y, float), np.asarray(patient_ids)
     if len(X) != len(y) or len(y) != len(patient_ids):
         raise ValueError("Patient, feature and outcome dimensions must agree")
+    if not np.isfinite(X).all() or not np.isfinite(y).all():
+        raise ValueError("Prediction features and outcomes must be finite")
     held = patient_ids == held_out
     train = ~held
     if not held.any():

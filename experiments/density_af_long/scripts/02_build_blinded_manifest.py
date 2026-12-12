@@ -9,7 +9,12 @@ def feasibility(patient_ids, burden, state, density, config):
     D = np.asarray(density, dtype=float)
     n = len(ids)
     if n == 0:
-        raise ValueError("No eligible patients")
+        return dict(n=0, state_counts=[0, 0], rank=0, scaled_rank=0, residual_density_sd=0.,
+                    density_range=0., density_below_099=0, maximum_leverage=float("nan"),
+                    vif_density=float("nan"), scaled_condition=float("nan"),
+                    checks={k: False for k in ("patients", "state_counts", "rank", "residual_density_sd",
+                                               "density_range", "density_below_099", "leverage", "residual_df")},
+                    primary_eligible=False, caution=True, reason="zero_eligible_patients")
     if any(len(x) != n for x in (B, S, D)) or len(np.unique(ids)) != n:
         raise ValueError("Expected one aligned row per unique patient")
     if not all(np.isfinite(x).all() for x in (B, S, D)):

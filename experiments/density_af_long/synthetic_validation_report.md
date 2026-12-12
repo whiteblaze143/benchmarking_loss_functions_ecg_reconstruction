@@ -1,5 +1,7 @@
 # Synthetic qualification in progress
 
+**Historical progress log.** The dated notes below describe earlier stages and are not the current authorization or test status. Amendment 1 permits restricted Stage A inspection. See `STAGE_A_SOURCE_PROVENANCE_REPORT.md` and `SYNTHETIC_QUALIFICATION_LEDGER.csv` for current status.
+
 The SAP's clinical source mapping remains unresolved. The following preliminary work uses constructed data only. The Zenodo download is an explicit user-authorized deviation from the SAP acquisition order. No Zenodo patient file was opened for this work.
 
 The initial HC3 simulation ran 2,000 draws in each of 27 settings. Gate-passing sample counts in the highly collinear design ranged from 17 to 61 per cell, below the SAP's 500-dataset minimum for informative calibration. Ordinary and saturated designs passed almost all replicates. This is an interim result. Gate implementation, simulation and independent verification require full review before protocol qualification.

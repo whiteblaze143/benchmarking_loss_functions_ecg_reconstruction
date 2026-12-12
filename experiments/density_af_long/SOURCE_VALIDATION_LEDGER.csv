@@ -1,0 +1,15 @@
+requirement,status,evidence,remaining_action
+Amendment before MAT inspection,verified,git commit 9dda29ce and handoff,Retain amendment
+Official release integrity,verified,/tmp/zen_rehash.log and external provenance REHASH_VERIFICATION.csv 41 files,Keep original metadata and rehash artifacts local
+License,verified,LICENSE.txt CC BY-NC-SA 4.0,Confirm institutional ethics and permitted project use
+HDF5 structural inventory,verified,07_source_structure_inventory.py and local inventory 39 records,Retain per-record inventory outside Git
+Sampling and timing,partially verified,SOURCE_FIELD_REGISTRY.md nominal 500 Hz and RR ratio,Confirm source timebase and clock
+Reference rhythm code semantics,unresolved,ANNOTATION_CODEBOOK.md,Obtain authoritative codebook
+Annotation temporal orientation,unresolved,Length alone does not establish convention,Obtain author clarification
+Rhythm quality and contact loss,unresolved,Zenodo explicitly describes undetected R peaks during noise or contact loss,Obtain source quality semantics
+Index base,unresolved,All observed indices positive but zero not excluded by logic,Obtain index convention
+Source adapter,unresolved,08_zenodo_v6_adapter.py rejects real records and tests synthetic fixtures,Qualify real mapping before implementation release
+Unknown provenance,partially verified,01_build_intervals.py and synthetic tests,Integrate waveform and quality with verified source semantics
+Historical isolation,partially verified,Explicit historical prefix test with arbitrary future timestamp changes,Complete waveform and flag mutation through actual verified adapter
+Resource qualification,partially verified,RESOURCE_BENCHMARKS.csv and RESOURCE_INTERVAL_BENCHMARKS.csv,Assess viable memory at required fragmentation without inspecting outcomes
+Clinical feasibility,unresolved,Stage B remains prohibited,Investigator review after Stage A

@@ -1,0 +1,3 @@
+benchmark,inputs,exclusions,chunk_samples,wall_seconds,peak_rss_mib
+sorted_sweep,10000,1000,,0.006629317067563534,266.9375
+synthetic_hdf5_chunk_scan_500hz,3000000,,30000,0.0072302608750760555,266.9375

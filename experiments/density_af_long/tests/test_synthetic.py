@@ -89,25 +89,44 @@ class SyntheticTests(unittest.TestCase):
     def test_landmark_future_mutation(self):
         times = np.array([0., 1., 2., 3., 4., 5., 6.])
         labels = np.array(["nonaf", "nonaf", "af", "af", "af", "nonaf", "af"])
-        original = module.landmark_partition(times, labels, 4.5, 3)
-        changed = module.landmark_partition([0, 1, 2, 3, 4, 999], list(labels[:5]) + ["af"], 4.5, 3)
+        original = module.history_partition_from_beats(times, labels, 4.5, 3, 7, history_count=5)
+        changed = module.history_partition_from_beats([0, 1, 2, 3, 4, 999], list(labels[:5]) + ["af"], 4.5, 3, 7, history_count=5)
         self.assertEqual(original, changed)
-        self.assertEqual(module.history_features(original, 4.5), module.history_features(changed, 4.5))
-        exactly = module.landmark_partition(times, labels, 4, 3)
-        self.assertEqual(exactly[-1][2], "af")
+        self.assertEqual(original[-1][2], 'unknown')
+        exactly = module.history_partition_from_beats(times, labels, 4, 3, 7, history_count=4)
+        self.assertEqual(exactly[-1][2], 'unknown')
 
     def test_edge_tolerance(self):
-        spans = [(0, 2, "unknown"), (2, 5, "af"), (5, 7.001, "unknown")]
-        result, marked = module.fill_outer_edges(spans, 2., (True, True))
+        spans = [(0, 2, "unknown", "recording_edge"), (2, 5, "af", None),
+                 (5, 7.001, "unknown", "recording_edge")]
+        result, marked = module.fill_outer_edges_strict(spans, 2., 0, 7.001, 0, 7.001, (True, True))
         self.assertEqual(marked, [0])
         self.assertEqual(result[-1][2], "unknown")
-        untouched, marked = module.fill_outer_edges(spans, 2., (False, True))
+        untouched, marked = module.fill_outer_edges_strict(spans, 2., 0, 7.001, 0, 7.001, (False, True))
         self.assertEqual(untouched, spans)
         self.assertEqual(marked, [])
 
     def test_single_episode(self):
         a = module.history_features([(0, 2, "nonaf"), (2, 5, "af"), (5, 10, "nonaf")], 10)
         self.assertAlmostEqual(a["density"], 1, places=8)
+
+    def test_translation_and_equal_burden_fragmentation(self):
+        def from_runs(runs):
+            spans = []
+            cursor = 0
+            for a, b in runs:
+                if a > cursor:
+                    spans.append((cursor, a, 'nonaf'))
+                spans.append((a, b, 'af'))
+                cursor = b
+            if cursor < 100:
+                spans.append((cursor, 100, 'nonaf'))
+            return module.history_features(spans, 100)['density']
+        base = from_runs([(10, 20), (30, 40)])
+        translated = from_runs([(35, 45), (55, 65)])
+        dispersed = from_runs([(10, 20), (70, 80)])
+        self.assertAlmostEqual(base, translated, places=8)
+        self.assertGreater(base, dispersed)
 
 
 if __name__ == "__main__":

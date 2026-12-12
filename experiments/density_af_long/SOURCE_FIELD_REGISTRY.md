@@ -1,0 +1,17 @@
+# Zenodo v6 ECG field registry — restricted Stage A
+
+Source: [Zenodo record 23921320](https://zenodo.org/records/23921320), archived official metadata in the local provenance directory. Structure inventory completed December 12, 2026, at `/data/mithunmanivannan/datasets/zenodo_23921320/provenance/SOURCE_STRUCTURE_INVENTORY.csv`. This file contains record-specific technical details and must remain outside Git.
+
+All 39 files were identified as HDF5-backed MATLAB v7.3. Every inspected file has top-level fields `ECG`, `QRSindex`, `rr`, `AF_annotation`, `recording_startday`, `recording_starttime`, `signalHeader`, and three accelerometer arrays. Signal and annotation datasets are stored as column arrays; nested header fields use MATLAB HDF5 object references. The inventory script handles references explicitly. The actual MATLAB logical dimension convention and code semantics are separate questions from HDF5 shape.
+
+| Field | Evidence and permitted interpretation |
+| --- | --- |
+| `ECG` | Waveform; header labels the unit as microvolts. Zenodo documents nominal 500 Hz. ECG files made from two parts have intervening samples set to NaN. |
+| `QRSindex` | Float64, finite integer-valued, strictly increasing in all inventoried files; values lie from 1 through sample count. This range is compatible with one-based indexing but does not prove the origin. |
+| `rr` | Float64, one fewer entry than QRS indices in all files. Median ratio of RR to adjacent QRS-index difference is 0.002 in each file, consistent with seconds at nominal 500 Hz. It does not prove every index or timestamp is correct. |
+| `AF_annotation` | Float64, one fewer entry than QRS indices in all files; observed code set is 0 and 1, with NaN also present in one file. Shape and code values alone establish neither clinical meaning nor interval orientation. |
+| `signalHeader` | Contains `signal_labels`, `physical_dimension`, `physical_min`, `physical_max`, `samples_in_record`. The ECG entry for `samples_in_record` is 500; recording duration of a header record was not established independently. |
+| `recording_startday`, `recording_starttime` | Text fields. Zenodo describes these as start relative to first monitoring day and time of day on the ECG clock. Absolute date, time zone, daylight-saving transitions and clock continuity remain unverified. |
+| Quality | No separate rhythm-quality mask was identified among the common top-level variables. Finite waveform is not proof of diagnostic quality. Zenodo states ECG may be noisy or lose electrode contact with no R peaks detected. |
+
+The repository retains scripts and aggregate findings only. No patient label frequencies, future burden, density distributions, or patient-level eligibility were calculated for this registry.

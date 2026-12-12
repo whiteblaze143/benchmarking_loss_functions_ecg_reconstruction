@@ -32,5 +32,5 @@ The 500-Hz synthetic HDF5 benchmark reads 30,000 samples per chunk (60 seconds);
 
 - Obtain source-supported annotation and timing semantics, or retain them as unresolved and seek investigator direction.
 - Complete and test the real source adapter only after the mapping is supported. Do not infer code meanings from prevalence or model results.
-- Complete the outstanding synthetic checks listed in `SYNTHETIC_QUALIFICATION_LEDGER.csv`, especially historical waveform and quality mutation tests.
+- Complete the outstanding checks in `SYNTHETIC_QUALIFICATION_LEDGER.csv`, including expanded-model support and paired-population failure handling. Repeat the synthetic history-mutation checks against the clinical adapter after source semantics are verified.
 - Finish the requirement-by-requirement source validation ledger, independent review, and permitted artifact checksums. The source-provenance package remains incomplete until those tasks are done.

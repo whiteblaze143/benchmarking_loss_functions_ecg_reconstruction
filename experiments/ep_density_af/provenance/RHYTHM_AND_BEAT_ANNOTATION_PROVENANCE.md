@@ -1,0 +1,9 @@
+# Rhythm and beat provenance — interim
+
+LTAFDB's `.atr` combines reviewed beat classifications with rhythm-change labels and is a candidate source for simultaneous rhythm and atrial-premature analysis. Its `.qrs` annotations have a different, automated meaning and do not classify ectopy. The exact target observation windows, annotation errors, and patient support remain unassessed.
+
+SHDB-AF v1.0.1 has reference rhythm annotations for a subset of records and unaudited QRS detections. The source describes its other rhythm category as unlabeled; it is not confirmed sinus. Prior repository code maps native N to a class named confirmed sinus, a concern recorded in `SHDB_SINUS_LABEL_ALERT.md`. Do not automatically reuse that class for a five-minute sinus outcome.
+
+IRIDIA-AF's authors locate the AF offset at the first subsequent sinus beat. That statement does not itself establish sustained sinus rhythm and valid ectopy labels for a five-minute interval. This distinction is essential when an episode reinitiates quickly or the recording contains noise.
+
+The ENTRENCH-AF stage-2 `_load_beat_times_sec` retains sample times after filtering annotation symbols, but discards the original class. It therefore cannot provide the distinction between atrial and ventricular ectopic beats. Native annotations and provenance are needed. Source documentation has been reviewed; no new individual outcome or joint density–ectopy information was generated.

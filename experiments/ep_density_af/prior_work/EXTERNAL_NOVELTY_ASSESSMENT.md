@@ -1,0 +1,9 @@
+# External novelty assessment — interim
+
+PACs, PAC temporal patterns, post-termination ectopy, and AF recurrence are established subjects. Poci et al. investigated PAC burden and timing after cardioversion; Linz et al. studied immediate post-cardioversion PACs alongside respiratory events. Hwang et al. investigated PAC clusters and AF around sympathetic nerve activity in small ambulatory cohorts. Gasparini et al. examined temporal PAC patterns and AF in 193 pacemaker patients. References and limitations are recorded in `EXTERNAL_LITERATURE_EVIDENCE_LEDGER.csv`.
+
+The potential gap is narrower: whether a prespecified pre-onset continuous-AF density, beyond AF burden and episode architecture, corresponds to count-conditioned, independently annotated PAC temporal arrangement after a subsequent spontaneous AF termination. We have not established that this exact question is absent from the literature. A single observational association would not show a causal or electrophysiological mechanism, and the close PAC-clustering literature weakens any broader novelty claim.
+
+Daghlas and Marcus explicitly distinguish biological from prognostic interpretations of AF density and discuss confounding and selection; their commentary does not validate this proposed endpoint. The five-minute sinus-window requirement and unavailable medications or autonomic factors can create important selection and confounding. External search remains in progress, and a publication-level review of definitions, competing methods and author evidence is needed before a final novelty classification.
+
+Terminology trap: Poçi et al. use “PAC density” to mean PACs per minute in their five-minute observation, whereas Charitos AF density is a concentration measure of AF episode timing. The terms are not the same statistic. Nevertheless, their study is a close precedent for a five-minute post-cardioversion PAC measurement, and novelty cannot be asserted from wording alone.

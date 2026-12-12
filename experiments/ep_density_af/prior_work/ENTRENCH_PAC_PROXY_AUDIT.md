@@ -1,0 +1,9 @@
+# Prior post-termination PAC proxy: code-level review
+
+`experiments/entrench_af/scripts/06_markers_post_termination.py`, `compute_pac_metrics`, derives `PAC_count_A`, first coupling and `repetitive_PACs_A` from QRS intervals. A candidate event is an RR interval shorter than 0.80 times the median of the preceding five accepted RR intervals, with a lower bound of 250 ms. The repetitive indicator is at least three such flags in a 24-interval window. This is a short-RR heuristic; the function does not use native atrial beat morphology annotations. It also filters RR intervals before constructing flags, so excluded intervals may compress positions. These outputs must not be described as verified PAC counts, atrial-specific coupling, or a validated measure of ectopic organization.
+
+`experiments/entrench_af/scripts/09_aim3_reinitiation_models.py` lists `first_PAC_coupling_ms` and `PAC_count_A` among model predictors for recurrence, alongside prior cumulative AF duration and number of prior terminations. Exact fitted model population and all reported inferences have not been independently reaudited here. This is a much closer prior investigation than a generic post-termination rhythm-recovery comparison: temporal clustering and frequency proxies after AF were already engineered, though the target, event verification and estimand differ from the present proposal.
+
+`03_sqi_calibration.py` contains a similarly named RR-threshold first-PAC proxy. The new investigation must not reuse any of these RR proxies as reference atrial labels. Do not change the frozen prior experiments; assess any consequences for their existing claims separately.
+
+Source: code inspection at repository base commit recorded in `provenance/BASE_COMMIT.txt`. No patient-level data or outcomes were examined for this note.

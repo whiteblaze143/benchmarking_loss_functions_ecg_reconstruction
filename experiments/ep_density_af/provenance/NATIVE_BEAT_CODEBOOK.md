@@ -1,0 +1,9 @@
+# Native beat codebook — source semantics before harmonization
+
+The [WFDB standard](https://archive.physionet.org/physiobank/annotations.shtml) defines `A` as atrial premature; `a` as aberrated atrial premature; `S` as supraventricular premature or ectopic of atrial or nodal origin; `J` as nodal/junctional premature; `V` as premature ventricular; `N` as normal beat; `/` as paced; and `Q` as unclassifiable. These are **beat symbols**, not rhythm-interval labels. A generic definition does not prove a source uses a given class, and `S` and `J` must not silently be called atrial PACs.
+
+The [LTAFDB reference table](https://www.physionet.org/physiobank/database/ltafdb/tables.shtml) reports N, V, A, Q and missed beats. The `.atr` stream was algorithmically generated and manually reviewed by ECG technicians, as described by [PhysioNet](https://physionet.org/content/ltafdb/1.0.0/). Its `.qrs` stream labels detections N even when ventricular ectopy is present, so `.qrs` N is not a morphology reference. Reference annotation accuracy, especially immediately after termination, remains to be evaluated.
+
+For SHDB, the [ANNOTATORS file](https://physionet.org/content/shdb-af/1.0.1/ANNOTATORS) identifies `atr` as reference rhythm and `qrs` as unaudited beat detections. The rhythm auxiliary note `(N` means unlabeled other rhythms, and cannot be conflated with the WFDB normal **beat** symbol N or a verified sinus interval. PAC-specific beat morphology support is not established.
+
+IRIDIA's dataset paper describes manual AF onset and termination and automatic QRS/RR information; PAC morphology labels are not documented in the source materials reviewed. Whether a separate reference exists remains unresolved. Do not infer an atrial label from a short RR interval or interpret absent target labels as an absence of ectopy.

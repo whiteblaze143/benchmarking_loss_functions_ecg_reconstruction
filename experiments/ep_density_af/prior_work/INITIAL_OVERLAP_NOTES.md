@@ -1,0 +1,8 @@
+# Initial internal overlap notes — audit incomplete
+
+- `experiments/pmv_temporal_specificity/reports/pmv_temporal_specificity_scientific_report.md` addresses P-wave morphology variability after AF termination and recurrence, including early versus later windows. This is close in temporal framing and electrophysiology, but the reported PMV measurement is not the proposed count-conditioned ectopic-pair statistic. Existing claims in the report have not been independently reaudited here.
+- `experiments/density_af_transition_dynamics_v2_2_closeout/V2_2_FINAL_CLOSEOUT.md` addresses historical density, transition dynamics, and post-offset AF-free recovery. It overlaps exposure and selection but measures rhythm recovery rather than verified beat-level ectopic organization.
+- `experiments/af_entrenchment/reports/early_af_entrenchment_scientific_report.md` includes ventricular cycle-to-cycle irregularity and tests confounding by supraventricular and ventricular ectopy. That challenges the RR fallback; it is not itself a test of post-termination PAC pair clustering conditional on prior AF density.
+- `experiments/entrench_af/reports/AF_CONVERSION_PAUSE_FEASIBILITY.md` concerns conversion intervals and sinus return; it identifies ectopy as a measurement ambiguity, not a count-conditioned ectopic clustering endpoint.
+
+These are leads, not an exhaustive novelty conclusion. In particular, the earlier entrenchment feasibility report makes strong claims about post-pause PACs; those claims must be traced to actual annotation and analysis before reliance. No existing report is treated as a verified certificate.

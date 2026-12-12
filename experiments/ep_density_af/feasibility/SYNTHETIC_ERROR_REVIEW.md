@@ -1,0 +1,9 @@
+# Sensitivity to single classification errors — synthetic only
+
+`scripts/synthetic_annotation_errors.py` uses seed 20261213 and 1,000 random count-preserving placements in each of the 30 requested N/K cells. It changes one randomly chosen ectopic label to non-ectopic or one randomly chosen non-ectopic label to ectopic; all positions remain present. The CSV records absolute changes in the global-null excess Q, plus undefined outcomes. It does not simulate actual annotation sensitivity, beat detection loss, physiologic clustering or error correlation.
+
+For N=300 and K=2, removing one event makes the statistic undefined in all 1,000 trials. For K=5, removing one event changed excess Q by as much as 0.1 at the 95th percentile; adding one false event gave a 95th-percentile change of approximately 0.067. For K=20 these 95th-percentile changes were approximately 0.0082 and 0.0070 respectively. Many changes are zero under uniformly random event placement, so the median alone understates the risk for clustered arrangements.
+
+These numbers illustrate sensitivity to a single error under one artificial generator, not expected clinical accuracy or test–retest reliability. An ectopic-count threshold still requires an independently justified tolerance, outcome annotation validation and consideration of within-block nonstationarity; no threshold has been selected from patient data.
+
+For a **provisional planning sensitivity only**, consider K≥20 if the investigators choose an illustrative maximum null SD of 0.02 for Q: across the simulated N=100–750 grid at lag 5, the largest exact null SD at K=20 is 0.0180 (versus 0.0411 at K=10). This 0.02 criterion is a proposed mathematical convention, not an approved clinical precision standard; it does not address heterogeneous rates, label errors, repeatability or clinically relevant effects. K≥20 should not become an eligibility rule unless investigators approve the precision criterion and validate annotations.

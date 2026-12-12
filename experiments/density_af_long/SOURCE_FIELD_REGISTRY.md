@@ -14,4 +14,6 @@ All 39 files were identified as HDF5-backed MATLAB v7.3. Every inspected file ha
 | `recording_startday`, `recording_starttime` | Text fields. Zenodo describes these as start relative to first monitoring day and time of day on the ECG clock. Absolute date, time zone, daylight-saving transitions and clock continuity remain unverified. |
 | Quality | No separate rhythm-quality mask was identified among the common top-level variables. Finite waveform is not proof of diagnostic quality. Zenodo states ECG may be noisy or lose electrode contact with no R peaks detected. |
 
+The [2022 v1 release notes](https://zenodo.org/records/5815074) say that ECG did not have the per-record timestamp vector provided for the wrist device. This is historical context only: it does not prove whether v6 has any alternative ECG clock correction. The v6 ECG header inspection found no dedicated timestamp field among the common top-level variables; the effective clock remains unresolved.
+
 The repository retains scripts and aggregate findings only. No patient label frequencies, future burden, density distributions, or patient-level eligibility were calculated for this registry.

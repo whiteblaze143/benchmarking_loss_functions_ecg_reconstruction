@@ -6,7 +6,7 @@
 
 | Requirement | Current decision | Basis and remaining uncertainty |
 | --- | --- | --- |
-| Verified atrial/supraventricular ectopy | UNRESOLVED | LTAFDB `.atr` includes `A` and was manually reviewed after automatic processing; post-transition accuracy is not independently established. SHDB and IRIDIA ectopic morphology support remains unverified. |
+| Verified atrial/supraventricular ectopy | UNRESOLVED | LTAFDB `.atr` includes `A` and was manually reviewed after automatic processing; post-transition accuracy is not independently established. BUT PDB includes selected expert P-wave annotations but inherits original beat types and is not an independent cohort. SHDB and IRIDIA ectopic morphology support remains unverified. |
 | Confirmed sinus identification | UNRESOLVED | IRIDIA identifies the first post-AF sinus beat but not necessarily five continuous minutes. SHDB's unlabeled `(N` includes more than sinus. LTAFDB rhythm labels require source-specific window review. |
 | Physiological specificity | LIMITED | The `A` class can be atrial-specific in the native reference; generic S can include nodal origin. No clinical morphology verification has been performed here. |
 | Mathematical validity | PASS for specified graph/null | Expectation and variance were independently tested on short enumerated sequences; global and block-conditioned nulls differ. Clinical validity and appropriate exchangeability are not established. |

@@ -105,6 +105,13 @@ class RegressionAndPredictionGaps(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'did not converge'):
                 sens.fractional_average_derivative(np.linspace(.1, .9, 5), X)
 
+    def test_sensitivity_design_rejects_nonfinite_burden_and_fractional_outcome(self):
+        with self.assertRaises(ValueError):
+            sens.fixed_design([.2, np.nan], [0, 1], [.5, .5], [1, 1], [0, 0], [1, 1])
+        X = np.column_stack((np.ones(5), np.arange(5)))
+        with self.assertRaises(ValueError):
+            sens.fractional_average_derivative([.1, .2, np.nan, .4, .5], X)
+
     def test_nonfinite_prediction_data_fail_without_dropping_patient(self):
         X = np.column_stack((np.ones(4), np.arange(4)))
         with self.assertRaises(ValueError):

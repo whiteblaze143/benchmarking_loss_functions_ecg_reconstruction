@@ -122,6 +122,23 @@ def test_analytic_variance_matches_exhaustive_distribution():
     assert variance == pytest.approx(np.var(values))
 
 
+def test_analytic_moments_across_small_finite_populations():
+    p = Path(__file__).resolve().parents[1] / 'scripts/analytic_null.py'
+    spec = importlib.util.spec_from_file_location('analytic_grid', p)
+    analytic = importlib.util.module_from_spec(spec); spec.loader.exec_module(analytic)
+    for n in range(3, 10):
+        for k in range(2, n + 1):
+            for lag in range(1, n):
+                values = []
+                for positions in itertools.combinations(range(n), k):
+                    # Independent direct pair counting rather than the production graph routine.
+                    hits = sum(b-a <= lag for i, a in enumerate(positions) for b in positions[i+1:])
+                    values.append(hits / (k*(k-1)/2))
+                mean, variance = analytic.moments(n, k, lag)
+                assert mean == pytest.approx(np.mean(values), abs=1e-12)
+                assert variance == pytest.approx(np.var(values), abs=1e-12)
+
+
 def test_feasibility_contract_keeps_outcome_and_exposure_separate():
     p = Path(__file__).resolve().parents[1] / 'scripts/feasibility_table_contract.py'
     spec = importlib.util.spec_from_file_location('contract', p)

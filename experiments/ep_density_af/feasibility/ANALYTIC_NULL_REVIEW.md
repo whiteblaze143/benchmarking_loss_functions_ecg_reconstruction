@@ -13,3 +13,5 @@ The synthetic suite now covers excluded rhythm blocks and a classified non-targe
 An explicit two-block example verifies the distinction between nulls: with one ectopic event fixed in each two-beat block, a within-block placement cannot yield an ectopic pair, while the current global count-preserving null has expected Q=1/3. Thus a negative excess can arise solely from the difference between global and block-conditioned allocation.
 
 A separate block-count-conditioned expectation has now been implemented and tested against exhaustive placements for a small two-block sequence. It changes the null question and should be considered a candidate sensitivity rather than selected based on patient data. Twelve synthetic tests pass.
+
+The exact moments were additionally checked against direct enumeration for every N=3–9, K=2–N and lag=1–N−1, using a separate pair-counting implementation. The current synthetic test suite has 14 passing tests. This strengthens the finite combinatorial calculation; it does not validate clinical assumptions.

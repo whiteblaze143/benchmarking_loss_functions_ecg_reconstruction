@@ -7,3 +7,5 @@ SHDB-AF v1.0.1 has reference rhythm annotations for a subset of records and unau
 IRIDIA-AF's authors locate the AF offset at the first subsequent sinus beat. That statement does not itself establish sustained sinus rhythm and valid ectopy labels for a five-minute interval. This distinction is essential when an episode reinitiates quickly or the recording contains noise.
 
 The ENTRENCH-AF stage-2 `_load_beat_times_sec` retains sample times after filtering annotation symbols, but discards the original class. It therefore cannot provide the distinction between atrial and ventricular ectopic beats. Native annotations and provenance are needed. Source documentation has been reviewed; no new individual outcome or joint density–ectopy information was generated.
+
+The source-to-adapter comparison and cohort-specific release gates are detailed in `ADAPTER_TRACE_AND_RELEASE_GATES.md`. It identifies an additional conditional SHDB NOD label concern, with no claim about affected records or results.

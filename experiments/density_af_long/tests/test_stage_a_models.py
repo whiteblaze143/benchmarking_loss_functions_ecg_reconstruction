@@ -50,6 +50,18 @@ class RegressionAndPredictionGaps(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unit leverage'):
             primary.hc3(np.arange(6.), X)
 
+    def test_density_coefficient_matches_independent_residualization_and_hours(self):
+        B, Sx, D = design(n=60, seed=12)
+        X = np.column_stack((np.ones(60), B, Sx, D / .1))
+        noise = np.random.default_rng(13).normal(0, 2, 60)
+        y = 25 + 10 * B + 3 * Sx + 5 * (D / .1) + noise
+        coef, _, _ = primary.hc3(y, X)
+        baseline = X[:, :-1]
+        residual_d = X[:, -1] - baseline @ np.linalg.lstsq(baseline, X[:, -1], rcond=None)[0]
+        residual_y = y - baseline @ np.linalg.lstsq(baseline, y, rcond=None)[0]
+        self.assertAlmostEqual(coef[-1], residual_d @ residual_y / (residual_d @ residual_d))
+        self.assertAlmostEqual(5 * 48 / 100, 2.4)
+
     def test_rank_failure_blocks_gate(self):
         B, Sx, D = design()
         rep = gate.feasibility(np.arange(len(B)), B, Sx, 0.5 * B + 0.1, CFG)  # D exactly collinear with B
@@ -97,6 +109,16 @@ class RegressionAndPredictionGaps(unittest.TestCase):
         X = np.column_stack((np.ones(4), np.arange(4)))
         with self.assertRaises(ValueError):
             pred.lopo(X, [1., 2., np.nan, 4.], np.arange(4))
+
+    def test_carry_forward_is_exact_percent(self):
+        np.testing.assert_array_equal(pred.carry_forward([0., .25, 1.]), [0., 25., 100.])
+        with self.assertRaises(ValueError):
+            pred.carry_forward([.5, np.nan])
+
+    def test_prediction_requires_25_patients(self):
+        X = np.column_stack((np.ones(24), np.arange(24)))
+        with self.assertRaisesRegex(ValueError, '25'):
+            pred.lopo(X, np.arange(24), np.arange(24))
 
     def test_paired_predictions_share_patients_and_are_deterministic(self):
         B, Sx, D = design(n=25)

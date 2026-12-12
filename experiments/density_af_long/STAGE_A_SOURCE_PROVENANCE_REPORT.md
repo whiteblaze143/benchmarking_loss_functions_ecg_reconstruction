@@ -16,7 +16,7 @@ All 39 files were inventoried as MATLAB v7.3/HDF5. The field registry describes 
 
 ## Synthetic work and remaining risks
 
-The latest full local test run reported 57 passing tests. Tests include independent HC3 and bounded-coefficient checks, artificial HDF5 arrays, missing-waveform and quality exclusions, exact edge lengths, out-of-record time, unsigned-index ordering, and a fixed-prefix future-timestamp mutation. A synthetic fixed-prefix fixture now tests future waveform, quality, QRS-index and annotation mutation. Full mutation testing through a verified clinical source adapter remains unavailable. Existing legacy interval functions are synthetic utilities, not a qualified clinical source pipeline.
+The latest full local test run reported 62 passing tests. Tests include independent HC3 and bounded-coefficient checks, artificial HDF5 arrays, missing-waveform and quality exclusions, exact edge lengths, out-of-record time, unsigned-index ordering, and a fixed-prefix future-timestamp mutation. A synthetic fixed-prefix fixture now tests future waveform, quality, QRS-index and annotation mutation. Full mutation testing through a verified clinical source adapter remains unavailable. Existing legacy interval functions are synthetic utilities, not a qualified clinical source pipeline.
 
 The original 54,000-dataset HC3 simulation is preserved. Eighteen of 27 cells had at least 500 gate-passing datasets; nine highly collinear cells had 17–61 and remain insufficiently supported. The independent SVD simulation mentioned in the handoff is investigator-reported and has not been independently retrieved or rerun here. It supports restricted technical progression, not a blanket pass.
 

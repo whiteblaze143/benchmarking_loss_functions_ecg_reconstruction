@@ -105,3 +105,19 @@ def test_historical_fixture_ignores_mutated_future_waveform_flags_and_annotation
         f['QRSindex'][3:, 0] = 1
         f['AF_annotation'][2:, 0] = np.nan
     assert adapter.adapt_synthetic_fixture(p, **kwargs) == original
+
+
+@pytest.mark.parametrize('gap_samples,imputed', [(2000, True), (2001, False)])
+def test_sample_exact_outer_gap_with_waveform_support(tmp_path, gap_samples, imputed):
+    p = tmp_path / 'fixture.mat'
+    with h5py.File(p, 'w') as f:
+        f.attrs['synthetic_fixture'] = 1
+        f['ECG'] = np.ones((5000, 1))
+        f['QRSindex'] = np.array([gap_samples + 1, gap_samples + 501, 4001.]).reshape(-1, 1)
+        f['AF_annotation'] = np.array([0., 0.]).reshape(-1, 1)
+    parts = adapter.adapt_synthetic_fixture(p, sample_rate=1000, index_origin=1,
+                                            code_map={0: 'nonaf'}, max_gap=3.)
+    with h5py.File(p) as f:
+        supported = bool(np.isfinite(f['ECG'][:gap_samples, 0]).all())
+    _, filled = adapter._iv.fill_outer_edges_strict(parts, 2., 0., 5., 0., 5., (supported, False))
+    assert bool(filled) is imputed

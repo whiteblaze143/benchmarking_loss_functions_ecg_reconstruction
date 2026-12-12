@@ -2,6 +2,13 @@
 import numpy as np
 
 
+def carry_forward(burden):
+    burden = np.asarray(burden, dtype=float)
+    if not np.isfinite(burden).all() or np.any((burden < 0) | (burden > 1)):
+        raise ValueError("Burden must be finite and within [0, 1]")
+    return 100 * burden
+
+
 def predict_fold(X, y, patient_ids, held_out, multiplicity=None):
     X, y, patient_ids = np.asarray(X, float), np.asarray(y, float), np.asarray(patient_ids)
     if len(X) != len(y) or len(y) != len(patient_ids):
@@ -23,6 +30,8 @@ def predict_fold(X, y, patient_ids, held_out, multiplicity=None):
 
 def lopo(X, y, patient_ids, clip=True):
     patient_ids = np.asarray(patient_ids)
+    if len(patient_ids) < 25:
+        raise ValueError("LOPO requires at least 25 patients")
     if len(np.unique(patient_ids)) != len(patient_ids):
         raise ValueError("LOPO requires one row per patient")
     predictions = np.empty(len(patient_ids))
@@ -33,6 +42,8 @@ def lopo(X, y, patient_ids, clip=True):
 
 def grouped_bootstrap_delta(X_base, X_full, y, patient_ids, draws, seed):
     patient_ids = np.asarray(patient_ids)
+    if len(patient_ids) < 25:
+        raise ValueError("Prediction requires at least 25 patients")
     if len(np.unique(patient_ids)) != len(patient_ids):
         raise ValueError("Expected one row per patient")
     rng = np.random.default_rng(seed)

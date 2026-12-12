@@ -42,6 +42,13 @@ def lopo(X, y, patient_ids, clip=True):
 
 def grouped_bootstrap_delta(X_base, X_full, y, patient_ids, draws, seed):
     patient_ids = np.asarray(patient_ids)
+    X_base, X_full, y = np.asarray(X_base, float), np.asarray(X_full, float), np.asarray(y, float)
+    if y.ndim != 1 or X_base.ndim != 2 or X_full.ndim != 2 or any(
+        len(x) != len(patient_ids) for x in (X_base, X_full, y)
+    ):
+        raise ValueError("Paired prediction inputs must share the same patient rows")
+    if not all(np.isfinite(x).all() for x in (X_base, X_full, y)):
+        raise ValueError("Paired prediction inputs must be finite")
     if len(patient_ids) < 25:
         raise ValueError("Prediction requires at least 25 patients")
     if len(np.unique(patient_ids)) != len(patient_ids):

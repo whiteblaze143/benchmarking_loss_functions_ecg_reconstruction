@@ -120,6 +120,16 @@ class RegressionAndPredictionGaps(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '25'):
             pred.lopo(X, np.arange(24), np.arange(24))
 
+    def test_bootstrap_rejects_mismatched_or_nonfinite_paired_inputs(self):
+        X = np.column_stack((np.ones(25), np.arange(25)))
+        ids = np.arange(25)
+        with self.assertRaisesRegex(ValueError, 'same patient rows'):
+            pred.grouped_bootstrap_delta(X, X[:-1], np.arange(25), ids, 10, 7)
+        y = np.arange(25, dtype=float)
+        y[4] = np.nan
+        with self.assertRaisesRegex(ValueError, 'finite'):
+            pred.grouped_bootstrap_delta(X, X, y, ids, 10, 7)
+
     def test_paired_predictions_share_patients_and_are_deterministic(self):
         B, Sx, D = design(n=25)
         y = 30 + 20 * B + 5 * Sx + np.random.default_rng(4).normal(0, 5, 25)

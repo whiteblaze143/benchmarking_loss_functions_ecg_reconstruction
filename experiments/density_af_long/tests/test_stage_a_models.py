@@ -127,6 +127,12 @@ class RegressionAndPredictionGaps(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '25'):
             pred.lopo(X, np.arange(24), np.arange(24))
 
+    def test_failed_fold_does_not_drop_patient(self):
+        # The only nonzero value disappears when patient zero is held out.
+        X = np.column_stack((np.ones(25), np.r_[1., np.zeros(24)]))
+        with self.assertRaisesRegex(ValueError, 'rank-deficient'):
+            pred.lopo(X, np.arange(25.), np.arange(25))
+
     def test_bootstrap_rejects_mismatched_or_nonfinite_paired_inputs(self):
         X = np.column_stack((np.ones(25), np.arange(25)))
         ids = np.arange(25)

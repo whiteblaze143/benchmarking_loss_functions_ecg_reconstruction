@@ -2,7 +2,7 @@
 
 This file records the current evidence without certifying the full SAP. For individual requirements and remaining work see `SYNTHETIC_QUALIFICATION_LEDGER.csv`. For calibration cells see `SYNTHETIC_CALIBRATION_RECONCILIATION.csv`; the original simulation tables are preserved separately.
 
-The local suite reported 64 passing tests. These tests use synthetic arrays and data only. The user-authorized source structure inventory is a separate Stage A activity and did not calculate future AF burden or clinical outcomes.
+The local suite reported 65 passing tests. These tests use synthetic arrays and data only. The user-authorized source structure inventory is a separate Stage A activity and did not calculate future AF burden or clinical outcomes.
 
 For HC3, 18 of 27 simulation cells met the 500-pass conditional support requirement, and their reported null rejection and coverage fall within SAP tolerances. The nine severe-collinearity cells have only 17–61 gate-passing datasets, so their conditional calibration is not adequately characterized. Gates were not relaxed.
 

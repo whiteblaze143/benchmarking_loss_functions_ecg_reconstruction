@@ -18,3 +18,9 @@ Checked against the investigator's Stage 0 directive. This is a progress ledger,
 No real patient-level ectopic outcome, historical-density/ectopy pair, association, ectopic classifier training, or Zenodo v6 access was generated in this investigation. Existing report summaries are reviewed as prior evidence, not recast as freshly reproduced results.
 
 **Deviation:** A two-sided binomial diagnostic was inadvertently calculated on the synthetic N=300 K=2 random-placement draw. It used no patient data and was not used for a scientific claim or threshold selection. The directive prohibited significance testing; the exact-null comparison and retained simulation results are reported descriptively instead.
+
+## Named-deliverable and verification check
+
+At the `bfa143fa` checkpoint, all 17 explicitly named deliverable paths existed and were nonempty: the decision report; both internal overlap files; both external literature files; three source-provenance files; four measurement and feasibility protocols; three feasibility files; the clustering test; and `SHA256SUMS`. Presence is not evidence of a completed audit: the report and ledgers explicitly retain unresolved items in the table above. The complete current package additionally includes exact range and error sensitivity results, cohort-specific adapter notes, search index, and separate synthetic-tested aggregate helpers.
+
+Verification at this checkpoint: `python -m pytest -q tests` using the recorded project virtual environment returned **27 passed**; `sha256sum -c SHA256SUMS` succeeded for all 50 listed files from the investigation directory; local HEAD and upstream matched. The manifest deliberately excludes itself and cache files. These checks do not validate source clinical annotations, select an eligibility threshold, establish literature novelty, audit every previous experiment, or authorize patient data work. See the relevant files for details and remaining work.

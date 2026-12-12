@@ -15,6 +15,7 @@
 | External novelty | LIMITED / still being audited | PAC timing, PAC clusters and AF have been studied. The exact historical-density-to-verified-post-termination-pair estimand has not been established as novel. |
 | Patient support | UNKNOWN | Published cohort sizes are not eligible counts. No new patient-level eligibility calculations were performed. |
 | Independent replication | LIMITED | Only LTAFDB is currently a candidate reference beat-type source; no second cohort has been qualified. |
+| Readiness for final framing | NO-GO | Source-specific beat accuracy, the atrial-bigeminy window rule, useful patient support and clinically defensible measurement precision remain unresolved. |
 
 ## Statistic and provisional count recommendation
 
@@ -32,6 +33,6 @@ The strongest argument against proceeding is the combination of **only one curre
 
 The source capability matrix, codebook, provisional windows, causal and selection considerations, synthetic results and draft outcome-blind protocol are in this directory. Exact initial base commit is `provenance/BASE_COMMIT.txt`. The prior source-label alert is in `provenance/SHDB_SINUS_LABEL_ALERT.md`; no frozen prior analysis was modified.
 
-The internal overlap ledger and external literature review remain incomplete. The synthetic grid does not establish clinical precision, K≥20 is an illustrative convention only, and an independently specified error process and broader coverage of the requested cases remain outstanding. The Stage 0 deliverable has not met its requirement-by-requirement completion audit; do not initiate the proposed feasibility analysis or patient association model on the basis of this interim report. No real density–ectopy association or patient-level clustering outcome was produced in this investigation.
+The internal overlap ledger and external literature review remain incomplete. The synthetic grid does not establish clinical precision; K≥20 is an illustrative convention only. A deliberately clustered synthetic error experiment shows that one false label can materially change the measurement, while realistic error rates and clinical repeatability remain unknown. The Stage 0 deliverable has not met its requirement-by-requirement completion audit; do not initiate the proposed feasibility analysis or patient association model on the basis of this interim report. No real density–ectopy association or patient-level clustering outcome was produced in this investigation.
 
 **Deviation:** A two-sided binomial diagnostic was inadvertently calculated on the synthetic N=300 K=2 random-placement draw. It used no patient data and was not used for a scientific claim or threshold selection. The directive prohibited significance testing; the exact-null comparison and retained simulation results are reported descriptively instead.

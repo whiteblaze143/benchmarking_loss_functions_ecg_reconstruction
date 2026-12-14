@@ -1,0 +1,78 @@
+{
+  "SHDB-AF": {
+    "cohort": "SHDB-AF",
+    "n_hea_records": 128,
+    "n_atr_records": 98,
+    "n_qrs_records": 128,
+    "sampling_freq_hz": [
+      200.0
+    ],
+    "atr_beat_and_marker_symbols": [
+      "\""
+    ],
+    "atr_aux_notes_unique": [
+      "(AB",
+      "(AFIB",
+      "(AFL",
+      "(AT",
+      "(N",
+      "(NOD",
+      "(PAT"
+    ],
+    "qrs_symbols": [
+      "N"
+    ]
+  },
+  "LTAFDB": {
+    "cohort": "LTAFDB",
+    "n_hea_records": 84,
+    "n_atr_records": 84,
+    "n_qrs_records": 0,
+    "sampling_freq_hz": [
+      128.0
+    ],
+    "atr_beat_and_marker_symbols": [
+      "\"",
+      "+",
+      "A",
+      "N",
+      "Q",
+      "V"
+    ],
+    "atr_aux_notes_unique": [
+      "\u0001 Aux",
+      "(AB",
+      "(AFIB",
+      "(B",
+      "(IVR",
+      "(N",
+      "(SBR",
+      "(SVTA",
+      "(T",
+      "(VT",
+      "M",
+      "MB",
+      "MISSB",
+      "PSE"
+    ],
+    "qrs_symbols": []
+  },
+  "IRIDIA-AF": {
+    "cohort": "IRIDIA-AF",
+    "n_h5_files": 0,
+    "metadata_columns": [
+      "patient_id",
+      "patient_sex",
+      "patient_age",
+      "record_id",
+      "record_date",
+      "record_start_time",
+      "record_end_time",
+      "record_timedelta",
+      "record_files",
+      "record_seconds",
+      "record_samples"
+    ],
+    "sample_h5_structure": {}
+  }
+}

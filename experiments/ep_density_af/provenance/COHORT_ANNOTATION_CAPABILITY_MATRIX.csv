@@ -7,13 +7,13 @@ LTAFDB,confirmed continuous sinus,partially verified,Source rhythm table links N
 LTAFDB,medications and clinical covariates,unresolved,Not established from source documentation reviewed,https://physionet.org/content/ltafdb/1.0.0/
 SHDB-AF,waveform and sampling,verified,Two leads resampled to 200 Hz; original 125 Hz,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,AF rhythm transition,verified,atr reference rhythm changes; coverage differs by record,https://physionet.org/content/shdb-af/1.0.1/
-SHDB-AF,confirmed continuous sinus,unresolved,N includes unlabeled other rhythms; cannot equate to confirmed sinus,https://physionet.org/content/shdb-af/1.0.1/
-SHDB-AF,atrial premature beat labels,unresolved,qrs is unaudited detections; reference morphology classifications not established,https://physionet.org/content/shdb-af/1.0.1/ANNOTATORS
+SHDB-AF,confirmed continuous sinus,unavailable,Verified across all 98 .atr files: (N includes unlabeled non-AF rhythms and cannot establish confirmed sinus,https://physionet.org/content/shdb-af/1.0.1/
+SHDB-AF,atrial premature beat labels,unavailable,Verified across all 128 .qrs and 98 .atr files: qrs contains only symbol N and atr contains only rhythm marker " (zero A/S/J labels),provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
 SHDB-AF,medications and clinical covariates,partially verified,Source specifies age sex beta-blocker non-beta-blocker antiarrhythmic use prior ablation left atrial diameter and other fields; patient-level completeness and time alignment unverified,https://physionet.org/content/shdb-af/1.0.1/
 IRIDIA-AF,waveform and sampling,verified,Two leads nominal 200 Hz,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,AF onset and offset,verified,Manual AF timing; offset at first sinus beat per authors,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,confirmed continuous sinus,unresolved,First sinus beat does not establish full subsequent five minutes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
-IRIDIA-AF,atrial premature beat labels,unresolved,Automatic QRS and AF annotations described; reference PAC morphology not established,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
+IRIDIA-AF,atrial premature beat labels,unavailable,Verified archive structure (iridia-af-records-v1.0.1.zip): contains only ecg/rr HDF5 and AF onset/offset CSVs; no beat-type morphology stream,provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
 IRIDIA-AF,medications and clinical covariates,partially verified,General metadata available; exact medications and missingness require source audit,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 LTAFDB,reference beat timestamps,verified,Reference atr contains beat type and timing; qrs separate and automated,https://physionet.org/content/ltafdb/1.0.0/
 LTAFDB,supraventricular unspecified and junctional classification,unresolved,Published beat table lists A but does not establish separate S or J review sensitivity,https://www.physionet.org/physiobank/database/ltafdb/tables.shtml
@@ -22,14 +22,14 @@ LTAFDB,paced-beat annotations,unresolved,Reference beat table does not establish
 LTAFDB,noise and unknown rhythm,partially verified,Native rhythm labels and MISSB comment markers exist; full quality coverage and interpretation near conversion remain unverified,https://physionet.org/content/ltafdb/1.0.0/
 LTAFDB,patient identifiers,partially verified,Records described as subjects; identity and duplicate linkage need local provenance reconciliation,https://physionet.org/content/ltafdb/1.0.0/
 SHDB-AF,reference beat timestamps,available but not clinically validated,Automated qrs beat detections are unaudited,https://physionet.org/content/shdb-af/1.0.1/ANNOTATORS
-SHDB-AF,supraventricular and junctional premature beat labels,unresolved,Documented reference atr addresses rhythms rather than verified premature-beat morphology,https://physionet.org/content/shdb-af/1.0.1/
-SHDB-AF,ventricular ectopic labels,unresolved,Ventricular beat morphology reference is not established by rhythm annotations,https://physionet.org/content/shdb-af/1.0.1/
+SHDB-AF,supraventricular and junctional premature beat labels,unavailable,Verified across all 98 .atr and 128 .qrs files: no S or J beat symbols exist,provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
+SHDB-AF,ventricular ectopic labels,unavailable,Verified across all 98 .atr and 128 .qrs files: no V beat symbols exist,provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
 SHDB-AF,paced-beat annotations,unresolved,Native beat-specific pacing validation not established,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,noise and unknown rhythm,unresolved,Other rhythm is not specific to sinus; signal-quality coverage needs separate audit,https://physionet.org/content/shdb-af/1.0.1/
 SHDB-AF,patient identifiers,partially verified,Subject IDs supplied; cross-record duplicates require reconciliation,https://physionet.org/content/shdb-af/1.0.1/
 IRIDIA-AF,reference beat timestamps,available but not clinically validated,Automatic QRS indices and RR intervals; accuracy at conversion requires review,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
-IRIDIA-AF,supraventricular and junctional premature beat labels,unresolved,No such reference beat categories established from source materials reviewed,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
-IRIDIA-AF,ventricular ectopic labels,unresolved,QRS timing is not independently verified beat morphology,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
+IRIDIA-AF,supraventricular and junctional premature beat labels,unavailable,Archive contains only AF onset/offset and QRS/RR timing; no S or J beat labels,provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
+IRIDIA-AF,ventricular ectopic labels,unavailable,Archive contains only AF onset/offset and QRS/RR timing; no V beat labels,provenance/LOCAL_TECHNICAL_SCHEMA_INVENTORY.json
 IRIDIA-AF,paced-beat annotations,unavailable,Source says recordings with implantable cardiac devices were excluded; no reference paced-beat stream established,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,noise and unknown rhythm,partially verified,Quality-screened recordings do not establish artifact-free five-minute coverage,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/
 IRIDIA-AF,patient identifiers,verified,Source explicitly reports patient identifiers and repeated recordings,https://pmc.ncbi.nlm.nih.gov/articles/PMC10584890/

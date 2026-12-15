@@ -1,0 +1,24 @@
+block,feature,description
+F0,f0_elapsed_sec,Elapsed AF duration at landmark (constant 360s at 6m landmark)
+F0,f0_avail_hist_sec,"Available historical observation before onset (up to 21,600s)"
+F0,f0_hist_coverage,Complete 6h pre-onset rhythm coverage indicator
+F1,w6h_burden,"Six-hour pre-onset AF burden fraction [0, 1]"
+F2,w6h_density,"Six-hour pre-onset Charitos AF density [0, 1], NaN if B=0 or B=1"
+F2,w6h_density_fill,Six-hour Charitos AF density with state indicators for all-episode sensitivity
+F3,w6h_log_runs,log1p(number of historical 6h AF runs)
+F3,w6h_log_recency,log1p(time since prior AF termination in seconds)
+F3,w6h_longest_share_fill,Longest historical AF run fraction of 6h AF exposure
+F3,log_exact_last_dur,log1p(duration of immediately preceding completed AF episode)
+F3,has_prior_af,Indicator for >=1 prior AF run in 6h window
+F4,f4_n_prior_resolved_60m,Chronological count of prior 6m-landmark episodes with resolved 60m outcome before cur_tL
+F4,f4_n_prior_term_60m,Chronological count of prior episodes terminating within 60m
+F4,f4_raw_prior_term_rate_60m,Empirical prior 60m termination proportion (unsmoothed)
+F5,f5_running_mean_w6h_density,Strictly past-only running mean of patient w6h_density
+F5,f5_delta_w6h_density_vs_running,Current w6h_density minus running past-only patient mean
+F6,vent_rate_bpm,First-6m ventricular rate (bpm)
+F6,rr_rmssd_ms,First-6m ventricular RR RMSSD (ms)
+F6,rr_sampen,First-6m ventricular RR sample entropy
+F6,sqi_pass_f,First-6m ECG signal quality pass flag
+F7,afr_hz,Exploratory atrial fibrillatory rate (Hz)
+F7,org_index,Exploratory atrial spectral organization index
+F8,f8_lad_mm,SHDB-only left atrial diameter (mm)

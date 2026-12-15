@@ -1,0 +1,23 @@
+model,status,note
+M00_KaplanMeier,EXECUTED,Completed in 0.14s
+M00_EmpiricalBayes,EXECUTED,Completed in 0.06s
+M01_CoxPH,EXECUTED,Completed in 6.34s
+M02_ElasticNet_Cox,EXECUTED,Completed in 41.38s
+M03_DiscreteLogit,EXECUTED,Completed in 5.09s
+M04_Cloglog,EXECUTED,Completed in 5.41s
+M06_WeibullAFT,EXECUTED,Completed in 26.75s
+M07_LogNormalAFT,EXECUTED,Completed in 34.14s
+M08_LogLogisticAFT,EXECUTED,Completed in 22.45s
+M12_XGBoost_Cox,EXECUTED,Completed in 2.25s
+M13_XGBoost_AFT,EXECUTED,Completed in 2.73s
+M14_LightGBM_Discrete,EXECUTED,Completed in 3.15s
+M16_DeepSurv,EXECUTED,Completed in 26.19s
+M17_LogisticHazard,EXECUTED,Completed in 15.58s
+M09_RSF,BLOCKED,scikit-survival (sksurv) not installed in environment
+M10_ExtraSurvTrees,BLOCKED,scikit-survival (sksurv) not installed in environment
+M11_GBSA,BLOCKED,scikit-survival (sksurv) not installed in environment
+M15_CatBoost,BLOCKED,catboost not installed in environment
+M22_DeepSurvivalMachines,BLOCKED,auton-survival not installed in environment
+M24_TabPFN_Fixed,BLOCKED,tabpfn not installed in environment
+M25_TabPFN_Discrete,BLOCKED,tabpfn not installed in environment
+M26_TabICL,BLOCKED,tabicl not installed in environment

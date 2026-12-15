@@ -1,0 +1,5 @@
+stage,n_episodes,n_patients,note
+1_Raw_AF_Intervals,8540,307,Raw annotated AF segments
+2_Harmonized_Runs_g0,4425,307,Zero-gap merged canonical AF runs
+3_KnownOnset_Survive_6m_Landmark,618,201,Known onset + complete 6h pre-onset + dur > 360s
+4_Defined_6h_Density,452,106,Strict 0 < w6h_burden < 1

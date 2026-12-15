@@ -1,0 +1,156 @@
+{
+  "active_models": [
+    "M00_KaplanMeier",
+    "M00_EmpiricalBayes",
+    "M01_CoxPH",
+    "M02_ElasticNet_Cox",
+    "M03_DiscreteLogit",
+    "M04_Cloglog",
+    "M06_WeibullAFT",
+    "M07_LogNormalAFT",
+    "M08_LogLogisticAFT",
+    "M12_XGBoost_Cox",
+    "M13_XGBoost_AFT",
+    "M14_LightGBM_Discrete",
+    "M16_DeepSurv",
+    "M17_LogisticHazard"
+  ],
+  "blocked_models": [
+    [
+      "M09_RSF",
+      "BLOCKED",
+      "scikit-survival (sksurv) not installed in environment"
+    ],
+    [
+      "M10_ExtraSurvTrees",
+      "BLOCKED",
+      "scikit-survival (sksurv) not installed in environment"
+    ],
+    [
+      "M11_GBSA",
+      "BLOCKED",
+      "scikit-survival (sksurv) not installed in environment"
+    ],
+    [
+      "M15_CatBoost",
+      "BLOCKED",
+      "catboost not installed in environment"
+    ],
+    [
+      "M22_DeepSurvivalMachines",
+      "BLOCKED",
+      "auton-survival not installed in environment"
+    ],
+    [
+      "M24_TabPFN_Fixed",
+      "BLOCKED",
+      "tabpfn not installed in environment"
+    ],
+    [
+      "M25_TabPFN_Discrete",
+      "BLOCKED",
+      "tabpfn not installed in environment"
+    ],
+    [
+      "M26_TabICL",
+      "BLOCKED",
+      "tabicl not installed in environment"
+    ]
+  ],
+  "arms": {
+    "A1_Burden": [
+      "w6h_burden",
+      "w6h_zero"
+    ],
+    "A2_Burden_Density": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_density_fill"
+    ],
+    "A3_ConvHistory": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af"
+    ],
+    "A4_ConvHistory_Density": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "w6h_density_fill"
+    ],
+    "A5_ConvHistory_Pers": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_resolved_60m",
+      "f4_n_prior_term_60m",
+      "f4_n_prior_nonterm_60m",
+      "eb_prior_prob_60m"
+    ],
+    "A6_Pers_Density": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_resolved_60m",
+      "f4_n_prior_term_60m",
+      "f4_n_prior_nonterm_60m",
+      "eb_prior_prob_60m",
+      "w6h_density_fill"
+    ],
+    "A8_Pers_VentECG": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_resolved_60m",
+      "f4_n_prior_term_60m",
+      "f4_n_prior_nonterm_60m",
+      "eb_prior_prob_60m",
+      "vent_rate_bpm",
+      "median_rr_ms",
+      "rr_rmssd_ms",
+      "rr_sampen",
+      "rr_iqr_over_med",
+      "sqi_pass_f"
+    ],
+    "A9_VentECG_Density": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_resolved_60m",
+      "f4_n_prior_term_60m",
+      "f4_n_prior_nonterm_60m",
+      "eb_prior_prob_60m",
+      "vent_rate_bpm",
+      "median_rr_ms",
+      "rr_rmssd_ms",
+      "rr_sampen",
+      "rr_iqr_over_med",
+      "sqi_pass_f",
+      "w6h_density_fill"
+    ]
+  }
+}

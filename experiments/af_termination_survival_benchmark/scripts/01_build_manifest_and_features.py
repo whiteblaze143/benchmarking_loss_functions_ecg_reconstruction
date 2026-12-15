@@ -4,15 +4,16 @@ T-CAIREM AF Episode Termination Benchmark — Stage 1:
 Canonical Episode Manifest, Cohort Reconciliation, Density Eligibility, and
 Zero-Lookahead Historical Feature Registry (F0-F8).
 """
+import os
 import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstruction")
+ROOT = Path(__file__).resolve().parents[3]
 FROZEN = ROOT / "experiments/entrench_af/results/run_20261128T042010Z_cc84d8b0"
 HRS_ML = ROOT / "experiments/density_af_hrs2027/ml_benchmark_dataset.parquet"
-SHDB_META = Path("/data/mithunmanivannan/datasets/shdb_af/AdditionalData.csv")
+SHDB_META = Path(os.environ.get("SHDB_META_PATH", "/data/mithunmanivannan/datasets/shdb_af/AdditionalData.csv"))
 OUT = ROOT / "experiments/af_termination_survival_benchmark/results"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -29,15 +30,16 @@ def compute_chronological_f4_f5(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.sort_values(["cohort", "patient", "record", "onset_sec"]).reset_index(drop=True)
     f4_f5_rows = []
-    for _, g in df.groupby("patient", sort=False):
+    for _, g in df.groupby(["cohort", "patient"], sort=False):
         idxs = g.index.tolist()
         for pos, idx in enumerate(idxs):
             cur = g.loc[idx]
             cur_tL = float(cur["onset_sec"]) + 360.0
+            cur_coh = cur["cohort"]
             cur_rec = cur["record"]
             prior = g.iloc[:pos]
-            # Restrict to same recording to guarantee strictly comparable calendar timestamps
-            prior_same = prior[prior["record"] == cur_rec]
+            # Restrict to same cohort and recording to prevent record ID collisions across cohorts
+            prior_same = prior[(prior["cohort"] == cur_coh) & (prior["record"] == cur_rec)]
 
             n_prior_lm = len(prior_same)
             n_term_60 = 0
@@ -190,6 +192,10 @@ def main():
         sh_sub = sh_sub.rename(columns={"Age_at_Holter": "f8_age", "Sex": "f8_sex", "Echo_LAD": "f8_lad_mm", "Echo_LVEF": "f8_lvef_pct"})
         sh_sub["cohort"] = "SHDB"
         df = df.merge(sh_sub, on=["cohort", "record"], how="left")
+
+    # Assert global patient uniqueness across cohorts
+    assert df.groupby("patient")["cohort"].nunique().max() == 1
+    assert ri.groupby("patient")["cohort"].nunique().max() == 1
 
     # Verify Charitos density parity check on a sample
     assert np.isclose(exact_density([(0.0, 3600.0)], 21600.0), 1.0, atol=1e-8)

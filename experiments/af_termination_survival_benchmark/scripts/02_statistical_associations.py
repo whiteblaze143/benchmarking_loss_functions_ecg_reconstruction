@@ -12,8 +12,10 @@ from scipy.stats import norm
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstruction")
+ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "experiments/af_termination_survival_benchmark/results"
+N_AFT_BOOT = 1000
+SEED = 2026
 
 
 def fit_cox_robust(df: pd.DataFrame, cols: list[str], strata_col: str = "cohort", dur_col: str = "remaining_sec", ev_col: str = "terminated"):
@@ -54,6 +56,8 @@ def extract_cox_row(model_id: str, spec: str, df: pd.DataFrame, cph: CoxPHFitter
         "ci95_lo": lo,
         "ci95_hi": hi,
         "p_value": p,
+        "se_unclustered_model": np.nan,
+        "inference_method": "cluster_robust_sandwich",
     }
 
 
@@ -78,15 +82,31 @@ def main():
         cox_rows.append(extract_cox_row("S01", sp, def_df, cph, term))
 
     # S06: AFT Models (Weibull, LogNormal, LogLogistic) with cohort fixed effects
+    # and cohort-stratified patient-clustered bootstrap (N=1000) for cluster-robust inference
     def_df_coh = pd.get_dummies(def_df, columns=["cohort"], drop_first=True, dtype=float)
-    coh_dums = [c for c in def_df_coh.columns if c.startswith("cohort_")]
+    coh_dums = sorted([c for c in def_df_coh.columns if c.startswith("cohort_")])
     aft_cols = ["D_10", "B_10"] + coh_dums
+
+    # Pre-generate 1,000 cohort-stratified patient-clustered bootstrap index lists
+    rng = np.random.default_rng(SEED)
+    cohs = sorted(def_df["cohort"].unique())
+    pts_by_c = {c: def_df.loc[def_df["cohort"] == c, "patient"].unique() for c in cohs}
+    pt_idx = {p: np.where(def_df["patient"].values == p)[0] for p in def_df["patient"].unique()}
+    boot_indices = []
+    for _ in range(N_AFT_BOOT):
+        bi = []
+        for c in cohs:
+            for pt in rng.choice(pts_by_c[c], size=len(pts_by_c[c]), replace=True):
+                bi.extend(pt_idx[pt])
+        boot_indices.append(np.asarray(bi, dtype=int))
+
+    fdf_base = def_df_coh[["remaining_sec", "terminated"] + aft_cols].copy()
+    fdf_base["remaining_sec"] = np.maximum(fdf_base["remaining_sec"].astype(float), 1e-3)
+    fdf_base["terminated"] = fdf_base["terminated"].astype(int)
+
     for aft_nm, cls in [("S06_Weibull_AFT", WeibullAFTFitter), ("S06_LogNormal_AFT", LogNormalAFTFitter), ("S06_LogLogistic_AFT", LogLogisticAFTFitter)]:
         aft = cls(penalizer=1e-4)
-        fdf = def_df_coh[["remaining_sec", "terminated"] + aft_cols].copy()
-        fdf["remaining_sec"] = np.maximum(fdf["remaining_sec"].astype(float), 1e-3)
-        fdf["terminated"] = fdf["terminated"].astype(int)
-        aft.fit(fdf, duration_col="remaining_sec", event_col="terminated")
+        aft.fit(fdf_base, duration_col="remaining_sec", event_col="terminated")
         if ("lambda_", "D_10") in aft.params_.index:
             idx_k = ("lambda_", "D_10")
         elif ("mu_", "D_10") in aft.params_.index:
@@ -94,14 +114,30 @@ def main():
         else:
             idx_k = ("alpha_", "D_10")
         b = float(aft.params_.loc[idx_k])
-        se = float(aft.summary.loc[idx_k, "se(coef)"])
-        p = float(aft.summary.loc[idx_k, "p"])
+        se_unclustered = float(aft.summary.loc[idx_k, "se(coef)"])
+
+        boot_b = []
+        for bi in boot_indices:
+            try:
+                aft_b = cls(penalizer=1e-4)
+                aft_b.fit(fdf_base.iloc[bi].reset_index(drop=True), duration_col="remaining_sec", event_col="terminated")
+                val = float(aft_b.params_.loc[idx_k])
+                if np.isfinite(val):
+                    boot_b.append(val)
+            except Exception:
+                continue
+        boot_b_arr = np.asarray(boot_b, dtype=float)
+        se_boot = float(np.std(boot_b_arr, ddof=1))
+        ci_lo_b, ci_hi_b = np.percentile(boot_b_arr, [2.5, 97.5])
+        p_boot = float(2.0 * norm.sf(abs(b / se_boot))) if se_boot > 0 else np.nan
         cox_rows.append({
             "model_id": "S06", "specification": aft_nm, "term": "D_10_TimeRatio",
             "n_episodes": len(def_df), "n_patients": int(def_df["patient"].nunique()),
-            "n_events": int(def_df["terminated"].sum()), "beta_or_log_tr": b, "se_robust": se,
-            "hr_or_tr": float(np.exp(b)), "ci95_lo": float(np.exp(b - 1.96 * se)),
-            "ci95_hi": float(np.exp(b + 1.96 * se)), "p_value": p,
+            "n_events": int(def_df["terminated"].sum()), "beta_or_log_tr": b, "se_robust": se_boot,
+            "hr_or_tr": float(np.exp(b)), "ci95_lo": float(np.exp(ci_lo_b)),
+            "ci95_hi": float(np.exp(ci_hi_b)), "p_value": p_boot,
+            "se_unclustered_model": se_unclustered,
+            "inference_method": f"patient_clustered_bootstrap_{len(boot_b_arr)}",
         })
 
     # S07: Nonlinear density & interaction

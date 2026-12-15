@@ -152,5 +152,40 @@
       "sqi_pass_f",
       "w6h_density_fill"
     ]
+  },
+  "ablation_arms": {
+    "A5_Pers_NonRedundant": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_term_60m",
+      "f4_n_prior_nonterm_60m",
+      "eb_prior_prob_60m"
+    ],
+    "A5_Pers_Compact_ResEB": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "f4_n_prior_resolved_60m",
+      "eb_prior_prob_60m"
+    ],
+    "A5_Pers_EB_Only": [
+      "w6h_burden",
+      "w6h_zero",
+      "w6h_log_runs",
+      "w6h_log_recency",
+      "w6h_longest_share_fill",
+      "log_exact_last_dur",
+      "has_prior_af",
+      "eb_prior_prob_60m"
+    ]
   }
 }

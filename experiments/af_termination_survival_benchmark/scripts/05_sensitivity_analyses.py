@@ -12,7 +12,7 @@ from lifelines.statistics import proportional_hazard_test
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/home/mithunmanivannan/projects/benchmarking_loss_functions_ecg_reconstruction")
+ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "experiments/af_termination_survival_benchmark/results"
 
 

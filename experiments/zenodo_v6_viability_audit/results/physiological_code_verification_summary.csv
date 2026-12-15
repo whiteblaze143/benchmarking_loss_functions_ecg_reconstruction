@@ -1,0 +1,16 @@
+metric,value,detail
+n_files_checked,39.0,All 39 ECG MAT-files verified len(AF_annotation)==len(rr)==len(QRSindex)-1
+n_files_other_codes,0.0,"Files containing codes outside {0, 1, NaN}"
+n_files_with_nan_ann,1.0,Total NaN beats=1
+max_dqrs_rr_median_diff_s,0.0,Max across 39 files of median(|diff(QRS)/500 - rr|)
+n_clean_60b_win_code0,342799.0,Median RMSSD=38.11 ms (IQR 16.43-140.89)
+n_clean_60b_win_code1,57278.0,Median RMSSD=218.02 ms (IQR 173.27-274.89)
+code0_med_drr_iqr_over_med,0.019955654101995565,IQR 0.0124-0.0628
+code1_med_drr_iqr_over_med,0.2865039234556963,IQR 0.2277-0.3603
+pooled_win_auroc_rr_rmssd,0.8320404886645663,Direction: higher RMSSD -> label==1 (AF)
+pooled_win_auroc_rr_cv,0.8737621933073466,Direction: higher CV -> label==1 (AF)
+pooled_win_auroc_drr_iqr_over_med,0.8794623224963012,Direction: higher dRR IQR/med -> label==1 (AF)
+n_dual_rhythm_patients_ge5_win_each,29.0,Patients with >=5 clean 60-beat windows in both 0 and 1
+frac_dual_patients_rmssd_1_gt_0,0.9310344827586207,27/29 dual-rhythm patients have median RMSSD(1) > RMSSD(0)
+frac_dual_patients_iqr_1_gt_0,0.9310344827586207,27/29 dual-rhythm patients have median dRR_IQR(1) > dRR_IQR(0)
+median_within_patient_auroc_rmssd,0.8602265605183588,IQR 0.7881-0.9612

@@ -1,0 +1,6 @@
+cohort,n_recordings,n_patients,total_monitoring_hours,known_rhythm_hours,n_harmonized_runs_g0,n_landmark_6m_episodes,n_landmark_6m_patients,n_defined_6h_density_episodes,n_defined_6h_density_patients,rule
+IRIDIA,167,152,6690.475994444445,6687.050972222222,388,226,121,80,37,Canonical Holter (0% unknown in 6h pre-onset)
+LTAFDB,84,84,1960.6,1934.923342013889,3286,255,37,254,36,Canonical Holter (0% unknown in 6h pre-onset)
+SHDB,98,93,2330.7102777777777,2330.492606944444,751,137,43,118,33,Canonical Holter (0% unknown in 6h pre-onset)
+ZENODO_V6_STRICT,39,39,6403.928888888889,6283.618478888888,1954,116,16,101,11,"gap=10s, strict 0% unknown in 6h pre-onset"
+ZENODO_V6_TOL5PCT,39,39,6403.928888888889,6283.618478888888,1954,175,20,149,14,"gap=10s, <=5% unknown in 6h pre-onset"

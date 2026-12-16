@@ -17,3 +17,9 @@ With at least 95% coverage and no unknown gap longer than 300 seconds, all five 
 Without a gap cap, unknown-as-non-AF density was defined for 163 of 176 eligible episodes. The 300-second cap retained 162. Unknown-as-AF was defined for 168 before the cap, illustrating why scenarios must be compared on matched episodes.
 
 The coverage table also evaluates 90%, 97.22%, 99% and 100% thresholds and the requested gap caps. At complete coverage, M1 is the complete-coverage definition. The known-time calculation changes the time axis. Multiple plausible-path imputation and propagation of missing-rhythm uncertainty remain pending.
+
+## Exploratory multiple-path sensitivity
+
+Twenty rhythm completions were generated for the 162 episodes in the 95%-coverage, 300-second-gap sample. Each unknown segment was divided into steps no longer than 10 seconds. A two-state Markov model used transitions and state exposure from that episode's own pre-onset 48-hour history. A prior of one transition over six hours per state stabilized sparse histories. Where available inside the window, the state on either side conditioned the path. Rhythm after the prediction cutoff was excluded.
+
+The imputed trajectories were used to recompute both burden and density. The pooled density hazard ratio was 0.888 with a normal pooled interval of 0.813–0.970. Across the 20 completions, point estimates ranged from 0.88825 to 0.88836. The pooling combines between-path variation with the original model's patient-clustered standard error. It holds the estimated transition rates fixed and does not propagate their estimation uncertainty. The Markov model and prior are exploratory assumptions, and these results do not establish a bound on density or its association.

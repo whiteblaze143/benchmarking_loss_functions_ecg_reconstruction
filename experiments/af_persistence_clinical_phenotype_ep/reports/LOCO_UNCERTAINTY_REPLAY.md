@@ -1,0 +1,12 @@
+# Matched 24-hour leave-one-cohort-out uncertainty
+
+The frozen analysis used equal-cohort AUROC for the point estimates and pooled episode AUROC for the confidence intervals. The replay uses equal-cohort AUROC throughout. It samples patients within each cohort, keeps their episodes together, and recomputes censoring weights in each sampled cohort. If either cohort lacks a defined AUROC, the whole draw is invalid.
+
+All seven arm AUROCs and five paired contrasts per model matched the frozen values within 1e-12. The sample comprised 68 episodes from 19 patients across two cohorts. Each contrast had 2,170 valid draws out of 2,200. Intervals condition on the original held-out predictions.
+
+| Model | 24h minus 6h AUROC | Frozen pooled 95% CI | Corrected equal-cohort 95% CI |
+| --- | ---: | --- | --- |
+| Regularized discrete logistic | −0.050 | [−0.160, 0.110] | [−0.439, 0.243] |
+| Logistic hazard | −0.017 | [−0.145, 0.187] | [−0.352, 0.178] |
+
+The direct comparison did not establish a benefit for the longer window in either model. The CSV reports all ten contrasts, including the density additions to the conventional persistence baseline. Model-refitting uncertainty, the four-cohort availability regime, and the other validation regimes remain pending.

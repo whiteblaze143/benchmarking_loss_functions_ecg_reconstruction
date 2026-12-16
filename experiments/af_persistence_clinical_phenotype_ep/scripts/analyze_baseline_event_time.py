@@ -27,11 +27,20 @@ def main():
     data = data.merge(starts, on=["cohort", "patient_id", "record"], validate="many_to_one")
     data["elapsed_hours"] = (data.onset_sec - data.record_start_sec) / 3600 - data.baseline_hours
     assert (data.elapsed_hours > 0).all()
-    rows, contrasts = [], []
+    data["elapsed_log_days"] = np.log1p(data.elapsed_hours / 24)
+    data["density_elapsed_interaction"] = data.base_density * data.elapsed_log_days
+    data["recent_density_deviation"] = data.rolling_density - data.base_density
+    data["recent_burden_deviation"] = data.rolling_burden - data.base_burden
+    rows, contrasts, full_rows, full_contrasts = [], [], [], []
     for hours in (24, 48, 72):
         sample = data[data.baseline_hours == hours].sort_values(KEY).reset_index(drop=True)
         arms = {name: ARMS_MATCHED[name] for name in ("B03", "B16", "both_burdens_both_densities")}
-        fit = evaluate(sample, "internal_patient_grouped_cv", hours, [], [], arms=arms, pairs={}, bootstrap=False)
+        arms["fixed_time"] = arms["B03"] + ["elapsed_log_days"]
+        arms["fixed_time_interaction"] = arms["fixed_time"] + ["density_elapsed_interaction"]
+        arms["fixed_recent_deviation"] = arms["B03"] + ["recent_burden_deviation", "recent_density_deviation"]
+        pairs = {"fixed_time_interaction": "fixed_time", "fixed_recent_deviation": "B03"}
+        fit = evaluate(sample, "internal_patient_grouped_cv", hours, full_rows, full_contrasts,
+                       arms=arms, pairs=pairs, bootstrap=True)
         if fit is None:
             raise RuntimeError(f"No estimable full-sample prediction for {hours} hours")
         predictions, _ = fit
@@ -79,6 +88,8 @@ def main():
             data[data.baseline_hours == hours])
     result.to_csv(ROOT / "results/baseline_event_time_sensitivity.csv", index=False)
     pd.DataFrame(contrasts).to_csv(ROOT / "results/baseline_event_time_contrasts.csv", index=False)
+    pd.DataFrame(full_rows).to_csv(ROOT / "results/baseline_time_models.csv", index=False)
+    pd.DataFrame(full_contrasts).to_csv(ROOT / "results/baseline_time_model_contrasts.csv", index=False)
 
 
 if __name__ == "__main__":

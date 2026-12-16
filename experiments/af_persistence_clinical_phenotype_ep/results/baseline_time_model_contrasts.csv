@@ -1,0 +1,13 @@
+baseline_hours,validation,episodes,patients,reference,comparison,metric,delta,lower,upper,valid_bootstrap,invalid_bootstrap
+24,internal_patient_grouped_cv,150,24,fixed_time,fixed_time_interaction,auroc,0.027351954245942,-0.019663917851097064,0.11162898019169518,2200,0
+24,internal_patient_grouped_cv,150,24,fixed_time,fixed_time_interaction,brier,-0.013934571222936232,-0.03997940493615322,0.006730282264743906,2200,0
+24,internal_patient_grouped_cv,150,24,B03,fixed_recent_deviation,auroc,-0.014273211894451743,-0.10899000721939742,0.06579792339622488,2200,0
+24,internal_patient_grouped_cv,150,24,B03,fixed_recent_deviation,brier,0.00610237169605643,-0.012324853811336682,0.035334683841122545,2200,0
+48,internal_patient_grouped_cv,124,25,fixed_time,fixed_time_interaction,auroc,-0.017753143586258235,-0.11747046609533587,0.02022462627566021,2200,0
+48,internal_patient_grouped_cv,124,25,fixed_time,fixed_time_interaction,brier,-0.005305392944386145,-0.011579200795637571,0.002731966753539153,2200,0
+48,internal_patient_grouped_cv,124,25,B03,fixed_recent_deviation,auroc,-0.04226998723251163,-0.1474150207348596,0.05665868817222351,2200,0
+48,internal_patient_grouped_cv,124,25,B03,fixed_recent_deviation,brier,0.01771174212318788,-0.005184788733294462,0.042830598113677495,2200,0
+72,internal_patient_grouped_cv,90,20,fixed_time,fixed_time_interaction,auroc,-0.032582316242441456,-0.0744071740272134,0.006570522053245537,2200,0
+72,internal_patient_grouped_cv,90,20,fixed_time,fixed_time_interaction,brier,0.01342707514764016,0.0046289341262139416,0.023848903893629293,2200,0
+72,internal_patient_grouped_cv,90,20,B03,fixed_recent_deviation,auroc,-0.058765601160680636,-0.14220599530025205,0.018293615840788438,2200,0
+72,internal_patient_grouped_cv,90,20,B03,fixed_recent_deviation,brier,0.036312938627846875,-0.01172545719315191,0.08065459852883175,2200,0

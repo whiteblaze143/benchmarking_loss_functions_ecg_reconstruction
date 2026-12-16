@@ -1,0 +1,2 @@
+point,lower,upper,repetitions,valid,invalid,failure_counts,direction_proportion,model,reference,comparison,aggregation,uncertainty,episodes,patients,cohorts
+-0.04974025974025975,-0.4381620281892021,0.35137153430451146,2200,2170,30,undefined_test_auc=30,0.3493087557603687,M03_RegDiscreteLogit,A_Short6h_BurdenDensity,B_LongW_BurdenDensity,cohort_macro,patient_bootstrap_refit_loco,68,19,2

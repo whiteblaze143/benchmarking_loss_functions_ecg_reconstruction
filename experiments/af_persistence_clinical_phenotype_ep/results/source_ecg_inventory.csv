@@ -1,0 +1,5 @@
+cohort,released_sampling_hz,channels,lead_labels,physical_units,calibration,source_files,beat_sources,rhythm_sources,date_fields,time_fields,accelerometry_files,records
+IRIDIA,200.0,2,I|II,unverified_HDF5_scale,release_descriptor_200Hz; measured_device_prefix_exclusions,289,167,167,167,167,0,167
+LTAFDB,128.0,2,ECG|ECG,mV|mV,wfdb_physical_gain_baseline,84,84,84,84,84,0,84
+SHDB,200.0,2,ECG1|ECG2,mV|mV,wfdb_physical_gain_baseline,128,128,98,0,0,0,128
+ZENODO,500.0,1,ECG (orientation undocumented in header),uV,MAT_signalHeader_physical_unit,39,39,39,39,39,39,39

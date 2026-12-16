@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from fit_fixed_baseline import baseline, baseline_episodes, evaluate, parent
+from fit_fixed_baseline import baseline, baseline_episodes, bootstrap_difference, evaluate, parent
 from fit_matched_baseline_rolling import KEY, ARMS_MATCHED, merge_dynamic
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def main():
     data = data.merge(starts, on=["cohort", "patient_id", "record"], validate="many_to_one")
     data["elapsed_hours"] = (data.onset_sec - data.record_start_sec) / 3600 - data.baseline_hours
     assert (data.elapsed_hours > 0).all()
-    rows = []
+    rows, contrasts = [], []
     for hours in (24, 48, 72):
         sample = data[data.baseline_hours == hours].sort_values(KEY).reset_index(drop=True)
         arms = {name: ARMS_MATCHED[name] for name in ("B03", "B16", "both_burdens_both_densities")}
@@ -59,6 +59,17 @@ def main():
                 else:
                     row[f"{arm}_auroc"] = row[f"{arm}_brier"] = np.nan
             rows.append(row)
+            if estimable:
+                for arm in ("B16", "both_burdens_both_densities"):
+                    for metric_idx, metric in enumerate(("auroc", "brier")):
+                        delta = row[f"{arm}_{metric}"] - row[f"B03_{metric}"]
+                        interval = bootstrap_difference(subset, np.zeros(len(subset), dtype=int),
+                                                        predictions[arm][idx], predictions["B03"][idx],
+                                                        metric_idx, delta)
+                        contrasts.append(dict(baseline_hours=hours, band=name,
+                                              episodes=len(subset), patients=subset.patient_id.nunique(),
+                                              reference="B03", comparison=arm, metric=metric,
+                                              delta=delta, **interval))
         print(f"Completed {hours}-hour baseline", flush=True)
     result = pd.DataFrame(rows)
     for hours in (24, 48, 72):
@@ -67,6 +78,7 @@ def main():
         assert counts.first_24h + counts.loc["24_to_48h"] + counts.beyond_48h == len(
             data[data.baseline_hours == hours])
     result.to_csv(ROOT / "results/baseline_event_time_sensitivity.csv", index=False)
+    pd.DataFrame(contrasts).to_csv(ROOT / "results/baseline_event_time_contrasts.csv", index=False)
 
 
 if __name__ == "__main__":

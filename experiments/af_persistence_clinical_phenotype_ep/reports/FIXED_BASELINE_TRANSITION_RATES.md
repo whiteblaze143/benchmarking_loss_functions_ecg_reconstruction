@@ -14,3 +14,9 @@ Each cohort and transition direction uses a Poisson rate model with an exposure 
 At 48 hours, the Zenodo entry-rate analysis used 22 patients and the termination-rate analysis used 17. Patients with no observed follow-up in a state cannot contribute exposure to that state's model. These denominators differ from the fixed-baseline prediction study, which additionally requires a subsequent known-onset AF episode lasting beyond the six-minute landmark.
 
 The estimates are exploratory, with few independent patients and potentially highly unequal episode counts. The intervals do not account for uncertainty in the baseline density measurement. Non-AF includes the source's non-AF categories, and Zenodo's annotation mapping remains provisional. Models of elapsed-state duration, patient frailty, observation processes and treatment remain to be investigated.
+
+## Patient influence and refitting uncertainty
+
+Patient-cluster bootstrap intervals refit the full rate model in each draw. For Zenodo at 48 hours, the termination rate ratio was 0.90 with a bootstrap interval of 0.34–1.34. The entry rate ratio was 0.71 with an interval of 0.44–0.82. The IRIDIA 24-hour intervals were 0.41–1.32 for termination and 0.51–1.09 for entry. These replace the normal intervals as the preferred description of uncertainty for these four sparse comparisons.
+
+The most prolific Zenodo patient accounted for 38% of observed transitions in each direction. Omitting one patient at a time moved the Zenodo termination estimate from 0.69 to 0.98 and the entry estimate from 0.62 to 0.74. The bootstrap had 2,166 valid termination draws and 2,200 valid entry draws out of 2,200. All leave-one-patient-out fits were estimable. Bootstrap uncertainty remains conditional on the reconstructed baseline density and observed follow-up.

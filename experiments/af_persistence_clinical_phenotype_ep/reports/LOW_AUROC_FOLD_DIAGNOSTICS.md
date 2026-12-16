@@ -15,3 +15,16 @@ The six-hour model's low discrimination is present within folds as well as in po
 The first test fold contains one patient and 38 episodes, including 29 observed 60-minute terminations. The other folds contain three to six test patients. The fold table records counts, probability ranges, Brier scores, calibration diagnostics and warning categories. The M03 fits emitted a scikit-learn deprecation warning about the penalty argument. No convergence-warning category was observed in this replay.
 
 These are internal patient-grouped results. Cohort-macro values in the CSV average cohort-specific scores from the same internal predictions; they are not held-out-cohort validation. The checks establish prediction orientation and fold indexing, but do not identify the cause of poor discrimination. Training-fold imbalance, model regularization, history reconstruction, and patient influence warrant further investigation. Predictions were not reversed.
+
+## Leave-two-patients-out comparison
+
+For each eligible pair of patients, both were held out and a model was fit on the other patients. Case–control episode pairs from different held-out patients were scored with that common model. Within-patient case–control pairs were excluded. Censoring weights came from the full evaluation sample. The pair-weighted result weights patient pairs by their eligible inverse-censoring-weighted case–control comparisons. The patient-pair macro result gives each eligible pair equal weight.
+
+| Model | Six-hour burden and density | 48-hour burden and density |
+| --- | ---: | ---: |
+| M03, patient-pair macro | 0.343 | 0.559 |
+| M03, comparison-weighted | 0.314 | 0.630 |
+| M17, patient-pair macro | 0.420 | 0.524 |
+| M17, comparison-weighted | 0.380 | 0.575 |
+
+All four analyses used 155 eligible patient pairs, representing 2,407 cross-patient case–control episode comparisons from 21 patients. The six-hour model remained below 0.5 under both patient-pair aggregations. Pair estimates share patients and training samples, so the comparison count is not the number of independent observations. These estimates have no confidence interval and do not determine the cause of poor discrimination.

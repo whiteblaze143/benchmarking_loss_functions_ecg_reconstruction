@@ -14,7 +14,7 @@ PRIOR_EVENTS = 1.0
 PRIOR_HOURS = 6.0
 
 
-def transition_rates(rows):
+def transition_rates(rows, rng=None):
     exposure = np.zeros(2)
     events = np.zeros(2)
     for i, row in enumerate(rows):
@@ -24,7 +24,9 @@ def transition_rates(rows):
         exposure[state] += row[1] - row[0]
         if i + 1 < len(rows) and rows[i + 1][2] in STATES and rows[i + 1][2] != row[2]:
             events[state] += 1
-    return (events + PRIOR_EVENTS) / (exposure + PRIOR_HOURS * 3600)
+    shape = events + PRIOR_EVENTS
+    rate = exposure + PRIOR_HOURS * 3600
+    return shape / rate if rng is None else rng.gamma(shape, 1 / rate)
 
 
 def bridge_path(duration, left, right, rates, rng):
@@ -52,7 +54,7 @@ def bridge_path(duration, left, right, rates, rng):
     return widths, states
 
 
-def completed_features(record, onset, rng):
+def completed_features(record, onset, rng, *, sample_rates=False):
     start = onset - WINDOW
     data = record[(record.end_sec > start) & (record.start_sec < onset)].copy()
     rows = [(max(float(row.start_sec), start) - start, min(float(row.end_sec), onset) - start, row.rhythm)
@@ -61,7 +63,7 @@ def completed_features(record, onset, rng):
         raise ValueError("History must have complete observation-state coverage")
     if any(abs(rows[i][1] - rows[i + 1][0]) > 1e-5 for i in range(len(rows) - 1)):
         raise ValueError("History intervals must be contiguous")
-    rates = transition_rates(rows)
+    rates = transition_rates(rows, rng if sample_rates else None)
     spans = [(a, b) for a, b, state in rows if state == "AF"]
     for i, (a, b, state) in enumerate(rows):
         if state != "unknown":

@@ -1,0 +1,21 @@
+test_id,passed,detail
+M_01_manifest_734_and_bounds,True,"total=798, strict6=734"
+M_02_eligibility_10win_5cov_and_maxgap,True,"rows=250, maxgap_rows=105"
+M_03_zenodo_95pct_exact_parity,True,6/24/48=149/149/136
+M_04_saturation_drops_6h_to_48h,True,sat6=13.95% -> sat48=8.59%
+M_05_100pct_72h_flagged_infeasible,True,n_ep=3
+M_06_matched_48h_identical_n_and_missing_sens,True,"n_ep=135, miss_rows=13"
+M_07_mundlak_multiday_ok,True,rows=32
+M_08_fixed_baseline_study_b,True,ok_95_rows=15
+M_09_multiscale_arms_A_H,True,rows=119
+M_10_zenodo_internal_cv_labeled,True,z72_rows=17
+M_11_paired_bootstrap_logged,True,min_valid=1000
+M_12_segmentation_0_to_120s,True,rows=12
+M_13_patient_influence_drop0_3,True,rows=8
+M_14_dynamic_termination_and_frailty,True,supported=12/15
+M_15_all_7_reports_4_figs_exist,True,"mr=[], mf=[]"
+M_16_master_report_consistent,True,checked exact multiday counts in master report
+M_17_density_af_long_untouched,True,diff=
+M_18_no_fabricated_30d,True,max_w=168
+M_19_prior_5_studies_untouched,True,"rcs=[0, 0, 0, 0, 0]"
+M_20_zero_patient_files_in_git,True,bad=[]

@@ -1,0 +1,21 @@
+test_id,passed,detail
+S_01_exploratory_plan_posthoc,True,plan exists and states post-hoc provenance
+S_02_enriched_manifest_and_shdb_only,True,"n=734, shdb_clin=137"
+S_03_boundary_and_recency_audit,True,"complete=598, imputed6h=181"
+S_04_collinearity_and_saturation,True,pct_single_run_eq1=14.29%
+S_05_duration_dependence_5models,True,"4coh Weibull k=0.200 [0.150,0.303]"
+S_06_shared_frailty_weibull,True,"4coh_k=0.559, theta=0.952"
+S_07_conditional_curves_support_flags,True,rows=14
+S_08_physiological_hierarchy_complete,True,total_rows=60
+S_09_exposure_recovery_sensitivities,True,rows=24
+S_10_surface_masks_low_support,True,supported=8/16
+S_11_extended_mundlak_subsets,True,rows=32
+S_12_shdb_clinical_sensitivity,True,"n_eps=118, n_pts=33"
+S_13_synthetic_mtau_2h_exact,True,"early=0.0900, recent=0.6652"
+S_14_recency_exposure_benchmark,True,rows=60
+S_15_corrected_riskset_tv_cox,True,rows=4
+S_16_dynamic_landmarks_transparent,True,rows=65
+S_17_all_9_reports_4_figs_exist,True,"mr=[], mf=[]"
+S_18_hrs_conclusion_and_endpoint_honesty,True,checked verified HRS text & endpoint
+S_19_prior_4_studies_untouched,True,"rcs=[0, 0, 0, 0]"
+S_20_zero_patient_files_in_git,True,bad=[]

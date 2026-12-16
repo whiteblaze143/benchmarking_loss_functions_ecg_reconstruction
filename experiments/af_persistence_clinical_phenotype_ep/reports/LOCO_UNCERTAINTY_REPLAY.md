@@ -9,7 +9,7 @@ All seven arm AUROCs and five paired contrasts per model matched the frozen valu
 | Regularized discrete logistic | −0.050 | [−0.160, 0.110] | [−0.439, 0.243] |
 | Logistic hazard | −0.017 | [−0.145, 0.187] | [−0.352, 0.178] |
 
-The direct comparison did not establish a benefit for the longer window in either model. The CSV reports all ten contrasts, including the density additions to the conventional persistence baseline. Model-refitting uncertainty, the four-cohort availability regime, and the other validation regimes remain pending.
+The direct comparison did not establish a benefit for the longer window in either model. The CSV reports all ten contrasts, including the density additions to the conventional persistence baseline. The four-cohort and other validation regimes were subsequently replayed in [multiscale AUROC uncertainty](PREDICTIVE_UNCERTAINTY_REPLAY.md). The model-refitting analysis for one comparison follows below.
 
 ## Patient resampling with model refitting
 

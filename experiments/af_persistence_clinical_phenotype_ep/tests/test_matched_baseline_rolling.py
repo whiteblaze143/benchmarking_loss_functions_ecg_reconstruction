@@ -43,3 +43,16 @@ def test_public_scores_match_declared_support():
     common = support[support.comparison == "common_after_72h"]
     assert set(common.baseline_hours) == {24, 48, 72}
     assert common.eligible_episodes.nunique() == common.eligible_patients.nunique() == 1
+
+
+def test_cross_window_interval_rejects_misaligned_episodes():
+    import numpy as np
+    from fit_matched_baseline_rolling import compare_baseline_lengths
+
+    ref = pd.DataFrame([dict(zip(KEY, ["a", "p", "r", 1]), remaining_sec=6, terminated=1)])
+    comp = ref.assign(onset_sec=2)
+    probability = {"B13": np.array([0.5]), "B14": np.array([0.5])}
+    metrics = {"B13": (0.5, 0.25), "B14": (0.5, 0.25)}
+    with pytest.raises(AssertionError):
+        compare_baseline_lengths({"internal": {24: (ref, (probability, metrics)),
+                                               72: (comp, (probability, metrics))}})

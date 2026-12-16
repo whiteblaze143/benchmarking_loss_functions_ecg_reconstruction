@@ -1,12 +1,14 @@
 """Compare rolling and fixed-baseline AF summaries on identical target episodes."""
 from pathlib import Path
 
+from itertools import combinations
+
 import numpy as np
 import pandas as pd
 
 from fit_fixed_baseline import (
     ARMS, BURDEN, CONVENTIONAL, DENSITY, HISTORY, baseline,
-    baseline_episodes, evaluate, parent,
+    baseline_episodes, bootstrap_difference, evaluate, parent,
 )
 
 KEY = ["cohort", "patient_id", "record", "onset_sec"]
@@ -46,6 +48,27 @@ def common_targets(data):
     return selected.merge(shared, on=KEY, validate="many_to_one").sort_values(KEY).reset_index(drop=True)
 
 
+def compare_baseline_lengths(fits):
+    rows = []
+    for mode, windows in fits.items():
+        for (reference, ref_fit), (comparison, comp_fit) in combinations(sorted(windows.items()), 2):
+            ref_data, (ref_prob, ref_metrics) = ref_fit
+            comp_data, (comp_prob, comp_metrics) = comp_fit
+            pd.testing.assert_frame_equal(ref_data[KEY], comp_data[KEY])
+            np.testing.assert_array_equal(ref_data.terminated, comp_data.terminated)
+            np.testing.assert_allclose(ref_data.remaining_sec, comp_data.remaining_sec, rtol=0, atol=1e-9)
+            strata = ref_data.cohort.to_numpy() if mode == "LOCO" else np.zeros(len(ref_data), dtype=int)
+            for model in ("B13", "B14"):
+                for index, metric in enumerate(("auroc", "brier")):
+                    delta = comp_metrics[model][index] - ref_metrics[model][index]
+                    rows.append(dict(
+                        validation=mode, arm=model, reference_hours=reference, comparison_hours=comparison,
+                        episodes=len(ref_data), patients=ref_data.patient_id.nunique(), metric=metric, delta=delta,
+                        **bootstrap_difference(ref_data, strata, comp_prob[model], ref_prob[model], index, delta),
+                    ))
+    return rows
+
+
 def main():
     holter = baseline.build_holter_harmonized_intervals(
         pd.read_parquet(baseline.FROZEN / "stage1/rhythm_intervals.parquet"),
@@ -57,6 +80,7 @@ def main():
     matched = merge_dynamic(fixed.dropna(subset=ROLLING), rolling).sort_values(KEY).reset_index(drop=True)
     common = common_targets(fixed)
     outputs, contrasts, support = [], [], []
+    shared_fits = {}
     for comparison, eligible, arms, pairs in [
         ("fixed_vs_rolling", matched, ARMS_MATCHED, PAIRS_MATCHED),
         ("common_after_72h", common, {"B13": ARMS["B13"], "B14": ARMS["B14"]}, {"B14": "B13"}),
@@ -71,11 +95,14 @@ def main():
                                 eligible_cohorts=target.cohort.nunique()))
             results, deltas = [], []
             if target.patient_id.nunique() >= 5:
-                evaluate(target, "internal_patient_grouped_cv", hours, results, deltas,
-                         arms=arms, pairs=pairs, bootstrap=False, calibration=True)
+                modes = ["internal_patient_grouped_cv"]
                 if target.cohort.nunique() >= 2:
-                    evaluate(target, "LOCO", hours, results, deltas,
-                             arms=arms, pairs=pairs, bootstrap=False, calibration=True)
+                    modes.append("LOCO")
+                for mode in modes:
+                    fitted = evaluate(target, mode, hours, results, deltas, arms=arms, pairs=pairs,
+                                      calibration=True)
+                    if comparison == "common_after_72h" and fitted is not None:
+                        shared_fits.setdefault(mode, {})[hours] = target, fitted
             outputs.extend(dict(comparison_population=comparison, **row) for row in results)
             contrasts.extend(dict(comparison_population=comparison, **row) for row in deltas)
             print(f"Checked {comparison} at {hours}h", flush=True)
@@ -83,6 +110,8 @@ def main():
     pd.DataFrame(outputs).to_csv(out / "matched_baseline_rolling_scores.csv", index=False)
     pd.DataFrame(contrasts).to_csv(out / "matched_baseline_rolling_contrasts.csv", index=False)
     pd.DataFrame(support).to_csv(out / "matched_baseline_rolling_support.csv", index=False)
+    pd.DataFrame(compare_baseline_lengths(shared_fits)).to_csv(
+        out / "matched_baseline_length_contrasts.csv", index=False)
 
 
 if __name__ == "__main__":

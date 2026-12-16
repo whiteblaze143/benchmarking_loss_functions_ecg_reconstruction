@@ -100,6 +100,24 @@ def splits(data, mode):
     return list(parent.StratifiedGroupKFold(n_splits=5).split(data, event, data.patient_id))
 
 
+def bootstrap_difference(data, strata, comparison, reference, metric_idx, delta):
+    """Resample paired fixed predictions, recomputing censoring weights per stratum."""
+    time, event = data.remaining_sec.to_numpy(), data.terminated.to_numpy()
+
+    def score(idx, _stratum):
+        _, target, weight = parent.corrected_ipcw_B_numpy(time[idx], event[idx], parent.HORIZON)
+        if len(np.unique(target[weight > 0])) < 2:
+            return np.nan
+        return (parent.fast_weighted_auroc_and_briers(target, weight, comparison[idx])[metric_idx]
+                - parent.fast_weighted_auroc_and_briers(target, weight, reference[idx])[metric_idx])
+
+    repetitions = 2200
+    point, lo, hi, _, valid = paired_macro_bootstrap(
+        strata, data.patient_id.to_numpy(), score, repetitions=repetitions)
+    np.testing.assert_allclose(delta, point, rtol=0, atol=1e-12)
+    return dict(lower=lo, upper=hi, valid_bootstrap=valid, invalid_bootstrap=repetitions - valid)
+
+
 def evaluate(data, mode, hours, rows, contrasts, *, arms=ARMS, pairs=PAIRS,
              bootstrap=True, calibration=False):
     external = mode == "LOCO"
@@ -153,18 +171,10 @@ def evaluate(data, mode, hours, rows, contrasts, *, arms=ARMS, pairs=PAIRS,
                             patients=data.patient_id.nunique(), reference=reference,
                             comparison=comparison, metric=metric, delta=delta)
             if bootstrap and hours in (24, 48, 72):
-                def score(idx, _stratum):
-                    _, target, weight = parent.corrected_ipcw_B_numpy(time[idx], event[idx], parent.HORIZON)
-                    if len(np.unique(target[weight > 0])) < 2:
-                        return np.nan
-                    return (parent.fast_weighted_auroc_and_briers(target, weight, predictions[comparison][idx])[metric_idx]
-                            - parent.fast_weighted_auroc_and_briers(target, weight, predictions[reference][idx])[metric_idx])
-
-                point, lo, hi, _, valid = paired_macro_bootstrap(
-                    strata, data.patient_id.to_numpy(), score, repetitions=2200)
-                np.testing.assert_allclose(delta, point, rtol=0, atol=1e-12)
-                contrast.update(lower=lo, upper=hi, valid_bootstrap=valid, invalid_bootstrap=2200 - valid)
+                contrast.update(bootstrap_difference(
+                    data, strata, predictions[comparison], predictions[reference], metric_idx, delta))
             contrasts.append(contrast)
+    return predictions, metrics
 
 
 def main():

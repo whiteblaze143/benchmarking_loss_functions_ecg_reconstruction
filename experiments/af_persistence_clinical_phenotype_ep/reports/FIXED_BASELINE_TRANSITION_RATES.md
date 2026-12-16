@@ -1,0 +1,16 @@
+# Fixed-baseline density and later rhythm transitions
+
+The analysis calculates burden and density during the first 24, 48, or 72 hours of a recording, requiring at least 95% known rhythm coverage. It then counts observed AF-to-non-AF and non-AF-to-AF transitions after the cutoff. The rate denominator is subsequent observed time in the originating state. A state already present at the cutoff contributes its observed post-cutoff time. Unknown rhythm and recording gaps contribute no state time or transition.
+
+Each cohort and transition direction uses a Poisson rate model with an exposure offset, baseline density and baseline burden. Standard errors are clustered by patient. The density coefficient is a rate ratio for a 0.1 increase in density at fixed burden. The models summarize repeated transitions over the observed follow-up and assume a constant rate conditional on the covariates.
+
+| Cohort | Baseline | Subsequent transition | Patients | Events | Density rate ratio (clustered 95% interval) |
+| --- | ---: | --- | ---: | ---: | --- |
+| IRIDIA | 24 h | AF to non-AF | 27 | 59 | 0.98 (0.82–1.17) |
+| IRIDIA | 24 h | non-AF to AF | 34 | 58 | 0.80 (0.67–0.95) |
+| Zenodo | 48 h | AF to non-AF | 17 | 488 | 0.90 (0.70–1.16) |
+| Zenodo | 48 h | non-AF to AF | 22 | 487 | 0.71 (0.59–0.84) |
+
+At 48 hours, the Zenodo entry-rate analysis used 22 patients and the termination-rate analysis used 17. Patients with no observed follow-up in a state cannot contribute exposure to that state's model. These denominators differ from the fixed-baseline prediction study, which additionally requires a subsequent known-onset AF episode lasting beyond the six-minute landmark.
+
+The estimates are exploratory, with few independent patients and potentially highly unequal episode counts. The intervals do not account for uncertainty in the baseline density measurement. Non-AF includes the source's non-AF categories, and Zenodo's annotation mapping remains provisional. Models of elapsed-state duration, patient frailty, observation processes and treatment remain to be investigated.

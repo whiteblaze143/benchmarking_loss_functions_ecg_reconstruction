@@ -1,0 +1,9 @@
+control_type,model,arm,metric,mean_val,sd_val,expected
+outcome_permutation_10rep,M03_RegDiscreteLogit,A6_Pers_Density,loco_macro_auroc,0.4860092803074251,0.020650749125929655,~0.50
+within_cohort_density_perm_10rep,M03_RegDiscreteLogit,A4_minus_A3,delta_loco_macro_auroc,-0.0017961402099348155,0.0015296773516794051,<=0.0
+prior_outcome_shuffle_10rep,M03_RegDiscreteLogit,A5_minus_A3,delta_loco_macro_auroc,-0.0023161865372508528,0.008991430774833524,<=0.0
+leaky_future_positive_control,M03_RegDiscreteLogit,A5_plus_future_rate,loco_macro_auroc,0.8895170511011465,0.0,>>0.72_confirms_sensitivity
+outcome_permutation_10rep,M17_LogisticHazard,A6_Pers_Density,loco_macro_auroc,0.4978809080158569,0.019622168806803807,~0.50
+within_cohort_density_perm_10rep,M17_LogisticHazard,A4_minus_A3,delta_loco_macro_auroc,-0.010036137572580017,0.006210686332623031,<=0.0
+prior_outcome_shuffle_10rep,M17_LogisticHazard,A5_minus_A3,delta_loco_macro_auroc,-0.029492662734549334,0.01583823483883793,<=0.0
+leaky_future_positive_control,M17_LogisticHazard,A5_plus_future_rate,loco_macro_auroc,0.846902532568304,0.0,>>0.72_confirms_sensitivity

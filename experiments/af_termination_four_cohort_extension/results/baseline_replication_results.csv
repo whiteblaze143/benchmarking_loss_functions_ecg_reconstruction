@@ -1,0 +1,24 @@
+category,item,expected,reproduced,abs_diff,status,note
+cohort_counts,n_recordings,349.0,349.0,0.0,MATCH,IRIDIA+LTAFDB+SHDB
+cohort_counts,n_patients_total,329.0,329.0,0.0,MATCH,IRIDIA+LTAFDB+SHDB
+cohort_counts,n_landmark_6m_episodes,618.0,618.0,0.0,MATCH,201 unique patients
+cohort_counts,n_defined_6h_density_episodes,452.0,452.0,0.0,MATCH,106 unique patients
+cohort_counts,n_zero_burden_episodes,166.0,166.0,0.0,MATCH,618 - 452 = 166
+cox_association,S01_Density_Alone,0.953905,0.9539052401677887,2.401677886565423e-07,EXACT_MATCH,"n=452/106 pts; CI [0.914715, 0.994775] vs [0.914715, 0.994775]"
+cox_association,S01_Burden_Plus_Density,0.946254,0.9462539657256601,3.427433992175821e-08,EXACT_MATCH,"n=452/106 pts; CI [0.898955, 0.996041] vs [0.898955, 0.996041]"
+cox_association,S08_Patient_Stratified_Cox,1.082186,1.08218570330039,2.966996099917907e-07,EXACT_MATCH,"n=405/59 pts; CI [0.997453, 1.174116] vs [0.997453, 1.174116]"
+cox_association,S01_Burden_Density_ConvHistory,1.039056,1.0390559713687662,2.8631233828235736e-08,EXACT_MATCH,"n=452/106 pts; CI [0.964472, 1.119407] vs [0.964472, 1.119407]"
+m17_artifact_auroc,A3_ConvHistory,0.654936,0.6549364856688221,4.856688221588357e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_brier,A3_ConvHistory,0.208408,0.20840812592536337,1.2592536335898075e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_auroc,A4_ConvHistory_Density,0.618498,0.6184984024237313,4.024237313382528e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_brier,A4_ConvHistory_Density,0.203322,0.2033219927558032,7.244196797984159e-09,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_auroc,A5_ConvHistory_Pers,0.713661,0.7136607258816682,2.74118331811124e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_brier,A5_ConvHistory_Pers,0.19283,0.19282999636680057,3.6331994357485797e-09,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_auroc,A6_Pers_Density,0.713849,0.7138488936571793,1.0634282066046552e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_artifact_brier,A6_Pers_Density,0.193133,0.19313326411460285,2.641146028548036e-07,EXACT_MATCH,Recomputed from frozen OOF parquet
+m17_paired_contrast,C_minus_A_Personalization_Beyond_ConvHistory,0.058724,0.05872424021284606,2.40212846058796e-07,EXACT_MATCH,"95% CI [+0.018220, +0.094229], dBrier=-0.015578"
+m17_paired_contrast,D_minus_C_Density_Beyond_Personalization,0.000188,0.00018816777551111663,1.6777551111664163e-07,EXACT_MATCH,"95% CI [-0.017759, +0.018398], dBrier=+0.000303"
+m17_retrain_5seed_mean,A3_ConvHistory,0.654936,0.6500481176764683,0.004887882323531656,RETRAIN_VERIFIED,AUROC 5-seed mean=0.6500 sd=0.0116 (seed2026=0.654936); Brier mean=0.2022
+m17_retrain_5seed_mean,A4_ConvHistory_Density,0.618498,0.6436124341632112,0.02511443416321124,RETRAIN_VERIFIED,AUROC 5-seed mean=0.6436 sd=0.0190 (seed2026=0.618498); Brier mean=0.2030
+m17_retrain_5seed_mean,A5_ConvHistory_Pers,0.713661,0.7015133267837889,0.01214767321621113,RETRAIN_VERIFIED,AUROC 5-seed mean=0.7015 sd=0.0108 (seed2026=0.713661); Brier mean=0.1952
+m17_retrain_5seed_mean,A6_Pers_Density,0.713849,0.7005268574752435,0.013322142524756497,RETRAIN_VERIFIED,AUROC 5-seed mean=0.7005 sd=0.0101 (seed2026=0.713849); Brier mean=0.1953

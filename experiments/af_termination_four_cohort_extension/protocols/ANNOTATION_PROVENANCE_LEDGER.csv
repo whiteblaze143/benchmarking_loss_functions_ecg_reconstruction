@@ -1,0 +1,10 @@
+item,status,source_evidence,impact_on_four_cohort_benchmark
+AF_annotation code 0 vs 1,empirically_verified_provisional,"60-beat dRR IQR/med AUROC=0.8795 (0.2865 vs 0.0200); 27/29 dual-rhythm subjects higher RMSSD in code 1; upright P-waves in code 0 vs fibrillatory baseline in code 1 on 500 Hz ECG strips",Primary analysis proceeds under provisional 0=nonAF 1=AF pending formal author confirmation
+AF_annotation NaN beat,verified,"Exactly 1 NaN beat across 39 files (207.2s interval, 70.95% NaN ECG samples inside beat)",Mapped strictly to unknown rhythm; never bridged
+QRSindex and rr alignment,verified,"len(AF_annotation)==len(rr)==len(QRSindex)-1 in 39/39 files; median |diff(QRS)/500 - rr| = 0.0000s",1-based 500 Hz sample indexing (qrs-1)/500s tiles [0 T_end] without gaps
+Joined NaN-ECG recording parts,verified,"Total 0.041h NaN-ECG gaps across 39 files",Any beat overlapping NaN-ECG mapped to unknown
+Long-RR contact loss / noise,mitigated_by_sensitivity,"104.70h total RR>10s across 39 files; 99.46% median valid coverage at 10s threshold",Primary max_rr_gap=10s with 5s and 30s sensitivities; unknown transitions censored
+Atrial flutter / atrial tachycardia taxonomy,unresolved,"Zenodo release notes specialist-refined AF annotations without explicit AFL separation",Stated explicitly as limitation; outcome defined as annotated AF-to-nonAF transition
+Finite noisy non-AF adjudication,unresolved,"Release warns ECG may contain noise/contact loss without R peaks; no standalone quality mask",Mitigated by RR-gap masking and 40-strip blinded visual adjudication sample
+Sampling-rate clock drift over 5-8 days,unresolved,"Zenodo documentation notes minor device sampling-rate variation; no dedicated ECG timestamp vector",Stated as provenance caveat; 500 Hz nominal used
+Patient cross-cohort collision,mitigated,"Zenodo 39 subjects vs IRIDIA/LTAFDB/SHDB geographically distinct (Lithuania vs Belgium/US/Japan)",All patient IDs prefixed by cohort (e.g. ZENODO:001)

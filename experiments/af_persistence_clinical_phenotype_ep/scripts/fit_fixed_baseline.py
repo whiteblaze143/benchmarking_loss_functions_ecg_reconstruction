@@ -43,7 +43,7 @@ def beta_binomial_prior(training):
     return np.exp(fit.x), "patient_balanced_training_record_mle"
 
 
-def baseline_episodes(intervals):
+def baseline_episodes(intervals, include_rolling=False):
     rows = []
     for (cohort, patient, record_id), raw in intervals.groupby(KEY, sort=True):
         record = baseline.collapse_adjacent_intervals(raw)
@@ -69,6 +69,15 @@ def baseline_episodes(intervals):
             terminated = history["resolved_termination"]
             resolved = terminated + history["resolved_nontermination"]
             for run in targets:
+                rolling = {}
+                if include_rolling:
+                    onset = run["onset_sec"]
+                    roll_af, _, roll_unknown, roll_spans, _ = baseline.clip_window_intervals(
+                        record, onset - duration, onset)
+                    if roll_unknown / duration <= 0.05 + 1e-9 and 0 < roll_af < duration:
+                        rolling = dict(rolling_burden=roll_af / duration,
+                                       rolling_density=baseline.exact_density(
+                                           baseline.merge_intervals(roll_spans), duration))
                 rows.append(dict(
                     baseline_hours=hours, cohort=cohort, patient_id=f"{cohort}:{patient}", record=record_id,
                     onset_sec=run["onset_sec"], remaining_sec=run["dur_sec"] - 360,
@@ -78,6 +87,7 @@ def baseline_episodes(intervals):
                     base_resolved=resolved, base_terminated=terminated,
                     base_empirical=terminated / resolved if resolved else np.nan,
                     f4_n_prior_resolved_60m=resolved, f4_n_prior_term_60m=terminated,
+                    **rolling,
                 ))
     return pd.DataFrame(rows)
 
@@ -90,7 +100,8 @@ def splits(data, mode):
     return list(parent.StratifiedGroupKFold(n_splits=5).split(data, event, data.patient_id))
 
 
-def evaluate(data, mode, hours, rows, contrasts):
+def evaluate(data, mode, hours, rows, contrasts, *, arms=ARMS, pairs=PAIRS,
+             bootstrap=True, calibration=False):
     external = mode == "LOCO"
     strata = data.cohort.to_numpy() if external else np.zeros(len(data), dtype=int)
     time, event = data.remaining_sec.to_numpy(), data.terminated.to_numpy()
@@ -101,7 +112,7 @@ def evaluate(data, mode, hours, rows, contrasts):
         if len(np.unique(target[weight > 0])) < 2:
             return
         evaluation[label] = idx, target, weight
-    predictions = {arm: np.full(len(data), np.nan) for arm in ARMS}
+    predictions = {arm: np.full(len(data), np.nan) for arm in arms}
     prior_modes = set()
     for train_idx, test_idx in splits(data, mode):
         train, test = data.iloc[train_idx].copy(), data.iloc[test_idx].copy()
@@ -110,9 +121,9 @@ def evaluate(data, mode, hours, rows, contrasts):
         prior_modes.add(prior_mode)
         for frame in (train, test):
             frame["base_eb"] = (alpha + frame.base_terminated) / (alpha + beta + frame.base_resolved)
-        for arm, features in ARMS.items():
+        for arm, features in arms.items():
             # An entirely missing history feature has no training-fold information.
-            columns = [name for name in features if train[name].notna().any()]
+            columns = [name for name in features if name == "eb_prior_prob_60m" or train[name].notna().any()]
             state = parent.fit_model_state("M03_RegDiscreteLogit", train, columns,
                                            seed=2026, device="cpu", horizon=parent.HORIZON)
             predictions[arm][test_idx], _ = parent.predict_model_state(state, test)
@@ -124,16 +135,24 @@ def evaluate(data, mode, hours, rows, contrasts):
                        for idx, target, weight in evaluation.values()]
         auc, brier = np.mean(fold_scores, axis=0)
         metrics[arm] = auc, brier
+        calibration_summary = {}
+        if calibration:
+            values = [parent.eval_cal(target, weight, probability[idx])
+                      for idx, target, weight in evaluation.values()]
+            for name in values[0]:
+                estimates = np.array([value[name] for value in values])
+                calibration_summary[name] = np.mean(estimates) if np.isfinite(estimates).all() else np.nan
         rows.append(dict(baseline_hours=hours, validation=mode, arm=arm, episodes=len(data),
                          patients=data.patient_id.nunique(), cohorts=data.cohort.nunique(),
-                         prior_modes="|".join(sorted(prior_modes)), auroc=auc, brier=brier))
-    for comparison, reference in PAIRS.items():
+                         prior_modes="|".join(sorted(prior_modes)), auroc=auc, brier=brier,
+                         **calibration_summary))
+    for comparison, reference in pairs.items():
         for metric_idx, metric in enumerate(("auroc", "brier")):
             delta = metrics[comparison][metric_idx] - metrics[reference][metric_idx]
             contrast = dict(baseline_hours=hours, validation=mode, episodes=len(data),
                             patients=data.patient_id.nunique(), reference=reference,
                             comparison=comparison, metric=metric, delta=delta)
-            if hours in (24, 48, 72):
+            if bootstrap and hours in (24, 48, 72):
                 def score(idx, _stratum):
                     _, target, weight = parent.corrected_ipcw_B_numpy(time[idx], event[idx], parent.HORIZON)
                     if len(np.unique(target[weight > 0])) < 2:

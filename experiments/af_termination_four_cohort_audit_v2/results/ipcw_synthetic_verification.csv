@@ -1,0 +1,11 @@
+test_case,n,max_abs_diff_A_vs_B,max_abs_diff_B_vs_legacy,sum_w_corrected,sum_w_legacy,auroc_corrected,brier_std_corrected,brier_norm_corrected,passed
+01_no_censoring,4,0.0,1.0,4.0,6.0,1.0,0.065,0.065,True
+02_censoring_before_horizon,4,2.220446049250313e-16,1.5000000000000002,4.0,7.0,1.0,0.0775,0.0775,True
+03_censoring_after_horizon,4,0.0,2.0,4.0,10.0,1.0,0.045,0.045,True
+04_censoring_at_horizon,4,2.220446049250313e-16,2.0,5.0,10.0,1.0,0.06875,0.05500000000000001,True
+05_termination_at_horizon,4,0.0,0.5,4.0,5.5,1.0,0.0575,0.0575,True
+06_simultaneous_event_and_cens_ties,4,2.220446049250313e-16,1.3333333333333328,3.666666666666666,6.666666666666665,1.0,0.05333333333333333,0.05818181818181819,True
+07_all_positive,4,0.0,0.0,4.0,4.0,,0.07500000000000001,0.07500000000000001,True
+08_extreme_censoring_floor,20,1.4210854715202004e-14,1.4210854715202004e-14,19.999999999999982,19.999999999999996,,,,True
+09_repeated_preds_ties,4,0.0,19.0,4.0,42.0,0.5,0.25,0.25,True
+10_post_horizon_censoring_invariance_2h_vs_3h,5,0.0,2.666666666666667,4.999999999999999,13.0,,,,True

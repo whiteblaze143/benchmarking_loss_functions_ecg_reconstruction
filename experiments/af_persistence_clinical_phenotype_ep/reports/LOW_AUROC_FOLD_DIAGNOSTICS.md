@@ -28,3 +28,11 @@ For each eligible pair of patients, both were held out and a model was fit on th
 | M17, comparison-weighted | 0.380 | 0.575 |
 
 All four analyses used 155 eligible patient pairs, representing 2,407 cross-patient case–control episode comparisons from 21 patients. The six-hour model remained below 0.5 under both patient-pair aggregations. Pair estimates share patients and training samples, so the comparison count is not the number of independent observations. These estimates have no confidence interval and do not determine the cause of poor discrimination.
+
+## Regularization and patient influence
+
+The M03 model was refit using inverse-regularization strengths C of 0.01, 0.1, 1, 10 and 100. Smaller C means stronger regularization. Using the original 135 episodes and folds, the six-hour model's pooled AUROC ranged from 0.274 to 0.295. The original C = 10 fit reproduced the frozen score.
+
+Removing the patient with the most episodes left 97 episodes from 20 patients and raised the six-hour pooled AUROC from 0.274 to 0.355. Removing the top two left 79 episodes and gave 0.395. Removing the top three left 64 episodes and gave 0.315. These fits retained the original patient-to-fold assignments for the remaining patients. The first exclusion emptied a test fold, so the resulting estimates use four folds.
+
+These are descriptive sensitivity analyses on different populations. They indicate sensitivity to the most prolific patients without identifying a single cause of the low AUROC. The full table includes the 48-hour model, Brier scores, patient-balanced AUROC, fold scores and training event counts.

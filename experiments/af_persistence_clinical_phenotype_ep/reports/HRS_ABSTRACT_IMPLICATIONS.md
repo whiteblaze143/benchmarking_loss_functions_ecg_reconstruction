@@ -4,15 +4,17 @@ The existing `experiments/entrench_af/reports/HRS_2027_Abstract.md` addresses da
 
 ## Working candidate: prior episode outcomes and subsequent AF termination
 
+**Title:** Prior Episode Outcomes and Prediction of Atrial Fibrillation Termination
+
 **Background:** Previous AF episodes may contain information about whether a subsequent episode will terminate. Patients with more observed monitoring time also have more opportunities to accumulate prior episodes.
 
 **Objective:** To test whether prior termination outcomes add predictive information beyond the amount of observed episode history.
 
-**Methods:** We studied 734 AF episodes from 217 patients in four cohorts. At a six-minute episode landmark, models predicted termination within the next 60 minutes. A history-depth model included observed recording duration and counts of prior eligible episodes and resolved outcomes. We compared it with a model that also included the number of prior terminations and a smoothed prior termination probability. The smoothing prior was estimated in training data. We evaluated two prediction models by holding out each cohort in turn. AUROC was averaged across cohorts; paired patient-bootstrap intervals used fixed held-out predictions; a sensitivity refit both models for each resample for the first model.
+**Methods:** We studied 734 AF episodes from 217 patients in four cohorts. At a six-minute episode landmark, models predicted termination within the next 60 minutes. A history-depth model included observed recording duration and counts of prior eligible episodes and resolved outcomes. We compared it with a model that also included the number of prior terminations and a smoothed prior termination probability. The smoothing prior was estimated in training data. We evaluated regularized discrete-time logistic regression and a neural logistic-hazard model by holding out each cohort in turn. AUROC was averaged across cohorts. Paired patient-bootstrap intervals used fixed held-out predictions; a sensitivity refit both feature variants of the logistic-regression model in each resample.
 
-**Results:** For the first model, adding prior termination outcomes increased cohort-averaged AUROC from 0.706 to 0.734, a difference of 0.029 (95% fixed-prediction interval 0.002 to 0.050; patient-refit interval −0.009 to 0.079). For the second model, AUROC increased from 0.711 to 0.723, a difference of 0.012 (fixed-prediction interval −0.016 to 0.043). A depth-matched shuffle of prior outcome counts produced smaller median increments, but did not preserve every patient's chronological history.
+**Results:** For logistic regression, adding prior termination outcomes increased cohort-averaged AUROC from 0.706 to 0.734, a difference of 0.029 (95% fixed-prediction interval 0.002 to 0.050; patient-refit interval −0.009 to 0.079). For the neural model, AUROC increased from 0.711 to 0.723, a difference of 0.012 (fixed-prediction interval −0.016 to 0.043). A depth-matched shuffle of prior outcome counts produced smaller median increments, but did not preserve every patient's chronological history.
 
-**Conclusion:** Prior termination outcomes gave a small cohort-held-out AUROC increase, but the patient-refit interval for the first model included zero. The findings require independently verified annotations and further validation; they do not establish causation.
+**Conclusion:** Prior termination outcomes gave a small cohort-held-out AUROC increase, but the patient-refit interval for logistic regression included zero. The findings require independently verified annotations and further validation; they do not establish causation.
 
 ## Evidence and decision points
 

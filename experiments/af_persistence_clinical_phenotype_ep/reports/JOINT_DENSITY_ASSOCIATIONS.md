@@ -1,0 +1,7 @@
+# Joint short- and long-window density associations
+
+The replay fits cohort-stratified Cox models that include six-hour density and burden together with longer-window density and burden. Episodes must have at least 95% known rhythm in both windows and defined density. Unknown rhythm is handled as non-AF in the density measure; each burden uses the full elapsed window. The endpoint is annotated AF-to-non-AF transition after the six-minute landmark, and coefficients describe a 0.1 increase in density conditional on the other model terms.
+
+All eight density hazard ratios reproduce the frozen source to 1e-10. An independent patient-cluster sandwich calculation reproduced the reported marginal normal intervals. The 48-hour comparison includes 135 episodes from 21 patients: the adjusted six-hour hazard ratio is 0.961 (diagnostic 95% interval 0.798–1.157), and the 48-hour hazard ratio is 0.886 (0.815–0.963). The joint model estimates both coefficients on the same episodes. It does not itself test whether the coefficients differ, and the marginal intervals are not evidence for such a difference.
+
+The 12-, 24-, 48-, and 72-hour analyses use different matched samples, from 95 to 15 patients. These normal-reference intervals can be unreliable with few patients; patient-refit uncertainty for joint coefficients and a direct paired difference are outstanding. The source annotations and Zenodo rhythm-code interpretation remain subject to the existing provenance limitations. Aggregate estimates are in `results/joint_density_clustered.csv`.

@@ -18,3 +18,7 @@ An independent quadrature test reproduced the closed-form likelihood on a multie
 The sample included 734 episodes from 217 patients. The observed Kaplan–Meier probability of termination within the next hour was 59.4%. The shared frailty fit reached the zero-variance boundary, yielding the same 62.7% fitted probability as the independent Weibull. The independent exponential, lognormal, log-logistic and piecewise exponential fits estimated 31.9%, 63.3%, 64.0%, and 61.2%, respectively. These are descriptive in-sample probabilities. The shape estimate of 0.200 summarizes the selected episode sample under the fitted Weibull assumptions.
 
 The comparison does not identify a biological mechanism or rule out patient heterogeneity. The fitted survival models and nominal AIC values are reported across landmarks and cohorts. Patient-clustered parameter uncertainty, a flexible spline comparator, external calibration, and a clinical fit that models the observation and episode-count processes jointly remain pending.
+
+## Observed landmark uncertainty
+
+The observed Kaplan–Meier termination estimates were independently reproduced and patient-cluster bootstrap intervals were calculated using 2,200 draws per landmark. The aggregate estimates and intervals are in `results/landmark_km_patient_bootstrap.csv`. These intervals apply to observed estimates, not the fitted frailty model; landmark populations differ.

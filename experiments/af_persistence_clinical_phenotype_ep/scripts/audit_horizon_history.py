@@ -36,11 +36,19 @@ def main():
               for key, group in source.groupby(['cohort', 'patient', 'record'], sort=True)}
     data = pd.read_parquet(parent.MULTI_LOCAL/'multiday_multiscale_manifest.parquet')
     data = data[data.is_strict_6h_manifest].copy()
-    rows = []
+    rows, parity = [], []
     for horizon in HORIZONS:
         counts = np.array([prior_outcomes(groups[(r.cohort, r.raw_patient, r.record)], r.onset_sec, horizon)
                            for r in data.itertuples()])
         data['prior_term'], data['prior_persist'] = counts[:, 0], counts[:, 1]
+        if horizon == 3600:
+            for cohort, sample in [('ALL', data), *data.groupby('cohort')]:
+                for reconstructed, frozen in [('prior_term', 'f4_n_prior_term_60m'),
+                                               ('prior_persist', 'f4_n_prior_nonterm_60m')]:
+                    difference = sample[reconstructed] - sample[frozen]
+                    parity.append(dict(cohort=cohort, field=reconstructed, episodes=len(sample),
+                                       equal=int(difference.eq(0).sum()), increased=int(difference.gt(0).sum()),
+                                       decreased=int(difference.lt(0).sum()), total_difference=int(difference.sum())))
         for cohort, sample in [('ALL', data), *data.groupby('cohort')]:
             resolved = sample.prior_term + sample.prior_persist
             rows.append(dict(cohort=cohort, horizon_sec=horizon, episodes=len(sample),
@@ -49,6 +57,7 @@ def main():
                              resolved_termination_total=int(sample.prior_term.sum()),
                              resolved_persistence_total=int(sample.prior_persist.sum())))
     pd.DataFrame(rows).to_csv(ROOT/'results/prior_outcome_horizon_support.csv', index=False)
+    pd.DataFrame(parity).to_csv(ROOT/'results/prior_horizon_60m_manifest_parity.csv', index=False)
 
 
 if __name__ == '__main__':

@@ -28,8 +28,11 @@ def main():
     refit = pd.read_csv(ROOT / "results/history_depth_refit_bootstrap.csv").iloc[0]
     axes[0].plot([refit.lower, refit.upper], [3.18, 3.18], color="#b87440", linewidth=1.3)
     axes[0].plot(refit.difference, 3.18, "o", color="#b87440", markersize=4)
+    refit_m17 = pd.read_csv(ROOT / "results/history_depth_refit_bootstrap_m17.csv").iloc[0]
+    axes[0].plot([refit_m17.lower, refit_m17.upper], [2.18, 2.18], color="#b87440", linewidth=1.3)
+    axes[0].plot(refit_m17.difference, 2.18, "s", color="#b87440", markersize=4)
     axes[0].plot([], [], "o-", color="#225c80", label="Fixed predictions")
-    axes[0].plot([], [], "o-", color="#b87440", label="Patient refit (M03 AUROC)")
+    axes[0].plot([], [], "o-", color="#b87440", label="Patient refit (AUROC)")
     figure.legend(*axes[0].get_legend_handles_labels(), loc="outside upper center", ncol=2,
                   frameon=False, fontsize=8)
     axes[0].set_yticks([3, 2, 1, 0], [row[2] for row in rows])

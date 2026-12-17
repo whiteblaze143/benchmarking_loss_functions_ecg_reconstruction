@@ -157,13 +157,18 @@ def medication_groups(data, analysis, window, cohort):
         descriptors = group.groupby("patient_id")[CORE + ["conventional_count", "conventional_duration",
                                                             "resolved_rate"]].mean()
         result = fit_density(group, CORE, 0.05)
+        fields = {"mean_patient_density": ("density_10", 10), "mean_patient_burden": ("burden_10", 10),
+                  "mean_patient_log_episode_count": ("conventional_count", 1),
+                  "mean_patient_log_duration": ("conventional_duration", 1),
+                  "mean_patient_smoothed_prior_outcome_rate": ("resolved_rate", 1)}
+        summaries = {}
+        for output, (source, divisor) in fields.items():
+            count = int(descriptors[source].notna().sum())
+            summaries[output + "_patients"] = count
+            summaries[output] = descriptors[source].mean() / divisor if count >= 5 else np.nan
         yield dict(analysis=analysis, window_hours=window, cohort=cohort, subgroup=name,
                    episodes=len(group), patients=len(descriptors), terminations=int(group["E"].sum()),
-                   mean_patient_density=descriptors.density_10.mean() / 10,
-                   mean_patient_burden=descriptors.burden_10.mean() / 10,
-                   mean_patient_log_episode_count=descriptors.conventional_count.mean(),
-                   mean_patient_log_duration=descriptors.conventional_duration.mean(),
-                   mean_patient_smoothed_prior_outcome_rate=descriptors.resolved_rate.mean(), **result)
+                   **summaries, **result)
 
 
 def main():
@@ -182,8 +187,6 @@ def main():
     out = Path(__file__).resolve().parents[1] / "results"
     pd.DataFrame(rows).to_csv(out / "clinical_adjustment_cox.csv", index=False)
     medication = pd.DataFrame(groups)
-    descriptive = [c for c in medication if c.startswith("mean_patient_")]
-    medication.loc[medication.patients < 5, descriptive] = np.nan
     medication.to_csv(out / "medication_sensitivity_cox.csv", index=False)
 
 

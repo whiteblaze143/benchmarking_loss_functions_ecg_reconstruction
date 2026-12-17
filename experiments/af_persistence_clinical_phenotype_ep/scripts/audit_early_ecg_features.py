@@ -135,8 +135,16 @@ def summarize(rows):
         median_template_difference_hz=("template_difference_hz", "median"),
         median_cross_channel_difference_hz=("cross_channel_difference_hz", "median"),
     )
-    columns = [c for c in summary if c.startswith("median_")]
-    summary.loc[summary.patients < 5, columns] = np.nan
+    metrics = {"median_qrs_agreement": "qrs_agreement", "median_qrs_timing_sec": "qrs_timing_median_sec",
+               "median_ventricular_rate_bpm": "ventricular_rate_bpm",
+               "median_template_difference_hz": "template_difference_hz",
+               "median_cross_channel_difference_hz": "cross_channel_difference_hz"}
+    for output, source in metrics.items():
+        count = (rows.dropna(subset=[source]).groupby(keys).patient_id.nunique()
+                 .rename(output + "_patients").reset_index())
+        summary = summary.merge(count, on=keys, how="left", validate="one_to_one")
+        summary[output + "_patients"] = summary[output + "_patients"].fillna(0).astype(int)
+        summary.loc[summary[output + "_patients"] < 5, output] = np.nan
     return summary
 
 

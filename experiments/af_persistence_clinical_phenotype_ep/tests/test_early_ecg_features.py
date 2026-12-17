@@ -59,3 +59,21 @@ def test_trajectory_requires_early_and_late_windows():
     assert trajectories(rows).afr_slope_fpm_per_min.iloc[0] == pytest.approx(6)
     rows.loc[3, "status"] = "qrs_disagreement"
     assert not trajectories(rows).trajectory_slope_available.iloc[0]
+
+
+def test_summary_suppresses_metric_with_fewer_than_five_contributors():
+    import pandas as pd
+    from audit_early_ecg_features import summarize
+    rows = pd.DataFrame({
+        'cohort': ['X'] * 6, 'start_sec': [0] * 6, 'end_sec': [60] * 6,
+        'status': ['automatic_candidate'] * 6, 'patient_id': list('abcdef'),
+        'termination_60min': [False] * 6, 'qrs_agreement': [1.] * 6,
+        'qrs_timing_median_sec': [.01] * 6, 'ventricular_rate_bpm': [80.] * 6,
+        'template_difference_hz': [.1, .1, .1, .1, None, None],
+        'cross_channel_difference_hz': [None] * 6,
+    })
+    result = summarize(rows).iloc[0]
+    assert result.patients == 6
+    assert result.median_template_difference_hz_patients == 4
+    assert pd.isna(result.median_template_difference_hz)
+    assert result.median_qrs_agreement == 1.

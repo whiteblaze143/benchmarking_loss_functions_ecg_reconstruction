@@ -18,3 +18,9 @@ The outcome composition differs between passing and nonpassing episodes. LTAFDB 
 The CSV reports clinical values with their available-patient denominators. Clinical fields are structurally unavailable in LTAFDB and medication fields in IRIDIA. Rhythm-control status uses the conservative listing definition. A missing or incomplete source listing without a documented drug remains unknown. Beta-blocker counts indicate documented listings and do not establish that other patients were untreated.
 
 Only first-minute availability is assessed here. Quality thresholds remain provisional, and blinded ECG review and selection-adjusted prediction analyses remain pending.
+
+## Patient-cluster uncertainty in outcome composition
+
+Among episodes with a known 60-minute outcome, the observed termination fraction in passing minus nonpassing windows was −0.090 in IRIDIA (95% patient-bootstrap interval −0.230 to +0.060), −0.307 in LTAFDB (−0.624 to −0.057), −0.007 in SHDB (−0.437 to +0.216), and +0.153 in Zenodo (−0.006 to +0.367). Complete patient clusters were resampled within each cohort, preserving episodes in both quality groups. At least 2,195 of 2,200 draws were valid for every cohort. The aggregate output is `results/ecg_selection_outcome_contrast.csv`.
+
+This is an episode-weighted, complete-known-outcome comparison, not a censoring-adjusted or covariate-adjusted estimate. Patients can contribute to both groups. It does not determine why quality checks fail, establish a causal quality effect, or validate the candidates. In particular, differences in cohort annotation, episode and patient composition, and provisional thresholds may affect the estimates.

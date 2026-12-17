@@ -1,6 +1,6 @@
 # Heart Rhythm abstract implications
 
-The existing `experiments/entrench_af/reports/HRS_2027_Abstract.md` addresses daily aggregation of AF duration. The present multiday clinical phenotype and electrophysiology study asks a different question and should not silently replace that abstract. The draft below is a working candidate for the current study, not a submission-ready abstract. Conference-specific format and limits, author approval, annotation provenance, and final analysis selection remain to be checked.
+The existing `experiments/entrench_af/reports/HRS_2027_Abstract.md` addresses daily aggregation of AF duration. The present multiday clinical phenotype and electrophysiology study asks a different question and should not silently replace that abstract. The draft below is a working candidate for the current study, not a submission-ready abstract. Author approval, annotation provenance, final analysis selection, and portal validation remain outstanding. See the submission guidance below.
 
 ## Working candidate: prior episode outcomes and subsequent AF termination
 
@@ -20,4 +20,12 @@ The existing `experiments/entrench_af/reports/HRS_2027_Abstract.md` addresses da
 - The four-cohort analysis uses a provisional interpretation of the Zenodo rhythm codes. Author clarification and blinded annotation review remain outstanding; see `ZENODO_ANNOTATION_REVIEW.md`.
 - The shuffle is a descriptive control, not a calibrated permutation test; it can disrupt within-patient chronology. Avoid calling the result an independent causal effect of prior outcomes.
 - Candidate ECG rates have not been independently validated, and the quality-selected samples are small. Do not add an electrophysiology prediction claim to this draft.
-- The history-depth plot is a candidate supporting figure; the final figure and its population must match the final abstract. Formal HRS submission requirements have not been verified.
+- The history-depth plot is a candidate supporting figure; the final figure and its population must match the final abstract. Its eligibility under the AI-assisted figure policy requires author and HRS review.
+
+## Published HRS 2027 requirements checked December 17, 2026
+
+The [current HRS presentation page](https://heartrhythm.com/present) announces that the general abstract deadline has been extended to Sunday, December 20 at 11:59 p.m. Eastern. The older [submission guidelines](https://heartrhythm.com/sites/default/files/2026-11/HRS2027%20Abstract%20Submission%20Guidelines%20and%20Checklist.pdf) still list December 16; the current extension supersedes that earlier date. Verify the portal before submission.
+
+The guidelines set a 2,500-character limit including spaces, excluding the title. One figure and one table are permitted; each image costs up to 560 characters as determined by the portal, and captions also count. Figures must be presized PNG or JPG, RGB for color, at 72–300 dpi. The present working body is approximately 1,683 characters including section labels and spaces, before any portal-specific formatting or figure/caption deductions. The portal is authoritative for the final count.
+
+The guidelines require disclosure when generative AI or AI-assisted technologies were used in writing, and state that such technologies should be used only to improve readability and language. They prohibit AI-generated or AI-assisted creation or alteration of figures except when AI use is part of the research design or methods and is described. This project used AI assistance in analysis, writing, and figure code. The authors must review the full policy with HRS and determine whether the draft and any figure are eligible and what disclosure is required; no compliance attestation has been made. All coauthors must approve the submission.

@@ -39,6 +39,7 @@ def main():
         median_early_late_afr_change=("early_late_afr_change", "median"),
         median_afr_slope_fpm_per_min=("afr_slope_fpm_per_min", "median"),
     )
+    summary.loc[summary.patients < 5, ["median_early_late_afr_change", "median_afr_slope_fpm_per_min"]] = np.nan
     output = Path(__file__).resolve().parents[1] / "results"
     summary.to_csv(output / "early_ecg_trajectory_support.csv", index=False)
 

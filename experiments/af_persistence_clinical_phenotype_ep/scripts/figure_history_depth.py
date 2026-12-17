@@ -25,6 +25,13 @@ def main():
                         capsize=3, markersize=4, linewidth=1.1)
         ax.set_xlabel(xlabel)
         ax.tick_params(axis="both", labelsize=8)
+    refit = pd.read_csv(ROOT / "results/history_depth_refit_bootstrap.csv").iloc[0]
+    axes[0].plot([refit.lower, refit.upper], [3.18, 3.18], color="#b87440", linewidth=1.3)
+    axes[0].plot(refit.difference, 3.18, "o", color="#b87440", markersize=4)
+    axes[0].plot([], [], "o-", color="#225c80", label="Fixed predictions")
+    axes[0].plot([], [], "o-", color="#b87440", label="Patient refit (M03 AUROC)")
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="outside upper center", ncol=2,
+                  frameon=False, fontsize=8)
     axes[0].set_yticks([3, 2, 1, 0], [row[2] for row in rows])
     figure.savefig(ROOT / "figures/history_depth_contrast.pdf")
     figure.savefig(ROOT / "figures/history_depth_contrast.png", dpi=300)

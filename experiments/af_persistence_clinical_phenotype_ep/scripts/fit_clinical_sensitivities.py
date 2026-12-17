@@ -181,7 +181,10 @@ def main():
         print(f"Verified {analysis} {window}h clinical sensitivity", flush=True)
     out = Path(__file__).resolve().parents[1] / "results"
     pd.DataFrame(rows).to_csv(out / "clinical_adjustment_cox.csv", index=False)
-    pd.DataFrame(groups).to_csv(out / "medication_sensitivity_cox.csv", index=False)
+    medication = pd.DataFrame(groups)
+    descriptive = [c for c in medication if c.startswith("mean_patient_")]
+    medication.loc[medication.patients < 5, descriptive] = np.nan
+    medication.to_csv(out / "medication_sensitivity_cox.csv", index=False)
 
 
 if __name__ == "__main__":

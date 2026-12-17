@@ -126,7 +126,7 @@ def analyze_window(item, start, signal, reference):
 
 def summarize(rows):
     keys = ["cohort", "start_sec", "end_sec", "status"]
-    return rows.groupby(keys, as_index=False).agg(
+    summary = rows.groupby(keys, as_index=False).agg(
         episodes=("patient_id", "size"), patients=("patient_id", "nunique"),
         terminations_60min=("termination_60min", "sum"),
         median_qrs_agreement=("qrs_agreement", "median"),
@@ -135,6 +135,9 @@ def summarize(rows):
         median_template_difference_hz=("template_difference_hz", "median"),
         median_cross_channel_difference_hz=("cross_channel_difference_hz", "median"),
     )
+    columns = [c for c in summary if c.startswith("median_")]
+    summary.loc[summary.patients < 5, columns] = np.nan
+    return summary
 
 
 def main():

@@ -1,6 +1,7 @@
 """Clinical source coverage, verified keys, and monitoring-relative provenance."""
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
 
@@ -56,7 +57,8 @@ def summarize(data, stage, cohort, window=None):
     bmi = grouped.bmi.mean()
     return dict(cohort=cohort, stage=stage, baseline_hours=window, recordings=len(data),
                 patients=data.patient_id.nunique(), age_available=int(age.notna().sum()),
-                mean_age=age.mean(), bmi_available=int(bmi.notna().sum()), median_bmi=bmi.median(),
+                mean_age=age.mean() if age.notna().sum() >= 5 else np.nan, bmi_available=int(bmi.notna().sum()),
+                median_bmi=bmi.median() if bmi.notna().sum() >= 5 else np.nan,
                 sex_available=int(grouped.sex.count().gt(0).sum()),
                 female_patients=int(grouped.sex.apply(lambda series: series.eq("female").any()).sum()),
                 hf_available=int(grouped.hf.count().gt(0).sum()),

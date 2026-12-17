@@ -1,0 +1,5 @@
+# Small-group descriptive output review
+
+A scan of current study CSVs identified subgroup-level continuous descriptive summaries with fewer than five contributing patients. The current ECG trajectory and candidate-support tables suppress medians for subgroups with fewer than five patients. The clinical eligibility cascade suppresses mean age and median BMI where fewer than five patients have that field. Medication sensitivity tables suppress patient-averaged descriptive features for subgroups with fewer than five patients. Counts and exploratory model coefficients are retained.
+
+This is a targeted reduction of direct small-group summaries, not a complete disclosure assessment. In particular, subgroup size can exceed the number of nonmissing values contributing to an ECG metric, and overlapping tables, counts, model estimates and prior Git revisions may still reveal information. Previously pushed Git history retains the earlier values; a separate repository-history and release review is required. Source data and patient-linked ECG candidates remain outside the study output directory.

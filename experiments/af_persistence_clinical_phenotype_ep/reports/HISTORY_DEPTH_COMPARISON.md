@@ -13,7 +13,7 @@ Prior eligible episodes are counted using only time observed by the current epis
 
 A lower Brier score indicates better accuracy. Held-out cohort performance uses an equal-cohort average. Internal validation pools episodes. Each paired interval uses 2,200 patient bootstrap draws and fixed held-out predictions. The conventional held-out cohort AUROCs reproduce the frozen parent values.
 
-The analysis compares models using observed historical outcomes and does not establish a causal contribution of prior termination behavior. Model-refitting uncertainty, a chronological patient-level negative control, and clinical, medication and ECG extensions remain pending. The history counts use the expanded source reconstruction, whose differences from the locked history have been documented separately.
+The analysis compares models using observed historical outcomes and does not establish a causal contribution of prior termination behavior. A chronological patient-level negative control and clinical, medication and ECG extensions remain pending. A model-refitting sensitivity for M03 is reported below. The history counts use the expanded source reconstruction, whose differences from the locked history have been documented separately.
 
 ## Depth-matched negative control
 
@@ -22,3 +22,7 @@ The control shuffled prior termination counts among episodes with the same cohor
 For held-out cohorts, the observed M03 AUROC increment was +0.029. The shuffled increments ranged from −0.021 to −0.001, with a median of −0.008. For M17, the observed increment was +0.012 and the shuffled increments ranged from −0.024 to −0.005, with a median of −0.017. Internal-validation results are in the accompanying CSV.
 
 The control breaks the relationship between an episode's prior outcome count and its own history while retaining measured history depth. Shuffling individual episode counts can create sequences that would not occur in a patient's chronological history. These are descriptive negative-control comparisons, not causal estimates or a calibrated permutation test.
+
+## Patient bootstrap with model refitting
+
+For M03, patients were resampled within each cohort and both T3 and T4 models were refit for each held-out cohort in every draw. The cohort-averaged AUROC increment reproduced the original +0.0287. The 95% interval was −0.0087 to +0.0791 across 399 valid draws. This is wider than the fixed-prediction interval and includes zero. The interval has Monte Carlo uncertainty from 399 draws and applies only to M03; M17 refitting remains outstanding. It does not resolve annotation uncertainty or establish causation.

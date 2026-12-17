@@ -6,6 +6,8 @@
 
 Zenodo record [23921320](https://zenodo.org/records/23921320) is pinned. The December 11 full rehash reported `expected=41 checked=41 rehash=True failures=0`: 39 exact ECG files, `subject_info.xlsx`, and `LICENSE.txt` matched release sizes and MD5 checksums. SHA-256 was also calculated from file bytes. Fresh official metadata and per-file hashes are in `/data/mithunmanivannan/datasets/zenodo_23921320/provenance/`; no raw files or patient-level metadata are included in this repository.
 
+On December 17, the investigator-supplied plain-text clinical-characteristics and medication table was read at the investigator's request to retain it for later study work. Its row-level values were not analyzed for this source-provenance task. The raw workbook, ECG MAT files, and reference annotation arrays were not opened during this audit. This is exposure to clinical metadata and must be reflected in any statement about blinding; it does not authorize outcome analysis. The event is recorded in [ACQUISITION_DEVIATION_LOG.md](ACQUISITION_DEVIATION_LOG.md).
+
 The license file is CC BY-NC-SA 4.0: noncommercial use, attribution when sharing, and share-alike conditions on adapted material. It does not itself grant privacy or institutional ethics clearance. The source reports research ethics approval and participant consent; the investigator must determine local institutional requirements and applicability to this study.
 
 ## Structure and source limitations

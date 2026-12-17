@@ -13,3 +13,13 @@ Unknown provenance,partially verified,01_build_intervals.py and synthetic tests,
 Historical isolation,partially verified,Explicit historical prefix test with arbitrary future timestamp changes,Complete waveform and flag mutation through actual verified adapter
 Resource qualification,partially verified,RESOURCE_BENCHMARKS.csv and RESOURCE_INTERVAL_BENCHMARKS.csv,Assess viable memory at required fragmentation without inspecting outcomes
 Clinical feasibility,unresolved,Stage B remains prohibited,Investigator review after Stage A
+AF annotation presence and review,documented,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Exact annotation values and clinical meanings are not published
+AF versus flutter,unresolved,SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain the dataset authors' rhythm-label definitions
+QRS index origin and units,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain index base, units, and sample-time origin
+Between-beat interval orientation,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain label-to-interval and transition-timing convention
+Recording-edge coverage,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain annotation support before first and after last detected QRS
+Long-RR validity,unresolved,SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain rule or validity flag for extended interbeat gaps
+Noise and contact-loss handling,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain annotation validity and source quality-mask semantics
+NaN gap interpretation,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Confirm whether all NaN intervals denote joined recording gaps
+Effective sampling frequency,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain per-record rate or clock-drift correction
+v6 subject identifier provenance,documented,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Use v6 identifiers only; do not join prior versions

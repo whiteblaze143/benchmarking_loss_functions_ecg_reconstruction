@@ -10,13 +10,13 @@ The license file is CC BY-NC-SA 4.0: noncommercial use, attribution when sharing
 
 ## Structure and source limitations
 
-All 39 files were inventoried as MATLAB v7.3/HDF5. The field registry describes the observed structure and limits of inference. The individual inventory is local only at `/data/mithunmanivannan/datasets/zenodo_23921320/provenance/SOURCE_STRUCTURE_INVENTORY.csv`. Metadata establish nominal 500 Hz, NaN-filled gaps between joined ECG recordings, and possible ECG noise or electrode-contact loss. Array dimensions and observed values do **not** establish code meaning, index origin, interval orientation, rhythm validity in long gaps, or how flutter is handled. See `ANNOTATION_CODEBOOK.md`, `SOURCE_ANNOTATION_DECISION_LEDGER.csv`, and the unsent `SOURCE_AUTHOR_QUESTIONS.md`.
+All 39 files were inventoried as MATLAB v7.3/HDF5. The field registry describes the observed structure and limits of inference. The individual inventory is local only at `/data/mithunmanivannan/datasets/zenodo_23921320/provenance/SOURCE_STRUCTURE_INVENTORY.csv`. Public metadata establish nominal 500 Hz, NaN-filled gaps between joined ECG recordings, and possible ECG noise or electrode-contact loss. The reviewed public documentation does not establish code meaning, index origin, interval orientation, rhythm validity in long gaps, or how flutter is handled. The [source annotation requirements](SOURCE_ANNOTATION_REQUIREMENTS.md) itemize each question without inspecting ECG arrays, workbook contents, or reference annotations.
 
 `scripts/08_zenodo_v6_adapter.py` refuses real-record conversion. Its synthetic fixture converter tests an explicitly artificial code mapping and cannot establish the actual clinical mapping. Therefore Task 4 (a qualified source-specific adapter) and the source-provenance release gate are unresolved.
 
 ## Synthetic work and remaining risks
 
-The latest full local test run reported 65 passing tests. Tests include independent HC3 and bounded-coefficient checks, artificial HDF5 arrays, missing-waveform and quality exclusions, exact edge lengths, out-of-record time, unsigned-index ordering, and a fixed-prefix future-timestamp mutation. A synthetic fixed-prefix fixture now tests future waveform, quality, QRS-index and annotation mutation. Full mutation testing through a verified clinical source adapter remains unavailable. Existing legacy interval functions are synthetic utilities, not a qualified clinical source pipeline.
+The test suite was rerun on December 17, 2026 with `/home/mithunmanivannan/.venv/bin/python -m pytest -q`: 65 passed. Tests include independent HC3 and bounded-coefficient checks, an independent density grid oracle and analytic cases, artificial HDF5 arrays, missing-waveform and quality exclusions, exact edge lengths, out-of-record time, unsigned-index ordering, and fixed-prefix future-input mutations. Full mutation testing through a verified clinical source adapter remains unavailable. Existing interval functions are synthetic utilities, not a qualified clinical source pipeline.
 
 The original 54,000-dataset HC3 simulation is preserved. Eighteen of 27 cells had at least 500 gate-passing datasets; nine highly collinear cells had 17–61 and remain insufficiently supported. The independent SVD simulation mentioned in the handoff is investigator-reported and has not been independently retrieved or rerun here. It supports restricted technical progression, not a blanket pass.
 
@@ -30,7 +30,7 @@ The 500-Hz synthetic HDF5 benchmark reads 30,000 samples per chunk (60 seconds);
 
 ## Remaining before a Stage A release decision
 
-- Obtain source-supported annotation and timing semantics, or retain them as unresolved and seek investigator direction.
+- Obtain source-supported annotation and timing semantics, or retain them as unresolved and seek investigator direction. See [SOURCE_ANNOTATION_REQUIREMENTS.md](SOURCE_ANNOTATION_REQUIREMENTS.md).
 - Complete and test the real source adapter only after the mapping is supported. Do not infer code meanings from prevalence or model results.
 - Complete the outstanding checks in `SYNTHETIC_QUALIFICATION_LEDGER.csv`, including expanded-model support and paired-population failure handling. Repeat the synthetic history-mutation checks against the clinical adapter after source semantics are verified.
 - Finish the requirement-by-requirement source validation ledger, independent review, and permitted artifact checksums. The source-provenance package remains incomplete until those tasks are done.

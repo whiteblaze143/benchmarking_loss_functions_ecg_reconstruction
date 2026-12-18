@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 SCRIPT = Path(__file__).with_name("06_conditional_surrogate.py")
 spec = importlib.util.spec_from_file_location("conditional", SCRIPT)
@@ -43,3 +44,28 @@ def test_previous_episode_and_recovery_gap_are_fixed():
     check_preservation(spans, lengths, duration)
     assert any(np.isclose(a, anchored_start) and np.isclose(b-a, lengths[-1]) for a,b in spans)
     assert np.isclose(duration - spans[-1][1], 380.0)
+
+
+def test_only_immediate_adjacent_nonaf_interval_qualifies():
+    offset = 144 * 3600.0
+    adjacent = pd.DataFrame([
+        {"start_sec": offset - 10, "end_sec": offset, "rhythm": "AF"},
+        {"start_sec": offset, "end_sec": offset + 20, "rhythm": "nonAF"},
+    ])
+    separated = pd.DataFrame([
+        {"start_sec": offset - 10, "end_sec": offset, "rhythm": "AF"},
+        {"start_sec": offset + 0.5, "end_sec": offset + 1.5, "rhythm": "unknown"},
+        {"start_sec": offset + 1.5, "end_sec": offset + 20, "rhythm": "nonAF"},
+    ])
+    assert conditional.immediate_nonaf_successor(adjacent, 0, offset)
+    assert not conditional.immediate_nonaf_successor(separated, 0, offset)
+
+
+def test_nonadjacent_row_within_numpy_relative_tolerance_is_rejected():
+    offset = 144 * 3600.0
+    group = pd.DataFrame([
+        {"start_sec": offset - 10, "end_sec": offset, "rhythm": "AF"},
+        {"start_sec": offset + 3.0, "end_sec": offset + 20, "rhythm": "nonAF"},
+    ])
+    assert np.isclose(offset + 3.0, offset, atol=1e-6)
+    assert not conditional.immediate_nonaf_successor(group, 0, offset)

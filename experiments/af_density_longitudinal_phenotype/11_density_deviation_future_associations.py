@@ -1,4 +1,4 @@
-"""Exploratory lagged outcomes for deviations from a fixed AF-density baseline."""
+"""Exploratory within-patient recent-density associations with later rhythm outcomes."""
 from __future__ import annotations
 
 import importlib.util
@@ -146,8 +146,8 @@ def build_pairs(data):
     return pd.DataFrame(rows), pd.DataFrame(flows)
 
 
-def fit_fixed_effect(frame, outcome, interaction=False):
-    cols = ["patient", "density_deviation", "recent_burden", outcome]
+def fit_fixed_effect(frame, outcome, interaction=False, density_col="recent_density"):
+    cols = ["patient", density_col, "recent_burden", outcome]
     if interaction:
         cols.append("baseline_24h_disagreement")
     x = frame[cols].dropna().copy()
@@ -159,7 +159,7 @@ def fit_fixed_effect(frame, outcome, interaction=False):
     patient = x.patient.astype(str).to_numpy()
     _, group, group_n = np.unique(patient, return_inverse=True, return_counts=True)
     n_groups = len(group_n)
-    d = x.density_deviation.to_numpy(float)
+    d = x[density_col].to_numpy(float)
     burden = x.recent_burden.to_numpy(float)
     y = x[outcome].to_numpy(float)
     d_within = d - np.bincount(group, weights=d)[group] / group_n[group]
@@ -184,18 +184,18 @@ def fit_fixed_effect(frame, outcome, interaction=False):
     weights = 1.0 / group_n[group]
     rootw = np.sqrt(weights)
     coef = np.linalg.lstsq(design * rootw[:, None], y_within * rootw, rcond=None)[0]
-    result = {"density_effect_per_0_1": float(coef[0] * .1),
+    result = {"recent_density_effect_per_0_1": float(coef[0] * .1),
               "n_patients": n_groups, "n_pairs": len(x)}
     if interaction:
-        result["interaction_per_0_1_per_SD_baseline_disagreement"] = float(coef[2] * .1)
+        result["recent_density_interaction_per_0_1_per_SD_baseline_disagreement"] = float(coef[2] * .1)
     return result
 
-def bootstrap_fixed_effect(frame, outcome, interaction, seed):
+def bootstrap_fixed_effect(frame, outcome, interaction, seed, density_col="recent_density"):
     if interaction:
         frame = frame.dropna(subset=["baseline_24h_disagreement"])
     eligible_counts = frame.groupby("patient").size()
     frame = frame[frame.patient.isin(eligible_counts[eligible_counts >= 2].index)].copy()
-    point = fit_fixed_effect(frame, outcome, interaction)
+    point = fit_fixed_effect(frame, outcome, interaction, density_col)
     if point is None:
         return None
     patients = frame["patient"].dropna().unique()
@@ -208,23 +208,25 @@ def bootstrap_fixed_effect(frame, outcome, interaction, seed):
             part = frame[frame.patient == patient].copy()
             part["patient"] = f"boot{ix}"
             pieces.append(part)
-        draw = fit_fixed_effect(pd.concat(pieces, ignore_index=True), outcome, interaction)
+        draw = fit_fixed_effect(pd.concat(pieces, ignore_index=True), outcome, interaction,
+                                density_col)
         if draw is not None:
-            main_draws.append(draw["density_effect_per_0_1"])
+            main_draws.append(draw["recent_density_effect_per_0_1"])
             if interaction:
-                interaction_draws.append(draw["interaction_per_0_1_per_SD_baseline_disagreement"])
+                interaction_draws.append(
+                    draw["recent_density_interaction_per_0_1_per_SD_baseline_disagreement"])
     if (len(main_draws) < .8 * BOOTSTRAPS
             or (interaction and len(interaction_draws) < .8 * BOOTSTRAPS)):
         return None
-    result = {"density_effect_per_0_1": point["density_effect_per_0_1"],
+    result = {"recent_density_effect_per_0_1": point["recent_density_effect_per_0_1"],
               "density_ci_low": float(np.quantile(main_draws, .025)),
               "density_ci_high": float(np.quantile(main_draws, .975)),
               "n_patients": point["n_patients"], "n_pairs": point["n_pairs"],
               "valid_bootstraps": len(main_draws)}
     if interaction:
         result.update({
-            "interaction_per_0_1_per_SD_baseline_disagreement":
-                point["interaction_per_0_1_per_SD_baseline_disagreement"],
+            "recent_density_interaction_per_0_1_per_SD_baseline_disagreement":
+                point["recent_density_interaction_per_0_1_per_SD_baseline_disagreement"],
             "interaction_ci_low": float(np.quantile(interaction_draws, .025)),
             "interaction_ci_high": float(np.quantile(interaction_draws, .975)),
             "valid_interaction_bootstraps": len(interaction_draws),
@@ -236,8 +238,8 @@ def run():
     data = pd.read_parquet(SOURCE).sort_values(["patient", "start_sec", "end_sec"])
     pairs, flow = build_pairs(data)
     PRIVATE.mkdir(parents=True, exist_ok=True)
-    pairs.to_parquet(PRIVATE / "patient_density_outcome_pairs_private.parquet", index=False)
-    flow.to_csv(PRIVATE / "patient_density_outcome_flow_private.csv", index=False)
+    pairs.to_parquet(PRIVATE / "patient_density_outcome_pairs_private_v2.parquet", index=False)
+    flow.to_csv(PRIVATE / "patient_density_outcome_flow_private_v2.csv", index=False)
     flow_summary = flow.groupby("scenario", sort=True).agg(
         n_records=("patient", "nunique"),
         records_with_defined_baseline=("baseline_density_defined", "sum"),
@@ -247,7 +249,7 @@ def run():
         future_windows_passing=("future_window_coverage_pass", "sum"),
         eligible_density_outcome_pairs=("eligible_density_outcome_pairs", "sum"),
     ).reset_index()
-    flow_summary.to_csv(OUT / "zenodo_patient_density_outcome_flow.csv", index=False)
+    flow_summary.to_csv(OUT / "zenodo_patient_density_outcome_flow_v2.csv", index=False)
     support = pairs.groupby("scenario", sort=True).agg(
         n_records=("patient", "nunique"), n_pairs=("patient", "size"),
         median_known_AF_hours=("future_known_AF_hours", "median"),
@@ -265,26 +267,49 @@ def run():
     positive_6h = pairs[pairs.future_any_complete_AF_run_ge6h == 1]
     support["patients_with_complete_AF_episode_ge6h"] = (
         support.scenario.map(positive_6h.groupby("scenario").patient.nunique()).fillna(0).astype(int))
-    support.to_csv(OUT / "zenodo_patient_density_outcome_support.csv", index=False)
+    support.to_csv(OUT / "zenodo_patient_density_outcome_support_v2.csv", index=False)
 
     outcomes = ["future_burden", "future_observed_af_fraction",
                 "future_initiation_rate_per_nonAF_hour",
                 "future_termination_rate_per_AF_hour",
                 "future_longest_complete_AF_run_hours"]
     results = []
+    equivalence = []
     for scenario in [x[0] for x in COVERAGE]:
         scenario_data = pairs[pairs.scenario == scenario]
         for outcome_ix, outcome in enumerate(outcomes):
-            eligible = scenario_data.dropna(subset=["density_deviation", "recent_burden", outcome])
+            eligible = scenario_data.dropna(subset=["recent_density", "density_deviation",
+                                                     "recent_burden", outcome])
             for interaction in (False, True):
+                interaction_data = (eligible.dropna(subset=["baseline_24h_disagreement"])
+                                    if interaction else eligible)
+                recent_point = fit_fixed_effect(interaction_data, outcome, interaction,
+                                                density_col="recent_density")
+                baseline_deviation_point = fit_fixed_effect(
+                    interaction_data, outcome, interaction, density_col="density_deviation")
+                equivalence.append({
+                    "scenario": scenario, "outcome": outcome,
+                    "interaction": interaction,
+                    "status": "verified" if recent_point and baseline_deviation_point else "not_estimable",
+                    "n_patients": recent_point["n_patients"] if recent_point else 0,
+                    "n_pairs": recent_point["n_pairs"] if recent_point else 0,
+                    "recent_density_effect_per_0_1": (
+                        recent_point["recent_density_effect_per_0_1"] if recent_point else np.nan),
+                    "baseline_deviation_effect_per_0_1": (
+                        baseline_deviation_point["recent_density_effect_per_0_1"]
+                        if baseline_deviation_point else np.nan),
+                    "absolute_coefficient_difference": (
+                        abs(recent_point["recent_density_effect_per_0_1"]
+                            - baseline_deviation_point["recent_density_effect_per_0_1"])
+                        if recent_point and baseline_deviation_point else np.nan),
+                })
                 estimate = bootstrap_fixed_effect(
-                    eligible, outcome, interaction,
+                    interaction_data, outcome, interaction,
                     SEED + outcome_ix * 100 + int(interaction) * 10 + len(scenario))
-                terms = (["density_deviation_x_baseline_disagreement"]
-                         if interaction else ["density_deviation"])
+                terms = (["recent_density_x_baseline_disagreement"]
+                         if interaction else ["within_patient_recent_density"])
                 if estimate is None:
-                    used = (eligible.dropna(subset=["baseline_24h_disagreement"])
-                            if interaction else eligible)
+                    used = interaction_data
                     patient_counts = used.groupby("patient").size()
                     n_used = int((patient_counts >= 2).sum())
                     n_pairs_used = int(patient_counts[patient_counts >= 2].sum())
@@ -295,20 +320,24 @@ def run():
                     continue
                 if not interaction:
                     results.append({"scenario": scenario, "outcome": outcome,
-                                    "term": "density_deviation", "status": "estimated",
-                                    **{k: v for k, v in estimate.items() if not k.startswith("interaction_")}})
+                                    "term": "within_patient_recent_density", "status": "estimated",
+                                    **{k: v for k, v in estimate.items()
+                                       if not k.startswith("recent_density_interaction_")}})
                 if interaction:
                     results.append({"scenario": scenario, "outcome": outcome,
-                                    "term": "density_deviation_x_baseline_disagreement",
+                                    "term": "recent_density_x_baseline_disagreement",
                                     "status": "estimated",
-                                    "effect_per_0_1_per_SD": estimate["interaction_per_0_1_per_SD_baseline_disagreement"],
+                                    "effect_per_0_1_per_SD": estimate[
+                                        "recent_density_interaction_per_0_1_per_SD_baseline_disagreement"],
                                     "ci_low": estimate["interaction_ci_low"],
                                     "ci_high": estimate["interaction_ci_high"],
                                     "n_patients": estimate["n_patients"], "n_pairs": estimate["n_pairs"],
                                     "valid_bootstraps": estimate["valid_interaction_bootstraps"]})
     result = pd.DataFrame(results)
     OUT.mkdir(parents=True, exist_ok=True)
-    result.to_csv(OUT / "zenodo_patient_density_outcome_associations.csv", index=False)
+    result.to_csv(OUT / "zenodo_patient_density_outcome_associations_v2.csv", index=False)
+    pd.DataFrame(equivalence).to_csv(
+        OUT / "zenodo_patient_density_parameterization_equivalence_v2.csv", index=False)
     print("Lagged window flow by scenario:")
     print(flow_summary.to_string(index=False))
     print("Observed transition and exposure support:")

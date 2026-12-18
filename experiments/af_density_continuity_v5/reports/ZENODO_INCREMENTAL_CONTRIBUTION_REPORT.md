@@ -35,6 +35,18 @@ The prespecified primary refit model was M03_RegDiscreteLogit. It used 100 paire
 
 All AUROC and Brier intervals include zero for every arm/cohort comparison. ECE intervals also include zero. Calibration-in-the-large and calibration-slope changes, patient-weighted AUROC, and all paired 100-draw estimates are in `experiments/af_density_longitudinal_phenotype/results/zenodo_incremental_refit_bootstrap_summary.csv`. Calibration-slope changes are not interpreted by sign alone because the preferred direction depends on the no-Zenodo slope. The full existing paired-metric table covers nine model families and all 132 available model/arm/cohort combinations, but only M03 has refit intervals. The held-out episode and patient denominators are unchanged between training conditions: IRIDIA 226/121, LTAFDB 255/37, and SHDB 137/43.
 
+## Density-specific contribution of Zenodo
+
+To separate a general training-cohort change from the density-specific change, we calculated a paired difference-in-differences from the existing M03 patient-cluster refit draws. For each held-out cohort and bootstrap draw, the density increment with Zenodo was AUROC(A4 conventional history + density, Zenodo added) minus AUROC(A3 conventional history, Zenodo added). The corresponding density increment without Zenodo used the same arms with Zenodo excluded. The reported contrast is the first increment minus the second. All four metrics were required from the same held-out patient bootstrap draw. No models were refit for this calculation.
+
+| Held-out cohort | Complete paired refits | Density increment without Zenodo (95% draw interval) | Density increment with Zenodo (95% draw interval) | Density-specific Zenodo difference-in-differences (95% draw interval) |
+|---|---:|---:|---:|---:|
+| IRIDIA | 100 | -0.013 (-0.094, +0.017) | -0.004 (-0.028, +0.008) | +0.009 (-0.032, +0.088) |
+| LTAFDB | 100 | -0.019 (-0.102, +0.009) | -0.012 (-0.054, +0.010) | +0.006 (-0.031, +0.076) |
+| SHDB | 100 | -0.029 (-0.116, +0.017) | -0.023 (-0.093, +0.013) | +0.006 (-0.023, +0.039) |
+
+All three difference-in-differences intervals include zero. The positive point estimates are uncertain and do not show that Zenodo improves density-specific discrimination. The density increment itself is negative on average within both training conditions in these refit draws. This contrast is distinct from the change in AUROC from adding Zenodo to an individual feature arm, which also reflects a general change in the training cohort. Aggregate output: `experiments/af_density_longitudinal_phenotype/results/zenodo_density_specific_increment_did_v1.csv`.
+
 ## Interpretation and limits
 
 Adding Zenodo changed the training population and cohort mix at the same time; these comparisons do not isolate monitoring duration as the cause of any change. Point estimates vary across held-out cohorts. The paired refits do not establish a consistent performance benefit from adding density or Zenodo. Other existing model families have matched point estimates only, without patient-refit uncertainty.

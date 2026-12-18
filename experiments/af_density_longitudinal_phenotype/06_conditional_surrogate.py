@@ -95,23 +95,32 @@ def contiguous_af_runs(frame, start, end):
     return [(a - start, b - start) for a, b in spans]
 
 
+def immediate_nonaf_successor(group, last_af_index, offset):
+    """Return true only when the next sorted interval is adjacent non-AF."""
+    next_index = last_af_index + 1
+    if next_index >= len(group):
+        return False
+    next_row = group.iloc[next_index]
+    return (next_row.rhythm == "nonAF"
+            and abs(float(next_row.start_sec) - float(offset)) <= 1e-6)
+
+
 def event_rows():
     data = pd.read_parquet(SOURCE).sort_values(["patient", "start_sec", "end_sec"])
     rows = []
     for patient, group in data.groupby("patient", sort=True):
         g = group.reset_index(drop=True)
         runs = []
-        for row in g.itertuples(index=False):
+        for row_index, row in enumerate(g.itertuples(index=False)):
             if row.rhythm == "AF":
                 if runs and abs(runs[-1][1] - float(row.start_sec)) < 1e-6:
-                    runs[-1] = (runs[-1][0], float(row.end_sec))
+                    runs[-1] = (runs[-1][0], float(row.end_sec), row_index)
                 else:
-                    runs.append((float(row.start_sec), float(row.end_sec)))
-        for i, (onset, offset) in enumerate(runs):
+                    runs.append((float(row.start_sec), float(row.end_sec), row_index))
+        for onset, offset, last_af_index in runs:
             # Only observed AF episodes followed immediately by annotated non-AF
             # contribute an uncensored persistence duration.
-            next_rows = g[np.isclose(g.start_sec, offset, atol=1e-6)]
-            if next_rows.empty or next_rows.iloc[0].rhythm != "nonAF":
+            if not immediate_nonaf_successor(g, last_af_index, offset):
                 continue
             start = onset - HISTORY_SEC
             if start < float(g.start_sec.iloc[0]) - 1e-8:
@@ -211,7 +220,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--summarize-only", action="store_true")
     args = parser.parse_args()
-    private_path = PRIVATE / "conditional_surrogate_event_rows_private.parquet"
+    private_path = PRIVATE / "conditional_surrogate_event_rows_private_v2.parquet"
     if args.summarize_only:
         scored = pd.read_parquet(private_path)
     else:
@@ -313,9 +322,9 @@ def main():
     ).reset_index(names="burden_stratum")
     summary = pd.DataFrame(metrics)
     OUT.mkdir(parents=True, exist_ok=True)
-    summary.to_csv(OUT / "zenodo_conditional_surrogate_prediction.csv", index=False)
-    summaries.to_csv(OUT / "zenodo_conditional_surrogate_strata.csv", index=False)
-    null_summary.to_csv(OUT / "zenodo_conditional_surrogate_null_summary.csv", index=False)
+    summary.to_csv(OUT / "zenodo_conditional_surrogate_prediction_v2.csv", index=False)
+    summaries.to_csv(OUT / "zenodo_conditional_surrogate_strata_v2.csv", index=False)
+    null_summary.to_csv(OUT / "zenodo_conditional_surrogate_null_summary_v2.csv", index=False)
     influence_specs = {
         "history_plus_density": base + ["observed_density"],
         "history_plus_surrogate_z": base + ["surrogate_z"],
@@ -355,7 +364,7 @@ def main():
         loo_delta_vs_flexible_max=("delta_rmse_vs_flexible_burden", "max"),
     ).reset_index()
     influence_summary = influence_summary.merge(flexible_influence, on="model", how="left")
-    influence_summary.to_csv(OUT / "zenodo_conditional_surrogate_influence.csv", index=False)
+    influence_summary.to_csv(OUT / "zenodo_conditional_surrogate_influence_v2.csv", index=False)
     print("Eligible events:", len(scored), "patients:", scored.patient.nunique())
     print("Undefined primary surrogate z:", int(scored.surrogate_z.isna().sum()))
     print("Undefined edge-constrained z:", int(scored.edge_surrogate_z.isna().sum()))

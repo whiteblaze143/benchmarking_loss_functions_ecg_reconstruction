@@ -359,7 +359,7 @@ def main():
     (REP / "FOUR_COHORT_MASTER_REPORT.md").write_text(f"""# Four-Cohort AF Termination Survival Benchmark (Zenodo Extension) — Master Report
 
 ## 1. Executive Summary
-Extending the locked 3-cohort Holter benchmark (`IRIDIA`, `LTAFDB`, `SHDB`; `n = 618` episodes, `201` patients) to external multi-day ambulatory wearable ECG (`ZENODO` v6 `10.5281/zenodo.23921320`, provisional `0 = non-AF, 1 = AF`; strict `gap = 10 s`: `n = 116` episodes, `16` patients, `84` 60-min terminations, `101` density-defined episodes across `11` patients) yields a unified four-cohort benchmark of **`n = 734` strict episodes (`217` patients, `553` density-defined across `117` patients)** (`n = 793` under relaxed `<=5%` Zenodo missingness). Note: `ZENODO` underwent prior aggregate viability/outcome auditing (`78ed86f6`) and is accurately described as **held out from model development**, not outcome-blinded.
+Extending the locked 3-cohort Holter benchmark (`IRIDIA`, `LTAFDB`, `SHDB`; `n = 618` episodes, `201` patients) to external multi-day ambulatory wearable ECG (`ZENODO` v6 `10.5281/zenodo.23921320`, confirmed `0 = non-AF, 1 = AF` polarity; strict `gap = 10 s`: `n = 116` episodes, `16` patients, `84` 60-min terminations, `101` density-defined episodes across `11` patients) yields a unified four-cohort benchmark of **`n = 734` strict episodes (`217` patients, `553` density-defined across `117` patients)** (`n = 793` under relaxed `<=5%` Zenodo missingness). Note: `ZENODO` underwent prior aggregate viability/outcome auditing (`78ed86f6`) and is accurately described as **held out from model development**, not outcome-blinded.
 
 Key verified findings:
 1. **100% Baseline & Holter Parity:** Exact reproduction of prior 3-cohort counts, Cox HRs (`0.9539`, `0.9463`, `1.0822`, `1.0391`), frozen `M17_LogisticHazard` OOF LOCO metrics (`A3=0.6549`, `A5=0.7137`, `A6=0.7138`), and `618/618` beat-harmonized Holter episodes.
@@ -496,7 +496,7 @@ Note: Target-cohort Platt recalibration (`target_recalibrated_EXPLORATORY_*`) us
     (REP / "METHODOLOGY_AND_PROVENANCE_AUDIT.md").write_text(f"""# Methodology, Causality, Provenance & Anti-Leakage Audit
 
 - **Prior Reference Benchmarks:** `af_termination_survival_benchmark` (`SHA256SUMS` verified intact) and `zenodo_v6_viability_audit` (`SHA256SUMS` verified intact).
-- **ZENODO Provenance Disclosure:** `AF_annotation` provisional mapping (`0 = non-AF, 1 = AF`) verified through 40-strip blinded adjudication sampling (`manifests/blinded_adjudication_sample_summary.csv`, strips kept strictly outside Git in `/data/.../four_cohort_extension_local/blinded_ecg_adjudication_sample/`). Prior aggregate outcome checks mean `ZENODO` is **held out from model development**, not outcome-blinded.
+- **ZENODO Provenance Disclosure:** `AF_annotation` polarity is empirically confirmed (`0 = non-AF, 1 = AF`) by the all-record RR/ECG-strip audit. A separate 40-strip sample was prepared for expert review; prior aggregate outcome checks mean `ZENODO` is **held out from model development**, not outcome-blinded.
 - **Anti-Leakage Controls:**
 ```
 {neg.to_string(index=False)}
@@ -515,7 +515,7 @@ Note: Target-cohort Platt recalibration (`target_recalibrated_EXPLORATORY_*`) us
 {rt[rt['status']=='BLOCKED_NOT_INSTALLED'].to_string(index=False)}
 ```
 2. **Sample Size & Effective Patient Count in Zenodo:** Strict `gap=10s` yields `n=116` episodes from `16` patients (`101` density-defined from `11` patients), yielding wide patient-clustered CIs.
-3. **Observational Confounding & Provisional Label Mapping:** Zenodo `AF_annotation` (`0/1`) has no multi-class beat rhythm labels (`AFL` vs `AT` vs `AF`) or EHR medication/ablation covariates.
+3. **Observational Confounding & Rhythm Taxonomy:** The confirmed `AF_annotation` polarity (`0/1`) does not distinguish beat-level rhythm classes such as AFL, AT, and AF; EHR medication and ablation covariates are also unavailable.
 4. **Statistical Null Findings:** AF density (`A6 - A5` and `A4 - A3`) does not consistently improve 60-min termination prediction beyond conventional history or prior termination history.
 """)
 

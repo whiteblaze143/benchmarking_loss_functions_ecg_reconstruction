@@ -1,17 +1,45 @@
 # Conditional temporal specificity of AF density
 
-**Status: proposed analysis; the exact constrained-surrogate experiment has not been run.**
+**Status:** exploratory surrogate and held-out-patient prediction analysis completed on the strictly observed subset. Results are sparse at the patient level and do not establish independent prognostic information.
 
-## Question
+## Question and definitions
 
-Does the observed arrangement of AF intervals carry information beyond total AF burden and the count and duration distribution of episodes, and is any residual score associated with a later persistence outcome?
+The analysis asked whether Charitos density in the six hours before an AF episode starts improves prediction of that episode's annotated duration until the next non-AF interval, beyond burden and conventional episode-history summaries. The 6 h history was fully known, contained at least two AF episodes, and had defined density. Target episodes were counted only when the annotation immediately after the AF run was non-AF; right-censored episodes were excluded. These choices define a retrospective exploratory endpoint, not a clinical risk endpoint.
 
-Earlier analyses examine temporal neighborhoods, density strata, burden-adjusted clinical associations, and episode dynamics. They do not implement the same within-window null that holds burden, episode count, and the episode-duration multiset fixed while changing placement/order. Those prior results do not answer this question.
+## Surrogate reference model
 
-## Frozen comparison
+For each history, 250 layouts were generated using a symmetric Dirichlet distribution over non-AF gaps. Episode durations were randomly ordered, while observation duration, total AF time, episode count, individual duration multiset, and longest duration were preserved. Episodes could not overlap or cross the window boundaries. The primary set included only fully observed histories, so no unknown interval was moved, filled, or relabeled.
 
-For each eligible window, generate constrained surrogate interval arrangements preserving (1) total AF seconds, (2) episode count, and (3) the multiset of episode durations. Freeze boundary, minimum-gap, and placement rules and the random seed before testing outcomes. Compare observed density with the surrogate distribution. Mark a zero-variance null as non-estimable. Report infeasible windows rather than relaxing the constraints after seeing results.
+Two restrictive versions were evaluated separately: (1) preserve whether AF occupied the left window edge; and (2) fix the immediately preceding AF episode's original start and duration, thereby preserving its recovery gap to the target onset. The surrogate mean and standard deviation define a conditional residual and standardized score only when variance is positive. This declared distribution is a reference model, not a permutation test.
 
-If a later persistence association is evaluated, model it separately and account for burden, episode count/duration composition, landmark rhythm, and elapsed current-state duration. Use patient-level validation and present cohort-specific estimates. Because outcomes in the original cohorts have already been examined, this work is retrospective and exploratory. Zenodo outcomes remain gated.
+Independent synthetic tests verified preservation of AF episode count, total and individual episode durations, longest episode, nonoverlap, window bounds, left-edge state when constrained, and the fixed preceding-episode/recovery gap when constrained: **3 tests passed**.
 
-Do not interpret a residual association as a mechanism, causal effect, or established independent biomarker.
+## Observed density against the surrogate reference
+
+The observed six-hour histories had higher Charitos density than the declared gap-placement surrogate expectation on average. Patient means were calculated first, then patients were resampled for percentile intervals; repeated event histories were not treated as independent. The primary surrogate showed a mean patient-level observed-minus-surrogate density of 0.174 (95% patient-bootstrap interval, 0.084–0.267) and mean standardized score of 1.621 (0.860–2.476); 9 of 11 patient means were positive. Preserving the left-edge state gave a residual of 0.184 (0.101–0.273), standardized score 1.738 (1.007–2.532), and 10/11 positive patients. Anchoring the immediately preceding episode and recovery interval gave 0.211 (0.122–0.303), standardized score 2.033 (1.182–2.926), and 10/11 positive patients. All 494 histories had scores under all three surrogate variants.
+
+These are comparisons with a specified symmetric-Dirichlet gap-placement model, not permutation-test p-values. The result says observed arrangements are more concentrated than these reference layouts in this small Zenodo sample. It does not establish unique information beyond conventional history or generalize to the original Holter cohorts. The aggregate patient-bootstrap summary is `experiments/af_density_longitudinal_phenotype/results/zenodo_conditional_surrogate_null_summary.csv`.
+
+## Support and results
+
+There were 494 fully observed eligible pre-onset histories, but they came from only 11 patients. Each patient contributed repeated event histories, so all validation splits were grouped by patient and summary errors were first calculated within patient. All 494 primary, edge-constrained, and anchored histories had nonzero surrogate variance with 250 feasible surrogate draws. There were only 11 independent patient groups; the event count does not make the clinical evidence large.
+
+Five-fold patient-grouped cross-validation compared a conventional-history ridge model (burden, episode count, longest-episode share, immediately preceding episode duration, recovery interval) with models adding the observed density or standardized surrogate score. The outcome was log target-episode duration. Uncertainty intervals are paired patient-bootstrap 95% intervals for the mean change in patient-level RMSE; negative values indicate lower error.
+
+| Model | Events / patients | Mean patient-level CV RMSE, log seconds | RMSE change vs conventional (95% patient-bootstrap CI) |
+|---|---:|---:|---:|
+| Conventional history | 494 / 11 | 1.958 | Reference |
+| Add canonical density | 494 / 11 | 1.969 | +0.011 (-0.033, 0.057) |
+| Add primary surrogate z-score | 494 / 11 | 1.964 | +0.006 (-0.061, 0.068) |
+| Add left-edge-preserving z-score | 494 / 11 | 1.957 | -0.001 (-0.067, 0.062) |
+| Add preceding-episode/recovery-preserving z-score | 494 / 11 | 1.952 | -0.006 (-0.062, 0.047) |
+
+The confidence intervals span both improvement and worsening. With only 11 patients and histories from one mapped cohort, these estimates are too imprecise to distinguish useful incremental signal from noise. An exploratory cubic burden adjustment reduced patient-macro CV RMSE to 1.751 (from 1.958 for the conventional-history model), but adding density×burden or surrogate-z×burden increased it to 1.766 and 1.768. Relative to the flexible-burden model, the paired patient-bootstrap RMSE changes were +0.015 (95% CI -0.018, 0.048) for density and +0.016 (-0.026, 0.058) for surrogate z. These additional terms did not improve prediction in this small sample. Age/sex adjustment was not fit. No original Holter cohort-specific estimate is available from this Zenodo-only mapped analysis.
+
+To check patient influence, grouped-CV contrasts were recomputed after omitting each patient in turn. The density-added model's RMSE change versus conventional history ranged from +0.003 to +0.149 across omissions; the primary surrogate z-score change ranged from -0.015 to +0.094. Against the flexible-burden model, the density interaction change ranged from -0.011 to +0.163, and the surrogate interaction from -0.007 to +0.114. These ranges show substantial patient influence and do not support a stable incremental effect. Aggregate influence ranges are in `zenodo_conditional_surrogate_influence.csv`.
+
+## Limits and interpretation
+
+The observed histories tended to exceed the declared surrogate density reference, but the primary predictive result does not show that density adds predictive value beyond the included conventional summaries. The restrictive z-score comparisons are also inconclusive. Episode-duration composition was fixed exactly in each surrogate, but the predictive adjustment uses a compact set of episode-history summaries rather than entering the entire duration multiset as model covariates. Outcomes in these Zenodo recordings have been examined previously; this remains retrospective/exploratory. The AF-label mapping (`0=non-AF`, `1=AF`) is empirically confirmed. AFL/AT taxonomy, finite noisy non-AF time, and multiday clock drift remain separate interpretation limits. No association here establishes a mechanism or an independent biomarker.
+
+Patient-level histories remain outside Git. Aggregate tables are `experiments/af_density_longitudinal_phenotype/results/zenodo_conditional_surrogate_prediction.csv`, `zenodo_conditional_surrogate_strata.csv`, and `zenodo_conditional_surrogate_influence.csv`; the reproduction script and synthetic tests are `experiments/af_density_longitudinal_phenotype/06_conditional_surrogate.py` and `test_conditional_surrogate.py`.

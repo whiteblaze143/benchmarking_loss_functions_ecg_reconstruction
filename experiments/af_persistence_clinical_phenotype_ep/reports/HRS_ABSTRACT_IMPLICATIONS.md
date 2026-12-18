@@ -14,12 +14,12 @@ The existing `experiments/entrench_af/reports/HRS_2027_Abstract.md` addresses da
 
 **Results:** For logistic regression, adding prior termination outcomes increased cohort-averaged AUROC from 0.706 to 0.734, a difference of 0.029 (95% fixed-prediction interval 0.002 to 0.050; patient-refit interval −0.009 to 0.079). For the neural model, AUROC increased from 0.711 to 0.723, a difference of 0.012 (fixed-prediction interval −0.016 to 0.043; patient-refit interval −0.015 to 0.059). Both refit intervals included zero. A depth-matched shuffle of prior outcome counts produced smaller median increments, but did not preserve every patient's chronological history.
 
-**Conclusion:** Prior termination outcomes gave a small cohort-held-out AUROC increase, but the patient-refit interval for logistic regression included zero. The findings require independently verified annotations and further validation; they do not establish causation.
+**Conclusion:** Prior termination outcomes gave a small cohort-held-out AUROC increase, but the patient-refit interval for logistic regression included zero. The findings require independent review of boundary timing and rhythm taxonomy, along with further validation; they do not establish causation.
 
 ## Evidence and decision points
 
 - Values and sample: `HISTORY_DEPTH_COMPARISON.md`, `results/history_depth_prediction.csv`, and `results/history_depth_contrasts.csv`. The primary intervals condition on fixed predictions. Both M03 and M17 refitting sensitivities used 399 valid draws; both AUROC intervals include zero.
-- The four-cohort analysis uses a provisional interpretation of the Zenodo rhythm codes. Author clarification and blinded annotation review remain outstanding; see `ZENODO_ANNOTATION_REVIEW.md`.
+- The Zenodo `AF_annotation` polarity is confirmed as 0=non-AF and 1=AF. Author clarification of separate rhythm-taxonomy and boundary-timing details, and blinded review of the expanded strip sample, remain outstanding; see `ZENODO_ANNOTATION_REVIEW.md`.
 - The shuffle is a descriptive control, not a calibrated permutation test; it can disrupt within-patient chronology. Avoid calling the result an independent causal effect of prior outcomes.
 - Candidate ECG rates have not been independently validated, and the quality-selected samples are small. Do not add an electrophysiology prediction claim to this draft.
 - The history-depth plot is a candidate supporting figure; the final figure and its population must match the final abstract. Its eligibility under the AI-assisted figure policy requires author and HRS review.

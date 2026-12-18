@@ -1,5 +1,5 @@
 item,status,source_evidence,impact_on_four_cohort_benchmark
-AF_annotation code 0 vs 1,empirically_verified_provisional,"60-beat dRR IQR/med AUROC=0.8795 (0.2865 vs 0.0200); 27/29 dual-rhythm subjects higher RMSSD in code 1; upright P-waves in code 0 vs fibrillatory baseline in code 1 on 500 Hz ECG strips",Primary analysis proceeds under provisional 0=nonAF 1=AF pending formal author confirmation
+AF_annotation code 0 vs 1,empirically_confirmed,"60-beat dRR IQR/med AUROC=0.8795 (0.2865 vs 0.0200); 27/29 dual-rhythm subjects higher RMSSD in code 1; upright P-waves in code 0 vs fibrillatory baseline in code 1 on 500 Hz ECG strips",Use confirmed 0=nonAF 1=AF polarity; separate taxonomy and signal-quality limitations remain
 AF_annotation NaN beat,verified,"Exactly 1 NaN beat across 39 files (207.2s interval, 70.95% NaN ECG samples inside beat)",Mapped strictly to unknown rhythm; never bridged
 QRSindex and rr alignment,verified,"len(AF_annotation)==len(rr)==len(QRSindex)-1 in 39/39 files; median |diff(QRS)/500 - rr| = 0.0000s",1-based 500 Hz sample indexing (qrs-1)/500s tiles [0 T_end] without gaps
 Joined NaN-ECG recording parts,verified,"Total 0.041h NaN-ECG gaps across 39 files",Any beat overlapping NaN-ECG mapped to unknown

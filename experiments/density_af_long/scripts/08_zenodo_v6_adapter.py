@@ -1,8 +1,9 @@
 """Zenodo v6 adapter qualification. Real-record conversion is intentionally locked.
 
-The source's clinical code and interval conventions are not documented sufficiently to release
-real labels. The synthetic fixture path below tests the HDF5 shapes and interval accounting only;
-its mapping is an artificial test convention, not a claim about the source.
+The AF-label polarity is confirmed as 0=non-AF and 1=AF. This adapter's real-record path
+remains locked pending implementation review of interval timing and waveform/quality handling.
+The synthetic fixture path tests HDF5 shapes and interval accounting only; its mapping is an
+artificial test convention, not a claim about the source.
 """
 import importlib.util
 from pathlib import Path
@@ -16,7 +17,7 @@ _spec.loader.exec_module(_iv)
 
 
 def adapt_real_record(path):
-    raise RuntimeError('Zenodo clinical annotation mapping and quality semantics are not qualified')
+    raise RuntimeError('Real-record conversion is not qualified pending interval-timing and waveform/quality review')
 
 
 def adapt_synthetic_fixture(path, *, sample_rate, index_origin, code_map, max_gap,

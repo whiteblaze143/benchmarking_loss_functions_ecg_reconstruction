@@ -9,7 +9,7 @@ Zenodo External M17 & SurvivalPFN A5 AUROC                                 M17=0
   4-Cohort Patient-Stratified Cox S6/S7 CI                          S6 HR=1.0787 [1.0155, 1.1459]                    S6 HR=1.0787 [1.0090, 1.1533] (p=0.0263)                          Clustered & model SE reported transparently side-by-side
    Zenodo Gamma-Frailty Between-Patient CI                          HR=0.6426 Hess [0.575, 0.719]                                         Boot [0.582, 2.046]          Width expands substantially when patient resampling uncertainty included
      Feature Ablation Framing (AF Density) Exploratory max M17 D+T=0.7547; density claimed absent                           Nested 1-SE M17 outer mean=0.6949        D & T anchor all top subsets; nested evaluation removes selection optimism
-     Zenodo Clinical Annotation Provenance                                    40 strips generated 64 strips across 16 pts; 0 clinician-adjudicated labels yet Provisional mapping retained; sensitivity excluding short-recency transitions run
+     Zenodo Clinical Annotation Provenance                                    40 strips generated 64 strips across 16 pts; 0 clinician-adjudicated labels yet Empirically confirmed AF-label mapping retained; sensitivity excluding short-recency transitions run
 ```
 
 ## 2. SurvivalPFN Input-Batch Invariance Audit

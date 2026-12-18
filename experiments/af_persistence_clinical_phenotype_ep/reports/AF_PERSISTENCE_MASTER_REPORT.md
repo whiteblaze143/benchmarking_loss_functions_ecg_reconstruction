@@ -6,7 +6,7 @@ This is a working synthesis of the corrected analyses, not a completed validatio
 
 The parent fixed-baseline table mislabeled some patient-grouped internal results as leave-one-cohort-out (LOCO). The corrected replay executes actual cohort-held-out fits where the outcome support permits them. The parent also paired equal-cohort AUROC point estimates with pooled-episode bootstrap intervals. The replay matches the aggregation in the point estimate and interval; those intervals generally condition on already fitted predictions. The corrected full patient-cluster sandwich changes the uncertainty of the within–between density contrast. These are substantive changes to interpretation, not cosmetic relabeling. See the [correction ledger](CORRECTION_LEDGER.md), [multiscale uncertainty replay](PREDICTIVE_UNCERTAINTY_REPLAY.md), and [clustered Cox replay](CLUSTERED_MUNDLAK_REPLAY.md).
 
-Zenodo v6 rhythm codes are provisionally interpreted as 0 for non-AF and 1 for AF. The available documentation did not establish the full code dictionary or the precise boundary alignment; the author query is unsent and the blinded clinical review has not been returned. Results using this cohort depend on that working interpretation. See [annotation review](ZENODO_ANNOTATION_REVIEW.md).
+Zenodo v6 `AF_annotation` polarity is confirmed as 0 for non-AF and 1 for AF by the all-record RR and ECG-strip audit. The public description does not establish every rhythm-taxonomy or boundary-timing detail; review of the expanded blinded strip sample has not been returned. Those are separate limits from the confirmed polarity. See [annotation review](ZENODO_ANNOTATION_REVIEW.md).
 
 ## Prediction and history
 

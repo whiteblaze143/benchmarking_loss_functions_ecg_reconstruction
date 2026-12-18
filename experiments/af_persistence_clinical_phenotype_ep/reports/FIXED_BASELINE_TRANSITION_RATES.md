@@ -13,7 +13,7 @@ Each cohort and transition direction uses a Poisson rate model with an exposure 
 
 At 48 hours, the Zenodo entry-rate analysis used 22 patients and the termination-rate analysis used 17. Patients with no observed follow-up in a state cannot contribute exposure to that state's model. These denominators differ from the fixed-baseline prediction study, which additionally requires a subsequent known-onset AF episode lasting beyond the six-minute landmark.
 
-The estimates are exploratory, with few independent patients and potentially highly unequal episode counts. The intervals do not account for uncertainty in the baseline density measurement. Non-AF includes the source's non-AF categories, and Zenodo's annotation mapping remains provisional. Models of elapsed-state duration, patient frailty, observation processes and treatment remain to be investigated.
+The estimates are exploratory, with few independent patients and potentially highly unequal episode counts. The intervals do not account for uncertainty in the baseline density measurement. Non-AF includes the source's non-AF categories, and Zenodo AF_annotation polarity is empirically confirmed. Models of elapsed-state duration, patient frailty, observation processes and treatment remain to be investigated.
 
 ## Patient influence and refitting uncertainty
 

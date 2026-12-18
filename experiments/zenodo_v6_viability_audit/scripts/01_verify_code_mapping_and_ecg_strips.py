@@ -1,7 +1,7 @@
 #!/home/mithunmanivannan/.venv/bin/python3
 """
 Zenodo v6 (10.5281/zenodo.23921320) Viability Audit — Step 1:
-Physiological & Waveform Verification of provisional mapping (0 = non-AF, 1 = AF),
+Physiological & Waveform Verification of the AF-label mapping (0 = non-AF, 1 = AF),
 structural alignment check, NaN-annotation inspection, RR irregularity separation,
 and 500-Hz ECG strip + onset/offset transition visualization.
 """

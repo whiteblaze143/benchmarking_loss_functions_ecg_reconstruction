@@ -1,6 +1,6 @@
 # Multiday AF Density Eligibility, Coverage & Contiguous Gap Audit
 
-30-day histories are **not supported** (`IRIDIA <= 96h`, `LTAFDB <= 26.4h`, `SHDB <= 24.1h`, `ZENODO <= 183.4h`). Note: Spitaler et al.'s `97.22%` (`1400/1440` min/day) AF occupancy criterion accommodates brief device interruptions but is **not equivalent** to `97.22%` ECG known-rhythm coverage. Even at `>= 95%` coverage, `83.4%` (`136/163`) of 48h density-defined episodes come from provisionally annotated `ZENODO`.
+30-day histories are **not supported** (`IRIDIA <= 96h`, `LTAFDB <= 26.4h`, `SHDB <= 24.1h`, `ZENODO <= 183.4h`). Note: Spitaler et al.'s `97.22%` (`1400/1440` min/day) AF occupancy criterion accommodates brief device interruptions but is **not equivalent** to `97.22%` ECG known-rhythm coverage. Even at `>= 95%` coverage, `83.4%` (`136/163`) of 48h density-defined episodes come from the mapped `ZENODO` cohort; its 0/1 AF-label polarity is confirmed.
 
 ## 1. 4-Cohort Pooled Across Coverage Regimes (`90%, 95%, 97.22%, 99%, 100%`)
 ```

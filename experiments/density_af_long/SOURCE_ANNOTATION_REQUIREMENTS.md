@@ -6,8 +6,8 @@ The release says that the initial AF detector output was visually inspected and 
 
 | Requirement | What the public documentation establishes | Status | Still needed |
 |---|---|---|---|
-| AF annotation values and exact meanings | AF detections were manually reviewed and refined; annotations are described as beat-to-beat. No value dictionary is given. | Unresolved | Define every code and missing value, including whether non-AF is clinically confirmed. |
-| AF versus flutter or other atrial rhythms | The description discusses AF annotations but does not state whether flutter or atrial tachycardia has a separate label. | Unresolved | Confirm which rhythms are included in AF and how other atrial rhythms are labeled. |
+| AF/non-AF label polarity | RR physiology and ECG-strip review across all 39 files support `AF_annotation` 0=non-AF and 1=AF; this mapping is confirmed and used in the mapped analyses. | Verified empirically | Retain the confirmed mapping; document separate missing-value and quality handling where relevant. |
+| AF versus flutter or other atrial rhythms | The confirmed `AF_annotation` polarity is 0=non-AF and 1=AF. The dataset documentation does not establish whether flutter or atrial tachycardia has a separate label. | Taxonomy limitation | Preserve the confirmed polarity; describe the endpoint as AF annotation and do not infer separate rhythm classes. |
 | QRS index origin and units | QRS time indices and RR intervals are provided. The sample-index base, units, and relation to the first ECG sample are not stated. | Unresolved | Confirm index convention and timestamp conversion. |
 | Rhythm attribution between beats | Annotations are called beat-to-beat, but the documentation does not say whether a label applies before or after its indexed QRS, how transitions are timed, or which interval is represented. | Unresolved | Confirm interval orientation and transition timing. |
 | Coverage at recording boundaries | The record describes one ECG file per subject and says two ECG parts may be joined with the intervening interval filled with NaN. It does not establish adjudicated rhythm before the first detected QRS or after the last. | Unresolved | Confirm edge coverage and how unknown boundary rhythm is represented. |
@@ -19,11 +19,11 @@ The release says that the initial AF detector output was visually inspected and 
 
 ## Gate decision
 
-Public documentation does not resolve the code dictionary, label orientation, edge validity, long-RR validity, or source quality semantics. These are required to distinguish observed rhythm from unknown rhythm. The source adapter must therefore continue to reject real-record conversion. This review does not authorize clinical outcome analysis, eligibility calculation, density profiling, or model fitting. Obtain the answers below from the dataset authors or an authoritative codebook, then complete independent review and the required investigator sign-off before releasing the adapter.
+The AF-label polarity is confirmed: `AF_annotation` 0=non-AF and 1=AF; see `ANNOTATION_CODEBOOK.md` and the viability-audit report. This mapping is used in the mapped analyses. Separate implementation and measurement questions (including interval timing, edge support, long-RR validity, and signal quality) remain listed below. Existing mapped-timeline exploratory results remain retrospective, and DENSITY-AF-LONG qualification still depends on its separate synthetic qualification and review gates.
 
 ## Author clarification questions
 
-1. What are the exact meanings of the AF annotation values and missing values? Does any value mean reviewed non-AF, and are flutter or atrial tachycardia distinguished?
+1. Are atrial flutter or atrial tachycardia distinguished from the AF annotation, or included in that endpoint?
 2. Does each annotation apply to a QRS beat or to the interval before or after that QRS? How is a rhythm transition timed between beats?
 3. Are QRS indices zero- or one-based sample indices, and does sample one correspond to the start of the ECG array?
 4. Is rhythm considered known before the first detected QRS and after the last? How are recording-edge intervals represented?

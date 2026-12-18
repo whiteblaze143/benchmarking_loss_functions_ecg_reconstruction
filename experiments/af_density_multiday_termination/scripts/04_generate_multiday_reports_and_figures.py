@@ -138,7 +138,7 @@ def main():
     # =========================================================================
     (REP / "MULTIDAY_ELIGIBILITY_REPORT.md").write_text(f"""# Multiday AF Density Eligibility, Coverage & Contiguous Gap Audit
 
-30-day histories are **not supported** (`IRIDIA <= 96h`, `LTAFDB <= 26.4h`, `SHDB <= 24.1h`, `ZENODO <= 183.4h`). Note: Spitaler et al.'s `97.22%` (`1400/1440` min/day) AF occupancy criterion accommodates brief device interruptions but is **not equivalent** to `97.22%` ECG known-rhythm coverage. Even at `>= 95%` coverage, `83.4%` (`136/163`) of 48h density-defined episodes come from provisionally annotated `ZENODO`.
+30-day histories are **not supported** (`IRIDIA <= 96h`, `LTAFDB <= 26.4h`, `SHDB <= 24.1h`, `ZENODO <= 183.4h`). Note: Spitaler et al.'s `97.22%` (`1400/1440` min/day) AF occupancy criterion accommodates brief device interruptions but is **not equivalent** to `97.22%` ECG known-rhythm coverage. Even at `>= 95%` coverage, `83.4%` (`136/163`) of 48h density-defined episodes come from the mapped `ZENODO` cohort; its 0/1 AF-label polarity is confirmed.
 
 ## 1. 4-Cohort Pooled Across Coverage Regimes (`90%, 95%, 97.22%, 99%, 100%`)
 ```
@@ -221,7 +221,7 @@ Evaluates stability of `24h (100pct)` and `48h (95pct)` burden-adjusted Cox HRs 
 ## 1. Key Measurement Discovery: Complete vs `>= 95%` Coverage & Composition
 - Under strict `100%` complete coverage (`unk == 0`), multiday eligibility falls sharply from `553` density-defined episodes (`6h`) to `87` (`24h`, `27` pts), `29` (`48h`, `19` pts), and only `9` (`72h`, infeasible), because nearly all 48–120h Zenodo windows contain brief `< 5%` ECG dropouts.
 - Under `>= 95%` known-time coverage (chronological elapsed window `W`), multiday eligibility retains **`163` defined episodes (`33` pts) at `48h`** (`5.62x` episodes, `+73.7%` patients vs `100%` coverage), `117` (`24` pts) at `72h`, and `41` (`9` pts) at `120h`, while single-run `density = 1.0` saturation drops from `14.0%` (`6h` pooled) / `53.8%` (`IRIDIA 6h`) down to **`8.6%` (`48h` pooled)** and **`3.7%` (`ZENODO 48h`)**.
-- **Important limitation:** `136` of `163` (`83.4%`) 48h episodes come from provisionally annotated `ZENODO`; therefore the 48h analysis is predominantly a Zenodo-anchored exploratory extension (`INTERNAL_PATIENT_GROUPED_CV_NOT_EXTERNAL`), not a balanced multicohort external validation. Spitaler et al.'s `97.22%` AF occupancy rule does not validate `97.22%` known-rhythm coverage.
+- **Important limitation:** `136` of `163` (`83.4%`) 48h episodes come from the mapped `ZENODO` cohort; therefore the 48h analysis is predominantly a Zenodo-anchored exploratory extension (`INTERNAL_PATIENT_GROUPED_CV_NOT_EXTERNAL`), not a balanced multicohort external validation. The 0/1 AF-label polarity is confirmed. Spitaler et al.'s `97.22%` AF occupancy rule does not validate `97.22%` known-rhythm coverage.
 
 ## 2. 48h Missing-Rhythm Assignments & Matched-Window Cox (`6h vs 24h/48h`)
 ```

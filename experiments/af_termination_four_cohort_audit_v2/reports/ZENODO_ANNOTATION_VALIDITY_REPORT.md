@@ -1,6 +1,6 @@
 # Priority 1 — Zenodo v6 Annotation Provenance & Sensitivity Audit
 
-- **Provenance Status:** The provisional mapping `0 = non-AF, 1 = AF` (`AF_annotation`) remains **provisional**. Although 40 blinded strips were exported previously and **64 expanded blinded strips** across all **16 eligible Zenodo patients** are now prepared in `manifests/zenodo_adjudication_template.csv` (images stored strictly locally outside Git), **zero clinician/EP adjudication has occurred yet** (`PENDING_EXPERT_EP_REVIEW`).
+- **Provenance Status:** The AF-label polarity `0 = non-AF, 1 = AF` (`AF_annotation`) is empirically confirmed. Forty strips were exported previously and **64 expanded blinded strips** across all **16 eligible Zenodo patients** are prepared in `manifests/zenodo_adjudication_template.csv` (images stored strictly locally outside Git); **zero clinician/EP reviews of that expanded sample have occurred** (`PENDING_EXPERT_EP_REVIEW`). This pending review is separate from the confirmed 0/1 polarity.
 - **Exclusion Sensitivity (Corrected IPCW):**
 ```
                                     sensitivity              model                 arm  n_episodes  n_patients  n_events_60m  auroc_corrected  brier_std_corrected  brier_norm_corrected

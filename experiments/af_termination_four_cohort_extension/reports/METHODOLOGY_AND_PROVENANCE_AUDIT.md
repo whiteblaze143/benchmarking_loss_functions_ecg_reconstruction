@@ -1,7 +1,7 @@
 # Methodology, Causality, Provenance & Anti-Leakage Audit
 
 - **Prior Reference Benchmarks:** `af_termination_survival_benchmark` (`SHA256SUMS` verified intact) and `zenodo_v6_viability_audit` (`SHA256SUMS` verified intact).
-- **ZENODO Provenance Disclosure:** `AF_annotation` provisional mapping (`0 = non-AF, 1 = AF`) verified through 40-strip blinded adjudication sampling (`manifests/blinded_adjudication_sample_summary.csv`, strips kept strictly outside Git in `/data/.../four_cohort_extension_local/blinded_ecg_adjudication_sample/`). Prior aggregate outcome checks mean `ZENODO` is **held out from model development**, not outcome-blinded.
+- **ZENODO Provenance Disclosure:** `AF_annotation` mapping (`0 = non-AF, 1 = AF`) empirically confirmed through RR physiology and ECG-strip review (`manifests/blinded_adjudication_sample_summary.csv`, strips kept strictly outside Git in `/data/.../four_cohort_extension_local/blinded_ecg_adjudication_sample/`). Prior aggregate outcome checks mean `ZENODO` is **held out from model development**, not outcome-blinded.
 - **Anti-Leakage Controls:**
 ```
                     control_type                model                 arm                 metric  mean_val   sd_val                    expected

@@ -1,0 +1,5 @@
+scenario,window_hours,n_patients_with_defined_baseline,n_patients_with_defined_followup,n_followup_windows,n_followup_windows_with_undefined_density,median_patient_median_signed_deviation,median_patient_median_absolute_deviation,median_patient_followup_window_count
+cov95_unknown_as_AF,24,34,32,102,40,0.04485227469879988,0.15847773648965593,4.0
+cov95_unknown_as_AF,48,34,32,52,10,-0.0022441066358214745,0.2145983175031415,2.0
+cov95_unknown_as_nonAF,24,22,17,48,47,0.016567551372465017,0.11583232095422535,3.0
+cov95_unknown_as_nonAF,48,22,16,27,14,-0.0245610646345258,0.09283679619380569,2.0

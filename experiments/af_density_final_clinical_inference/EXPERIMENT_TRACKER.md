@@ -13,10 +13,10 @@ Reference baseline `bfa51e5a`; branch `feat/af-density-final-clinical-inference`
 | Patient heterogeneity and segmentation | Complete | Within/between, patient-stratified, equal-patient weighting, 1,000 single-episode draws, full LOO + top exclusions/caps/nonoverlap; 26 segmentation configurations and private contributions |
 | Dynamic landmark and duration dependence | Complete | Nine landmark feasibility, 1,000 supported probability draws, Weibull frailty, time-varying Cox, piecewise exponential and discrete logistic duration interactions |
 | Final predictive evaluation | Complete | P0–P8, separate eligible/defined Holter and Vilnius, 1,000 fixed draws; M03 1,000 full refits, M17 1,000 full refits complete; matched 6/24 grouped refits complete |
-| Vilnius and figures | Complete | 39 workbook IDs linked to ECGs, separate conservative age and sex sensitivity, pooled sensitivity, aggregate influence, 15 figure families in PDF/SVG/RGB PNG formats |
+| Vilnius and figures | Complete | 39 workbook IDs linked to ECGs, separate conservative age and sex sensitivity, pooled sensitivity, aggregate influence, 16 figure families in PDF/SVG/RGB PNG formats |
 | Abstracts and reviewer response | Complete | Six plain text drafts, exact character counts, Google Docs original read (no comment threads), four supplied comments addressed, unsent email |
 | QA and evidence matrix | 33 tests passed | Synthetic boundaries, known effects, prior causal features, exact probability parity, locked and privacy checks. One preexisting tracked report checksum difference and three nontracked generated cache differences recorded. |
-| Branch commit/push | Prepared for final privacy check and push | |
+| Branch commit/push | Complete | Commit c81cb721 pushed; see current Git history for subsequent audit updates |
 
 ## Execution notes
 

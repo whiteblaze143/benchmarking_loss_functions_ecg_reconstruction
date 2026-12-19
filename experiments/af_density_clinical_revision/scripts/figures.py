@@ -14,34 +14,50 @@ def save(fig,name):
     plt.close(fig)
 
 def schematic():
-    fig,ax=plt.subplots(figsize=(10,3.6));ax.set_xlim(-6.3,2.1);ax.set_ylim(-.2,3.8);ax.axis("off")
-    ax.axvspan(-6,0,ymin=.25,ymax=.91,color="#E7EFF4")
-    for y,segments,label in [(2.65,[(-5.5,-5),(-3.5,-3),(-1.5,-1)],"Distributed AF"),(1.82,[(-3.5,-2)],"Concentrated AF")]:
-        ax.plot([-6,0],[y,y],color=GRAY,lw=4)
-        for a,b in segments:ax.plot([a,b],[y,y],color=RED,lw=7,solid_capstyle="butt")
-        ax.text(-6.1,y+.19,label,ha="left",fontsize=10)
-        ax.text(-.07,y+.19,"90 min AF (25% burden)",ha="right",fontsize=9)
-        ax.plot([0,.53],[y,y],color=RED,lw=7,solid_capstyle="butt")
-        ax.plot([.53,1.8],[y,y],color=GRAY,lw=4)
-    for x,label in [(-6,"−6 h"),(0,"Onset"),(.27,"6 min"),(1.23,"60 min"),(1.8,"66 min")]:
-        ax.plot([x,x],[.5,1.15],color=GRAY,ls=":" if x in [0,.27] else "-",lw=1);ax.text(x,.4,label,ha="center",fontsize=9)
-    ax.annotate("",xy=(0,3.34),xytext=(-6,3.34),arrowprops={"arrowstyle":"<->","color":BLUE,"lw":1.5})
-    ax.text(-3,3.45,"Historical burden and density",ha="center",color=BLUE,weight="bold")
-    ax.text(.27,1.35,"Eligibility",ha="center",fontsize=9)
-    ax.annotate("",xy=(1.23,.02),xytext=(.27,.02),arrowprops={"arrowstyle":"<->","color":BLUE});ax.text(.75,-.14,"54 min",ha="center",fontsize=9)
-    ax.annotate("",xy=(1.8,1.18),xytext=(.27,1.18),arrowprops={"arrowstyle":"<->","color":BLUE});ax.text(1.04,1.33,"60 min after landmark",ha="center",fontsize=9)
-    ax.text(-6.05,.86,"Illustration only, time axis schematic",fontsize=9,color=GRAY)
-    save(fig,"FIG1_METHOD")
+    sys.path.insert(0,str(ROOT/"experiments/af_density_termination"))
+    from density_fast import exact_density
+    fig,axs=plt.subplots(1,2,figsize=(11,3.7),gridspec_kw={"width_ratios":[1.3,1]})
+    ax=axs[0];ax.set_xlim(0,6);ax.set_ylim(0,3.1);ax.set_yticks([]);ax.set_xticks([0,1,2,3,4,5,6],["−6","−5","−4","−3","−2","−1","0"]);ax.set_xlabel("Hours before onset");ax.set_title("A. Same burden, different density")
+    for y,segments,label in [(2.1,[(.5,1),(2.5,3),(4.5,5)],"Distributed AF"),(.85,[(2.5,4)],"Concentrated AF")]:
+        ax.plot([0,6],[y,y],color=GRAY,lw=4)
+        for a,b in segments: ax.plot([a,b],[y,y],color=RED,lw=8,solid_capstyle="butt")
+        dens=exact_density(segments,6)
+        ax.text(.02,y+.23,label,fontsize=10)
+        ax.text(5.98,y+.23,f"Burden 25%   Density {dens:.2f}",ha="right",fontsize=10)
+    ax.text(.02,.10,"Illustrative histories; red = AF",fontsize=9,color=GRAY)
+    ax=axs[1];ax.set_xlim(-.25,4.35);ax.set_ylim(-.3,3.1);ax.axis("off");ax.set_title("B. Index episode and outcome")
+    # Equal spacing is deliberate: this panel is a schematic rather than a scaled time axis.
+    marks=[(0,"Onset"),(1.1,"6 min"),(3.1,"60 min"),(4.2,"66 min")]
+    for x,label in marks:
+        ax.plot([x,x],[.65,2.25],color=GRAY,lw=1,ls=":")
+        ax.text(x,.46,label,ha="center",fontsize=10)
+    ax.plot([0,1.1],[2.05,2.05],color=RED,lw=7,solid_capstyle="butt")
+    ax.plot([1.1,4.2],[2.05,2.05],color=RED,lw=2,ls="--")
+    ax.text(.55,2.35,"AF persists",ha="center",fontsize=9)
+    ax.text(1.1,1.78,"Landmark",ha="center",fontsize=10,weight="bold")
+    for x,y,label in [(3.1,1.22,"54 min remaining"),(4.2,.83,"60 min remaining")]:
+        ax.annotate("",xy=(x,y),xytext=(1.1,y),arrowprops={"arrowstyle":"<->","color":BLUE,"lw":1.3})
+        ax.text((x+1.1)/2,y+.09,label,ha="center",fontsize=9,color=BLUE)
+    ax.text(2.15,.04,"Outcome: observed AF → non-AF\nTime axis schematic",ha="center",fontsize=9)
+    fig.tight_layout(w_pad=3);save(fig,"FIG1_METHOD")
 
 def clinical():
     d=load(MAN/"manifest_holter_3cohort.parquet");defined=d[d.d10.notna()].copy()
     g=pd.read_csv(OUT/"clinical_groups.csv");p=pd.read_csv(OUT/"holter_adjusted_probability.csv");curves=pd.read_csv(OUT/"burden_stratified_curves.csv")
-    fig,ax=plt.subplots(figsize=(7,4.4))
-    z=p[(p.fit_horizon=="full")&(p.endpoint_min==60)]
-    for model,color,label in [("M3",BLUE,"Adjusted for burden"),("M5",RED,"Adjusted for burden and episode history")]:
-        t=z[z.model==model].sort_values("density");ax.plot(t.density,t.probability,color=color,marker="o",label=label);ax.fill_between(t.density,t.lo,t.hi,color=color,alpha=.17)
-    ax.set(xlabel="Historical AF density (0–1)",ylabel="Estimated probability of AF termination by 66 min from onset",ylim=(0,1),title="Termination probability at comparable preceding burden")
-    ax.legend(frameon=False,fontsize=9);ax.text(.02,.03,"452 episodes · 106 patients\nStandardized over observed Holter history; 95% patient-bootstrap intervals",transform=ax.transAxes,fontsize=9,va="bottom")
+    fig,axs=plt.subplots(1,2,figsize=(10,4.3),sharey=True)
+    for ax,h in zip(axs,[54,60]):
+        z=p[(p.fit_horizon=="full")&(p.endpoint_min==h)]
+        for model,color,label in [("M3",BLUE,"Burden adjusted"),("M5",RED,"Burden + history adjusted")]:
+            t=z[z.model==model].sort_values("density")
+            ax.plot(t.density,t.probability,color=color,marker="o",label=label)
+            ax.fill_between(t.density,t.lo,t.hi,color=color,alpha=.17)
+        ax.set(xlabel="Historical AF density (0–1)",ylim=(0,1),title=f"Termination by {h+6} min from onset")
+        ax.grid(axis="y",alpha=.2)
+    axs[0].set_ylabel("Estimated termination probability")
+    axs[1].legend(frameon=False,fontsize=9,loc="lower left")
+    fig.suptitle("AF density and subsequent termination at comparable burden")
+    fig.text(.5,.015,"452 episodes / 106 patients · model-standardized estimates · 95% patient-bootstrap intervals",ha="center",fontsize=9)
+    fig.tight_layout(rect=(0,.06,1,.95))
     save(fig,"FIG2_ADJUSTED_PROBABILITY")
     fig,axs=plt.subplots(2,2,figsize=(11,8))
     for c,t in defined.groupby("cohort"):
@@ -85,19 +101,29 @@ def forest():
 
 def zenodo():
     w=pd.read_csv(OUT/"zenodo_window_eligibility.csv");a=pd.read_csv(OUT/"zenodo_window_associations.csv");z=pd.read_csv(OUT/"zenodo_cox.csv");h=pd.read_csv(OUT/"holter_cox.csv")
-    fig,axs=plt.subplots(1,3,figsize=(13,4.2))
+    fig,axs=plt.subplots(2,2,figsize=(11,8));axs=axs.ravel()
     for data,label,color,y in [(h,"Holter",BLUE,0),(z,"Zenodo",RED,1)]:
         for j,model in enumerate(["M3","M5"]):
             q=data[(data.horizon_min=="full")&(data.model==model)&(data.feature=="d10")].iloc[0]
             axs[0].errorbar(q.hr,2*j+y,xerr=[[q.hr-q.lo],[q.hi-q.hr]],fmt="o",color=color,capsize=2)
-    axs[0].axvline(1,color=GRAY,ls="--");axs[0].set_yticks([0,1,2,3],["Holter (452/106)","Zenodo (101/11)","Holter (452/106)","Zenodo (101/11)"]);axs[0].set_title("A. Burden and history-adjusted HR");axs[0].set_xlabel("HR per 0.10 (95% CI)")
+    axs[0].axvline(1,color=GRAY,ls="--");axs[0].set_yticks([0,1,2,3],["Burden: Holter (452/106)","Burden: Zenodo (101/11)","History: Holter (452/106)","History: Zenodo (101/11)"]);axs[0].set_title("A. Burden and history-adjusted HR");axs[0].set_xlabel("HR per 0.10 (95% CI)")
     for cov,colour in [("strict100",BLUE),("coverage95",RED)]:
-        q=w[(w.coverage==cov)&(w.population=="natural")];axs[1].plot(q.W_hours,q.defined,"o-",color=colour,label=cov)
+        q=w[(w.coverage==cov)&(w.population=="natural")];axs[1].plot(q.W_hours,q.defined,"o-",color=colour,label={"strict100":"100% observed rhythm","coverage95":"≥95% observed rhythm"}[cov])
         for r in q.itertuples():axs[1].annotate(str(r.defined_patients),(r.W_hours,r.defined),fontsize=7,xytext=(0,5),textcoords="offset points")
-        t=a[(a.coverage==cov)&(a.population=="natural")&(a.model=="M3")&(a.status=="fit")];axs[2].errorbar(t.W_hours,t.hr,yerr=[t.hr-t.lo,t.hi-t.hr],fmt="o-",color=colour,capsize=2,label=cov)
+        t=a[(a.coverage==cov)&(a.population=="natural")&(a.model=="M3")&(a.status=="fit")];axs[2].errorbar(t.W_hours,t.hr,yerr=[t.hr-t.lo,t.hi-t.hr],fmt="o-",color=colour,capsize=2,label={"strict100":"100% observed rhythm","coverage95":"≥95% observed rhythm"}[cov])
     axs[1].set(title="B. Density-defined eligibility",xlabel="History (hours)",ylabel="Episodes (labels: patients)");axs[1].legend(frameon=False,fontsize=8)
     axs[2].axhline(1,color=GRAY,ls="--");axs[2].set(title="C. Zenodo burden-adjusted HR",xlabel="History (hours)",ylabel="HR per 0.10 (95% CI)")
-    for ax in axs[1:]:ax.set_xscale("log")
+    q=pd.read_csv(OUT/"zenodo_window_prediction.csv")
+    q=q[(q.coverage=="coverage95")&(q.population=="matched_alt")&(q.status=="fit")]
+    for model,part in q.groupby("model"):
+        part=part.sort_values("W_hours")
+        axs[3].errorbar(part.W_hours,part.delta_auc,yerr=[np.maximum(0,part.delta_auc-part.auc_lo),np.maximum(0,part.auc_hi-part.delta_auc)],fmt="o-",capsize=2,label=model.split("_")[0])
+        if model.startswith("M03"):
+            for r in part.itertuples():axs[3].annotate(str(r.patients),(r.W_hours,r.delta_auc),xytext=(0,5),textcoords="offset points",fontsize=7)
+    axs[3].axhline(0,color=GRAY,ls="--");axs[3].set(title="D. AUROC gain from adding density",xlabel="History (hours)",ylabel="AUROC change (95% interval)");axs[3].legend(frameon=False,fontsize=8,title="≥95% coverage; labels: patients")
+    for ax in axs[1:]:
+        ax.set_xscale("log")
+        ax.set_xticks([1,3,6,12,24,48,72],["1","3","6","12","24","48","72"])
     fig.suptitle("Independent cohort and extended observation sensitivity");fig.tight_layout(w_pad=2);save(fig,"FIG4_ZENODO_ASSESSMENT")
 
 if __name__=="__main__":

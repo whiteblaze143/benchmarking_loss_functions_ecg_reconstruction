@@ -21,6 +21,7 @@ def run(d,tag):
                ("within_between",["b10","d10_mean","d10_within"],z,"cohort"),
                ("within_between_both",["b10_mean","b10_within","d10_mean","d10_within"],z,"cohort"),
                ("within_between_history",["b10","d10_mean","d10_within"]+HISTORY[1:],z,"cohort"),
+               ("within_between_both_history",["b10_mean","b10_within","d10_mean","d10_within"]+HISTORY[1:],z,"cohort"),
                ("patient_stratified",MODELS["M3"],z[z.patient_id.isin(varying[varying].index)],"patient_id")]
         past=z[z.f5_running_mean_w6h_density.notna()].copy()
         past["d10_past"]=10*past.f5_running_mean_w6h_density

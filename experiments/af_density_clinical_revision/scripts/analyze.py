@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter, KaplanMeierFitter
 from lifelines.statistics import proportional_hazard_test
+from lifelines.exceptions import ConvergenceWarning
 from sklearn.model_selection import GroupKFold
 
 warnings.filterwarnings("ignore")
@@ -59,7 +60,10 @@ def fitted(d, cols, horizon=None, robust=True, strata="cohort"):
     if not robust:
         x = x.drop(columns=[cluster])
     c = CoxPHFitter(penalizer=1e-4)
-    c.fit(x, "T", "E", strata=[strata], cluster_col=cluster if robust else None, robust=robust)
+    with warnings.catch_warnings(record=True) as recorded:
+        warnings.simplefilter("always", ConvergenceWarning)
+        c.fit(x, "T", "E", strata=[strata], cluster_col=cluster if robust else None, robust=robust)
+    c.clinical_convergence_warning=any(isinstance(w.message,ConvergenceWarning) for w in recorded)
     return c, x, use
 
 
@@ -69,7 +73,7 @@ def estimates(c, label, d, h=None):
         s = c.summary.loc[feature]
         rows.append(dict(model=label, horizon_min=h/60 if h else "full", **counts(d, h or 3600),
                          feature=feature, hr=s["exp(coef)"], lo=s["exp(coef) lower 95%"], hi=s["exp(coef) upper 95%"],
-                         p=s["p"], loglik=c.log_likelihood_, partial_AIC=c.AIC_partial_))
+                         p=s["p"], loglik=c.log_likelihood_, partial_AIC=c.AIC_partial_, convergence_warning=c.clinical_convergence_warning))
     return rows
 
 
@@ -243,6 +247,7 @@ def flow(d,tag):
     for h in [3240,3600]:
         x[str(h)]=np.where(x.terminated&(x.remaining_sec<=h),"termination",np.where(~x.terminated&(x.remaining_sec<h),"censored","persistent"))
     x.groupby(["cohort","3240","3600"]).size().rename("episodes").reset_index().to_csv(OUT/f"{tag}_endpoint_transitions.csv",index=False)
+    x[x.d10.notna()].groupby(["cohort","3240","3600"]).size().rename("episodes").reset_index().to_csv(OUT/f"{tag}_endpoint_transitions_defined.csv",index=False)
 
 
 def primary():

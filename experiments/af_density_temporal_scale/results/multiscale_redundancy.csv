@@ -1,0 +1,51 @@
+analysis,feature_a,feature_b,pearson_correlation,n_episodes,n_patients,cohort,coverage
+density_by_density,D1h,D1h,1.0,109,11,ZENODO,coverage95
+density_by_density,D1h,D6h,0.23770760268507732,109,11,ZENODO,coverage95
+density_by_density,D1h,D12h,-0.03247829060212083,109,11,ZENODO,coverage95
+density_by_density,D1h,D24h,-0.06128762172635376,109,11,ZENODO,coverage95
+density_by_density,D1h,D48h,0.09188671244915186,109,11,ZENODO,coverage95
+density_by_density,D6h,D1h,0.23770760268507732,109,11,ZENODO,coverage95
+density_by_density,D6h,D6h,1.0,109,11,ZENODO,coverage95
+density_by_density,D6h,D12h,0.2979277734904114,109,11,ZENODO,coverage95
+density_by_density,D6h,D24h,0.1609326917135529,109,11,ZENODO,coverage95
+density_by_density,D6h,D48h,0.2338535186632033,109,11,ZENODO,coverage95
+density_by_density,D12h,D1h,-0.03247829060212083,109,11,ZENODO,coverage95
+density_by_density,D12h,D6h,0.2979277734904114,109,11,ZENODO,coverage95
+density_by_density,D12h,D12h,1.0,109,11,ZENODO,coverage95
+density_by_density,D12h,D24h,0.729189147298652,109,11,ZENODO,coverage95
+density_by_density,D12h,D48h,0.4957356760328585,109,11,ZENODO,coverage95
+density_by_density,D24h,D1h,-0.06128762172635376,109,11,ZENODO,coverage95
+density_by_density,D24h,D6h,0.1609326917135529,109,11,ZENODO,coverage95
+density_by_density,D24h,D12h,0.729189147298652,109,11,ZENODO,coverage95
+density_by_density,D24h,D24h,1.0,109,11,ZENODO,coverage95
+density_by_density,D24h,D48h,0.5985914323466879,109,11,ZENODO,coverage95
+density_by_density,D48h,D1h,0.09188671244915186,109,11,ZENODO,coverage95
+density_by_density,D48h,D6h,0.2338535186632033,109,11,ZENODO,coverage95
+density_by_density,D48h,D12h,0.4957356760328585,109,11,ZENODO,coverage95
+density_by_density,D48h,D24h,0.5985914323466879,109,11,ZENODO,coverage95
+density_by_density,D48h,D48h,1.0,109,11,ZENODO,coverage95
+density_by_history,D1h,Burden6h,-0.21906868004916988,109,11,ZENODO,coverage95
+density_by_history,D1h,Run count,-0.45878124440920465,109,11,ZENODO,coverage95
+density_by_history,D1h,Recency,0.19971964793941763,109,11,ZENODO,coverage95
+density_by_history,D1h,Prior duration,0.20906893231131654,109,11,ZENODO,coverage95
+density_by_history,D1h,Longest share,0.33412847045047195,109,11,ZENODO,coverage95
+density_by_history,D6h,Burden6h,-0.20470939375509264,109,11,ZENODO,coverage95
+density_by_history,D6h,Run count,-0.6076723141874686,109,11,ZENODO,coverage95
+density_by_history,D6h,Recency,-0.053678393879334096,109,11,ZENODO,coverage95
+density_by_history,D6h,Prior duration,0.12329481759887959,109,11,ZENODO,coverage95
+density_by_history,D6h,Longest share,0.5802236335132375,109,11,ZENODO,coverage95
+density_by_history,D12h,Burden6h,0.2721759453807992,109,11,ZENODO,coverage95
+density_by_history,D12h,Run count,-0.10459184125259226,109,11,ZENODO,coverage95
+density_by_history,D12h,Recency,-0.1060961503714857,109,11,ZENODO,coverage95
+density_by_history,D12h,Prior duration,0.12202093453130114,109,11,ZENODO,coverage95
+density_by_history,D12h,Longest share,0.38703824830772215,109,11,ZENODO,coverage95
+density_by_history,D24h,Burden6h,0.4674522809645542,109,11,ZENODO,coverage95
+density_by_history,D24h,Run count,0.03334425684672302,109,11,ZENODO,coverage95
+density_by_history,D24h,Recency,-0.15506806267832582,109,11,ZENODO,coverage95
+density_by_history,D24h,Prior duration,0.1688804479027284,109,11,ZENODO,coverage95
+density_by_history,D24h,Longest share,0.29822635723425217,109,11,ZENODO,coverage95
+density_by_history,D48h,Burden6h,0.17733659209617636,109,11,ZENODO,coverage95
+density_by_history,D48h,Run count,-0.32536337807523436,109,11,ZENODO,coverage95
+density_by_history,D48h,Recency,0.0006637422074038041,109,11,ZENODO,coverage95
+density_by_history,D48h,Prior duration,0.22475603355549423,109,11,ZENODO,coverage95
+density_by_history,D48h,Longest share,0.26829853781181473,109,11,ZENODO,coverage95

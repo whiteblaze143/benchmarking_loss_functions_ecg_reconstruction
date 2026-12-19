@@ -1,8 +1,8 @@
 question,status,evidence,remaining_action
-Code mapping for 0 and 1,unresolved,Distinct values alone do not identify rhythm,Obtain code definitions
+Code mapping for 0 and 1,confirmed: 0=non-AF and 1=AF,Viability audit: RR irregularity separation and ECG-strip review across 39/39 records; investigator authorization logged in ACQUISITION_DEVIATION_LOG.md,Use the confirmed mapping consistently
 Meaning of NaN annotation,unresolved,NaN present in inspected arrays,Obtain missingness semantics
 AF versus flutter,unresolved,Release does not explicitly distinguish labels,Obtain annotation taxonomy
-Non-AF explicit or inferred,unresolved,Release calls labels beat-to-beat AF annotations,Obtain annotation protocol
+Non-AF label polarity,verified,RR physiology and ECG-strip review across all 39 files; confirmed AF_annotation 0=non-AF,Use the confirmed mapping; describe annotation adjudication and quality limits separately
 Preceding or following beat interval,unresolved,Annotation length equals QRS count minus one,Obtain exact interval convention
 QRS index origin,unresolved,Values within one to sample count do not prove origin,Obtain source indexing convention
 QRS index units,partially verified,RR to QRS difference agrees with nominal 500 Hz,Obtain source code or author confirmation

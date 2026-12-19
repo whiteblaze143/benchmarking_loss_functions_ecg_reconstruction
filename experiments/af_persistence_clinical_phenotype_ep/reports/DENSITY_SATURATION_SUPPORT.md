@@ -1,0 +1,7 @@
+# Density saturation and independent support
+
+The aggregate table summarizes defined strict-coverage density values in the locked six-hour landmark manifest. It reports episode counts, independent patient counts, the median density, proportions at least 0.95 and numerically equal to 1, and the shares of episodes contributed by the highest-contributing one and three patients. These are episode-weighted descriptive summaries without uncertainty intervals. Counts and proportions do not imply that individual patients contribute equally.
+
+At six hours, density was defined in 553 episodes from 117 patients; 40.1% of episodes had density at least 0.95, and the top three patients contributed 20.1% of episodes. At 48 hours, the strict-coverage sample had 29 episodes from 19 patients; the corresponding proportions were 44.8% and 31.0%. These are different selected samples and do not demonstrate a within-patient change with window length. The 72-hour sample contains only eight patients. At 96 and 120 hours only one patient contributes; numerical summaries are suppressed. No 168-hour values were defined.
+
+The strict six-hour manifest contains 734 episodes, but density is undefined for some histories; the density denominator must not be reported as all 734. These results retain the frozen strict-density feature definitions and do not establish the behavior of a separate 95%-coverage population. Source: `results/density_saturation_support.csv`.

@@ -1,1 +1,4 @@
-65 passed in 10.90s
+Date: 2026-12-17
+Command: /home/mithunmanivannan/.venv/bin/python -m pytest -q experiments/density_af_long/tests
+Result: 65 passed in 10.61s
+Scope: synthetic-only tests in experiments/density_af_long; no raw ECG, clinical workbook, or reference annotation contents read.

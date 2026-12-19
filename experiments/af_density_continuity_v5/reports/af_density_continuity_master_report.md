@@ -1,7 +1,7 @@
 # AF-DENSITY V5: Temporal Concentration Is Not Continuity: Electrophysiological Heterogeneity at Equivalent Atrial Fibrillation Burden and Density
 
 ## Executive Summary
-This master report presents the end-to-end scientific findings of **AF-DENSITY V5**, an electrophysiological characterization and measurement identifiability investigation conducted across continuous ambulatory ECG recordings from **379 recordings** (358 unique patients, **11701.4 hours** of monitoring, **3095.8 hours** of reference AF exposure, and **8540 annotated AF runs**) in **LTAFDB**, **SHDB-AF**, and **IRIDIA-AF**.
+This master report presents the end-to-end scientific findings of **AF-DENSITY V5**, an electrophysiological characterization and measurement identifiability investigation conducted across continuous ambulatory ECG recordings from **349 rhythm-annotated recordings** (329 unique patients, **10,981.8 hours** of monitoring, and **8,540 annotated AF runs**) in **LTAFDB**, **SHDB-AF**, and **IRIDIA-AF**.
 
 The central hypothesis—that temporal concentration ($D_{\text{AF}}$) and uninterrupted arrhythmia continuity ($S_{\max} = L_{\max}/M$) represent distinct, separable dimensions of atrial fibrillation exposure—was confirmed across both mathematical identifiability analysis (RQ1), patient-matched physiological comparison (RQ2), and temporal localization (RQ3).
 

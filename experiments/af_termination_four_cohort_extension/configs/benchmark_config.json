@@ -1,0 +1,35 @@
+{
+  "study_name": "FOUR-COHORT AF TERMINATION SURVIVAL BENCHMARK (ZENODO EXTENSION)",
+  "reference_commits": {
+    "three_cohort_benchmark": "d8476f082e7c456520e46d18d059840182272529",
+    "zenodo_viability_audit": "78ed86f69bca0282d77d6cf77fa1b9bb0a95281d"
+  },
+  "cohorts": ["IRIDIA", "LTAFDB", "SHDB", "ZENODO"],
+  "primary_seed": 2026,
+  "stochastic_seeds": [2026, 2027, 2028, 2029, 2030],
+  "n_bootstrap": 2000,
+  "primary_lookback_sec": 21600.0,
+  "primary_landmark_sec": 360.0,
+  "primary_horizon_sec": 3600.0,
+  "primary_zenodo_gap_sec": 10.0,
+  "discrete_bins_sec": [0, 300, 600, 900, 1200, 1500, 1800, 2100, 2400, 2700, 3000, 3300, 3600],
+  "locked_arms": {
+    "A1_Burden": ["w6h_burden", "w6h_zero"],
+    "A2_Burden_Density": ["w6h_burden", "w6h_zero", "w6h_density_fill"],
+    "A3_ConvHistory": ["w6h_burden", "w6h_zero", "w6h_log_runs", "w6h_log_recency", "w6h_longest_share_fill", "log_exact_last_dur", "has_prior_af"],
+    "A4_ConvHistory_Density": ["w6h_burden", "w6h_zero", "w6h_log_runs", "w6h_log_recency", "w6h_longest_share_fill", "log_exact_last_dur", "has_prior_af", "w6h_density_fill"],
+    "A5_ConvHistory_Pers": ["w6h_burden", "w6h_zero", "w6h_log_runs", "w6h_log_recency", "w6h_longest_share_fill", "log_exact_last_dur", "has_prior_af", "f4_n_prior_resolved_60m", "f4_n_prior_term_60m", "f4_n_prior_nonterm_60m", "eb_prior_prob_60m"],
+    "A6_Pers_Density": ["w6h_burden", "w6h_zero", "w6h_log_runs", "w6h_log_recency", "w6h_longest_share_fill", "log_exact_last_dur", "has_prior_af", "f4_n_prior_resolved_60m", "f4_n_prior_term_60m", "f4_n_prior_nonterm_60m", "eb_prior_prob_60m", "w6h_density_fill"]
+  },
+  "feature_families_7": {
+    "B": ["w6h_burden", "w6h_zero"],
+    "C": ["w6h_log_runs"],
+    "R": ["w6h_log_recency"],
+    "D": ["log_exact_last_dur", "has_prior_af"],
+    "L": ["w6h_longest_share_fill"],
+    "T": ["f4_n_prior_resolved_60m", "f4_n_prior_term_60m", "f4_n_prior_nonterm_60m", "eb_prior_prob_60m"],
+    "F": ["w6h_density_fill"]
+  },
+  "survivalpfn_ckpt_sha256_prefix": "a7b844809ad2dc5a",
+  "local_storage_dir": "/data/mithunmanivannan/datasets/zenodo_23921320/four_cohort_extension_local"
+}

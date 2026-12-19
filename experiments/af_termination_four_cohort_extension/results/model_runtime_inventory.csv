@@ -1,0 +1,13 @@
+component,library,status,device
+M00_KaplanMeier / M00_EmpiricalBayes,lifelines/scipy,COMPLETED,CPU
+M01_CoxPH / M02_ElasticNet_Cox,lifelines 0.30.3,COMPLETED,CPU
+M03_DiscreteLogit / M03_RegDiscreteLogit / M04_Cloglog,statsmodels/scikit-learn,COMPLETED,CPU
+M06_WeibullAFT / M07_LogNormalAFT / M08_LogLogisticAFT,lifelines 0.30.3,COMPLETED,CPU
+M12_XGBoost_Cox,xgboost 3.2.0,COMPLETED,CPU
+M14_LightGBM_Discrete,lightgbm 4.6.0,COMPLETED,CPU
+M16_DeepSurv / M17_LogisticHazard,PyTorch 2.6.0+cu124,COMPLETED,NVIDIA A100-PCIE-40GB
+M23_SurvivalPFN,survivalpfn v0.1 (a7b844809ad2dc5a),COMPLETED,NVIDIA A100-PCIE-40GB
+S17_GammaFrailty_Weibull,scipy.optimize BFGS marginal likelihood,COMPLETED,CPU
+M09_RandomSurvivalForest / M11_GradientBoostedSurvival,scikit-survival (sksurv),BLOCKED_NOT_INSTALLED,N/A
+M15_CatBoost_Survival,catboost,BLOCKED_NOT_INSTALLED,N/A
+M18_M22_AutonSurvival_TabPFN_TabICL,auton_survival / tabpfn / tabicl,BLOCKED_NOT_INSTALLED,N/A

@@ -1,0 +1,8 @@
+component,status,note
+IPCW_Evaluator_A_and_B,VERIFIED_PARITY_1e-14,"Untruncated G(t), left-limit G(t^-), Standard & Self-Normalized Brier, 10 synthetic tests"
+Cox_Inference_Triangulation,VERIFIED_PYTHON_TRIPLE,lifelines + statsmodels PHReg + from-scratch Efron/Lin-Wei sandwich (R missing on host)
+R_Survival_TimeROC_Check,ENV_UNAVAILABLE_LOGGED,R / Rscript not installed on Linux host; mitigated via independent NumPy + statsmodels PHReg
+Bootstrap_Levels_A_B_C,COMPLETED,"Level A fixed, Level B recomputed G(t) 2000-rep strict 4-cohort, Level C 1000-rep refit (M03, M17)"
+Temporal_Leakage_Audit,PASSED_ZERO_LEAKAGE,734-ep availability ledger + future-truncation & future-perturbation diff <= 1e-10
+Zenodo_Adjudication_Status,PENDING_EXPERT_EP_REVIEW,64 blinded strips exported across all 16 patients locally; zero fabricated clinician review
+Scientific_Extensions_Sec8_17,COMPLETED,"Nested LOCO, 64-bg contrasts, sequential Beta-Binom & Hier-RE, 1-24h matched, 6m-24h dynamic, ESS/cal"

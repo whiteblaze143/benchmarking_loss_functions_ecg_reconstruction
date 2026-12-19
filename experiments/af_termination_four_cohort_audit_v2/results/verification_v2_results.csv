@@ -1,0 +1,31 @@
+test_id,passed,detail
+V2_01_ipcw_synthetic_10_cases,True,"n=10, max_AB=1.42e-14"
+V2_02_post_horizon_censoring_invariance,True,"corr_diff=0.0, leg_diff=2.667"
+V2_03_brier_std_and_norm_distinct,True,rows=192
+V2_04_levelB_bootstrap_valid_counts,True,min_valid=2000
+V2_05_bootstrap_floor_and_seed_sens,True,rows=12
+V2_06_levelC_1000rep_refit,True,min_valid=1000/1000
+V2_07_survivalpfn_invariance,True,max_diff_p60=1.19e-07
+V2_08_cox_3cohort_stratified_exact,True,"HR=1.082150 [0.997455, 1.174038]"
+V2_09_cox_triangulated_agreement,True,"max_diff_phreg=2.76e-04, max_diff_fs=2.29e-06"
+V2_10_cox_denominators_and_ph,True,ph_OK_frac=1.00
+V2_11_frailty_tv_matched_diagnostics,True,"frail=6, diag=3, match=6"
+V2_12_future_truncation_perturbation,True,"cases=9, max_diff=0.00e+00"
+V2_13_episode_availability_ledger,True,rows=734
+V2_14_zenodo_adjudication_honesty,True,"strips=64, sens_rows=24"
+V2_15_nested_loco_feature_selection,True,rows=48
+V2_16_density_64_bg_contrasts,True,rows=128
+V2_17_sequential_baselines_and_ctrl,True,A3=0.695 < shuf=0.712 < A5=0.736
+V2_18_long_hist_dynamic_weighting,True,"lh=160, dy=9, wt=12"
+V2_19_prior_sha256_immutable,True,"rc=(0,0,0)"
+V2_20_zero_patient_files_in_git,True,forbidden=[]
+V2_21_left_limit_and_t_eq_h_boundary,True,"sum_w_04=5.0, diff06=2.22e-16"
+V2_22_bootstrap_cluster_and_invalid_log,True,"minB=2000, minC=1000"
+V2_23_correction_ledger_complete,True,rows=7
+V2_24_registries_complete,True,"reg=7, tcl=2"
+V2_25_binomial_calibration_finite,True,n_rows=48
+V2_26_64bg_both_models_covered,True,"models=['M03_RegDiscreteLogit', 'M17_LogisticHazard'], n_bg_levels=7"
+V2_27_temporal_leakage_8cases_2h,True,"cases=9, has_2h=True"
+V2_28_reports_and_figures_exist,True,"miss_rep=[], miss_fig=[]"
+V2_29_reports_agree_with_csvs,True,checked delta=0.043/0.0434
+V2_30_original_25_extension_tests_pass,True,25 passed in 3.71s

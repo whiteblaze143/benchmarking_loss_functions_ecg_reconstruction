@@ -38,7 +38,7 @@ def test_source_shaped_fixture_conserves_time_and_unknown_reasons(tmp_path):
     assert totals == pytest.approx({'missing_waveform': .2, 'quality_rejection': .2})
 
 
-def test_adapter_locks_real_mapping_and_rejects_unmarked_file(tmp_path):
+def test_adapter_locks_real_conversion_and_rejects_unmarked_file(tmp_path):
     with pytest.raises(RuntimeError, match='not qualified'):
         adapter.adapt_real_record('unused')
     p = tmp_path / 'unmarked.mat'

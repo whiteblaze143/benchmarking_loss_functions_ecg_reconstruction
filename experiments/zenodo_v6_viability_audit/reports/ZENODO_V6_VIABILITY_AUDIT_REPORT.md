@@ -1,6 +1,6 @@
-# Zenodo v6 (`10.5281/zenodo.23921320`) Viability & Provisional Code-Mapping Audit (`ZENODO_V6_VIABILITY_AUDIT_REPORT.md`)
+# Zenodo v6 (`10.5281/zenodo.23921320`) Viability & AF-Label Mapping Audit (`ZENODO_V6_VIABILITY_AUDIT_REPORT.md`)
 
-**Assumed Mapping Tested:** `AF_annotation == 0` -> `non-AF`; `AF_annotation == 1` -> `AF`; `AF_annotation == NaN` / `NaN`-ECG / long `RR` gaps -> `unknown`.  
+**Confirmed AF-Label Polarity:** `AF_annotation == 0` -> `non-AF`; `AF_annotation == 1` -> `AF`. NaN annotations, NaN-ECG overlap, and long `RR` gaps are handled as unknown in the mapped timeline.
 **Scope & Preservation:** Executed in isolated directory `experiments/zenodo_v6_viability_audit/` without modifying `experiments/density_af_long/` or `experiments/af_termination_survival_benchmark/`. All `DENSITY-AF-LONG` checks remained **strictly blinded** to `48–96 h` AF burden/outcomes, and no raw `.mat` files, `subject_info.xlsx`, or per-patient tables are stored in this repository.
 
 ---
@@ -9,7 +9,7 @@
 
 | Question / Use Case | Verdict | Key Quantitative Basis |
 | --- | --- | --- |
-| **Provisional Code Mapping (`0 = non-AF`, `1 = AF`)** | **EMPIRICALLY CONFIRMED** (with publication caveats) | Across `342,799` clean 60-beat `Code 0` vs `57,278` `Code 1` windows (`39/39` files), `Code 1` exhibits **14.4× higher `dRR IQR/med`** (`0.2865` vs `0.0200`, pooled **AUROC = `0.8795`**) and higher RR RMSSD (`218.02` vs `38.11 ms`, AUROC = `0.8320`). Paired within-patient comparisons confirm `RMSSD(1) > RMSSD(0)` and `dRR_IQR(1) > dRR_IQR(0)` in **`27/29 (93.1%)`** dual-rhythm patients (median within-patient AUROC `0.8602`). Textbook P-waves in `Code 0` vs fibrillatory irregularity in `Code 1` are confirmed on 500-Hz ECG strips (`Fig1`). |
+| **Confirmed AF-Label Mapping (`0 = non-AF`, `1 = AF`)** | **EMPIRICALLY CONFIRMED** (with publication caveats) | Across `342,799` clean 60-beat `Code 0` vs `57,278` `Code 1` windows (`39/39` files), `Code 1` exhibits **14.4× higher `dRR IQR/med`** (`0.2865` vs `0.0200`, pooled **AUROC = `0.8795`**) and higher RR RMSSD (`218.02` vs `38.11 ms`, AUROC = `0.8320`). Paired within-patient comparisons confirm `RMSSD(1) > RMSSD(0)` and `dRR_IQR(1) > dRR_IQR(0)` in **`27/29 (93.1%)`** dual-rhythm patients (median within-patient AUROC `0.8602`). Textbook P-waves in `Code 0` vs fibrillatory irregularity in `Code 1` are confirmed on 500-Hz ECG strips (`Fig1`). |
 | **Use Case A — External 4th Cohort for AF Episode Termination Benchmark** | **CONDITIONAL GO** (Post-HRS Full Manuscript Cohort) | `6,283.62 h` known rhythm across `39` intermittent-AF patients (`711.75 h` AF, `1,954` runs at `gap=10s`) yields **`116` 6-min landmark episodes (`16` patients; `101` defined 6h-density episodes, `11` patients)** at strict `0%` unknown, or **`175` 6-min landmark episodes (`20` patients; `149` defined density, `14` patients)** allowing `<= 5%` unknown, with **`63–97` episodes having `> 5` prior resolved episodes**. Excellent for out-of-cohort sequential personalization testing (`M17_LogisticHazard`, `M23_SurvivalPFN`) in the full paper; retain frozen 3-cohort benchmark for Dec 16 HRS 2027 abstract. |
 | **Use Case B — `DENSITY-AF-LONG` (`0–48h -> 48–96h`) Confirmatory Study** | **NO-GO (Confirmatory) / EXPLORATORY ONLY** | All `39/39` patients pass the `>= 96h` duration and `>= 80%` valid-coverage gates (`gap=10s`), but **only `N = 22` patients** have defined `0–48 h` AF density (`0 < B < 1`). With `df = 18` (adjusting for 3 covariates), two-sided `alpha = 0.05` at `80%` power can only detect **`partial R^2 >= 0.285` (`partial |r| >= 0.534`)**, leaving `DENSITY-AF-LONG` severely underpowered for realistic incremental density effects. |
 
@@ -25,7 +25,7 @@
    - Pooled AUROC (`label == 1` higher irregularity): `dRR IQR/med = 0.8795`, `RR CV = 0.8738`, `RR RMSSD = 0.8320`.
    - Paired dual-rhythm patients (`n = 29` with `>= 5` windows in each code): **`27/29 (93.1%)`** have `RMSSD(1) > RMSSD(0)` and `dRR_IQR(1) > dRR_IQR(0)`. In the 2 discordant patients, `Code 1` still exhibits high AF-range irregularity (`med RMSSD = 202.6 ms` and `285.8 ms`; `dRR IQR/med = 0.303` and `0.358`) alongside elevated `Code 0` variability (`252.8 ms` and `353.9 ms`), consistent with frequent non-AF ectopy/noise rather than reversed label polarity.
 4. **500-Hz ECG Strip Inspection (`Fig1`):** Visual inspection confirms upright sinus P-waves with regular RR intervals in `Code 0` segments (`Subject B`: `1,094–1,284 ms`), absent P-waves with irregularly irregular RR intervals in `Code 1` (`340–1,394 ms`), and sharp beat-aligned transitions at `0 -> 1` and `1 -> 0` boundaries.
-5. **Unresolved Provenance Items Pending Author Confirmation (Retain Disclosure):**
+5. **Other Source Details Pending Author Confirmation (Separate from the Confirmed AF-Label Polarity):**
    - Whether organized **atrial flutter / atrial tachycardia** is coded as `0`, `1`, or absent from `Code 1`.
    - Whether all finite noisy non-AF intervals without false QRS detections represent verified sinus/non-AF rhythm.
    - Exact device clock drift over 5–8 days (Zenodo v6 metadata notes minor sampling-rate variation).

@@ -1,4 +1,4 @@
-"""Synthetic interval operations. Source annotation mapping is not yet verified."""
+"""Synthetic interval operations. Confirmed AF_annotation polarity: 0=non-AF, 1=AF."""
 import numpy as np
 from pathlib import Path
 import sys

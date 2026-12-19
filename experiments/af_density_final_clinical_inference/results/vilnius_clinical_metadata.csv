@@ -1,0 +1,94 @@
+population,field,field_index,patients,available,missing,aggregate_summary
+monitored,"Gender ( 0 - male, 1 - female)",2,39,39,0,0: 24; 1: 15
+monitored,"Age, years",3,39,39,0,"median 62.0, IQR 55.0–67.0"
+monitored,"Height, cm",4,39,39,0,"median 175.0, IQR 170.0–183.5"
+monitored,"Weight, kg",5,39,39,0,"median 91.0, IQR 80.0–102.0"
+monitored,"Alcohol consumption (0 - abstinent, 1 - currently non-consuming, 2 - less than once a week, 3 - more than once a week, 4 - several times in a week)",6,39,39,0,0: 8; 1: 14; 2: 14; 3: 2; 4: 1
+monitored,Smoking,7,39,39,0,0: 34; 1: 5
+monitored,Physical inactivity,8,39,39,0,0: 33; 1: 6
+monitored,Excessive physical activity,9,39,39,0,0: 36; 1: 3
+monitored,Genetic predisposition / familial AF,10,39,39,0,0: 20; 1: 19
+monitored,Obstructive sleep apnea,11,39,39,0,0: 38; 1: 1
+monitored,Hyper-lipidaemia,12,39,39,0,0: 9; 1: 30
+monitored,Hyper-glycaemia,13,39,39,0,0: 31; 1: 8
+monitored,Impaired fasting glycaemia,14,39,39,0,0: 38; 1: 1
+monitored,Hyper-thyroidism,15,39,39,0,0: 37; 1: 2
+monitored,Adrenal gland hyper-function,16,39,39,0,0: 37; 1: 2
+monitored,Heart failure with reduced ejection fraction,17,39,35,4,0: 33; 1: 2
+monitored,Heart failure with preserved ejection fraction,18,39,35,4,0: 21; 1: 14
+monitored,Coronary artery disease,19,39,39,0,0: 32; 1: 7
+monitored,Chronic kidney disease,20,39,39,0,0: 37; 1: 2
+monitored,Chronic obstructive pulmonary disease / bronchial asthma,21,39,39,0,0: 39
+monitored,Stroke / transient ischemic attack,22,39,39,0,0: 38; 1: 1
+monitored,Metabolic syndrome diagnosed,23,39,26,13,0: 9; 1: 17
+monitored,Arterial blood pressure >140/80 mmHg,24,39,39,0,0: 5; 1: 34
+monitored,Triglyceride level >1.7 mmol/l,25,39,17,22,0: 12; 1: 5
+monitored,"High density lipoprotein cholesterol level < 0.9 mmol/l (male), < 1.2 mmol/l (female)",26,39,17,22,0: 11; 1: 6
+monitored,"Waistline >102 cm (male), >88 cm (female)",27,39,36,3,0: 11; 1: 25
+monitored,Impaired glucose tolerance / diabetes,28,39,39,0,0: 33; 1: 6
+monitored,"Diagnosed  hypertension (0 - no, 1 - stage I, 2 - stage II, 3 - stage III)",29,39,38,1,0: 4; 1: 9; 2: 21; 3: 4
+monitored,Antihypertensive treatment,30,39,39,0,0: 5; 1: 34
+monitored,Antihypertensive medication: [times/day] x [name and dose in mg],31,39,34,5,free text recorded
+monitored,Other medication: [times/day] x [name and dose in mg],32,39,38,1,free text recorded
+eligible,"Gender ( 0 - male, 1 - female)",2,16,16,0,0: 12; 1: 4
+eligible,"Age, years",3,16,16,0,"median 60.5, IQR 53.2–65.5"
+eligible,"Height, cm",4,16,16,0,"median 176.5, IQR 171.5–187.2"
+eligible,"Weight, kg",5,16,16,0,"median 97.2, IQR 88.5–110.5"
+eligible,"Alcohol consumption (0 - abstinent, 1 - currently non-consuming, 2 - less than once a week, 3 - more than once a week, 4 - several times in a week)",6,16,16,0,0: 4; 1: 5; 2: 5; 3: 2
+eligible,Smoking,7,16,16,0,0: 15; 1: 1
+eligible,Physical inactivity,8,16,16,0,0: 14; 1: 2
+eligible,Excessive physical activity,9,16,16,0,0: 15; 1: 1
+eligible,Genetic predisposition / familial AF,10,16,16,0,0: 6; 1: 10
+eligible,Obstructive sleep apnea,11,16,16,0,0: 15; 1: 1
+eligible,Hyper-lipidaemia,12,16,16,0,0: 1; 1: 15
+eligible,Hyper-glycaemia,13,16,16,0,0: 15; 1: 1
+eligible,Impaired fasting glycaemia,14,16,16,0,0: 15; 1: 1
+eligible,Hyper-thyroidism,15,16,16,0,0: 16
+eligible,Adrenal gland hyper-function,16,16,16,0,0: 15; 1: 1
+eligible,Heart failure with reduced ejection fraction,17,16,15,1,0: 13; 1: 2
+eligible,Heart failure with preserved ejection fraction,18,16,15,1,0: 9; 1: 6
+eligible,Coronary artery disease,19,16,16,0,0: 11; 1: 5
+eligible,Chronic kidney disease,20,16,16,0,0: 15; 1: 1
+eligible,Chronic obstructive pulmonary disease / bronchial asthma,21,16,16,0,0: 16
+eligible,Stroke / transient ischemic attack,22,16,16,0,0: 15; 1: 1
+eligible,Metabolic syndrome diagnosed,23,16,12,4,0: 6; 1: 6
+eligible,Arterial blood pressure >140/80 mmHg,24,16,16,0,0: 3; 1: 13
+eligible,Triglyceride level >1.7 mmol/l,25,16,9,7,0: 6; 1: 3
+eligible,"High density lipoprotein cholesterol level < 0.9 mmol/l (male), < 1.2 mmol/l (female)",26,16,9,7,0: 6; 1: 3
+eligible,"Waistline >102 cm (male), >88 cm (female)",27,16,15,1,0: 3; 1: 12
+eligible,Impaired glucose tolerance / diabetes,28,16,16,0,0: 15; 1: 1
+eligible,"Diagnosed  hypertension (0 - no, 1 - stage I, 2 - stage II, 3 - stage III)",29,16,16,0,0: 2; 1: 5; 2: 7; 3: 2
+eligible,Antihypertensive treatment,30,16,16,0,0: 3; 1: 13
+eligible,Antihypertensive medication: [times/day] x [name and dose in mg],31,16,13,3,free text recorded
+eligible,Other medication: [times/day] x [name and dose in mg],32,16,15,1,free text recorded
+density_defined,"Gender ( 0 - male, 1 - female)",2,11,11,0,0: 7; 1: 4
+density_defined,"Age, years",3,11,11,0,"median 59.0, IQR 51.5–65.0"
+density_defined,"Height, cm",4,11,11,0,"median 174.0, IQR 170.0–185.5"
+density_defined,"Weight, kg",5,11,11,0,"median 92.0, IQR 84.5–100.0"
+density_defined,"Alcohol consumption (0 - abstinent, 1 - currently non-consuming, 2 - less than once a week, 3 - more than once a week, 4 - several times in a week)",6,11,11,0,0: 2; 1: 4; 2: 3; 3: 2
+density_defined,Smoking,7,11,11,0,0: 10; 1: 1
+density_defined,Physical inactivity,8,11,11,0,0: 10; 1: 1
+density_defined,Excessive physical activity,9,11,11,0,0: 10; 1: 1
+density_defined,Genetic predisposition / familial AF,10,11,11,0,0: 5; 1: 6
+density_defined,Obstructive sleep apnea,11,11,11,0,0: 11
+density_defined,Hyper-lipidaemia,12,11,11,0,0: 1; 1: 10
+density_defined,Hyper-glycaemia,13,11,11,0,0: 10; 1: 1
+density_defined,Impaired fasting glycaemia,14,11,11,0,0: 10; 1: 1
+density_defined,Hyper-thyroidism,15,11,11,0,0: 11
+density_defined,Adrenal gland hyper-function,16,11,11,0,0: 10; 1: 1
+density_defined,Heart failure with reduced ejection fraction,17,11,10,1,0: 9; 1: 1
+density_defined,Heart failure with preserved ejection fraction,18,11,10,1,0: 6; 1: 4
+density_defined,Coronary artery disease,19,11,11,0,0: 8; 1: 3
+density_defined,Chronic kidney disease,20,11,11,0,0: 11
+density_defined,Chronic obstructive pulmonary disease / bronchial asthma,21,11,11,0,0: 11
+density_defined,Stroke / transient ischemic attack,22,11,11,0,0: 10; 1: 1
+density_defined,Metabolic syndrome diagnosed,23,11,8,3,0: 6; 1: 2
+density_defined,Arterial blood pressure >140/80 mmHg,24,11,11,0,0: 3; 1: 8
+density_defined,Triglyceride level >1.7 mmol/l,25,11,7,4,0: 6; 1: 1
+density_defined,"High density lipoprotein cholesterol level < 0.9 mmol/l (male), < 1.2 mmol/l (female)",26,11,7,4,0: 6; 1: 1
+density_defined,"Waistline >102 cm (male), >88 cm (female)",27,11,11,0,0: 2; 1: 9
+density_defined,Impaired glucose tolerance / diabetes,28,11,11,0,0: 10; 1: 1
+density_defined,"Diagnosed  hypertension (0 - no, 1 - stage I, 2 - stage II, 3 - stage III)",29,11,11,0,0: 2; 1: 3; 2: 6
+density_defined,Antihypertensive treatment,30,11,11,0,0: 3; 1: 8
+density_defined,Antihypertensive medication: [times/day] x [name and dose in mg],31,11,8,3,free text recorded
+density_defined,Other medication: [times/day] x [name and dose in mg],32,11,10,1,free text recorded

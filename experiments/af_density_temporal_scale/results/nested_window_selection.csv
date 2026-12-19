@@ -1,0 +1,3 @@
+model,selection,n_episodes,n_patients,selected_window_auroc_ipcw,selected_window_brier_ipcw,fixed_6h_auroc_ipcw,fixed_6h_brier_ipcw,delta_auc_selected_minus_6h,selected_nonfinite_predictions,fixed_6h_nonfinite_predictions,selected_window_counts
+M03_RegDiscreteLogit,nested_patient_grouped_5x3,502,172,0.8249418573869864,0.16635944827925717,0.815055453954429,0.1702239060900562,0.009886403432557422,0,0,60:4;120:1;180:0;360:0;720:0
+M17_LogisticHazard,nested_patient_grouped_5x3,502,172,0.8169596726484958,0.1741147440667599,0.8227475716548305,0.17097308586667176,-0.005787899006334696,0,0,60:2;120:1;180:0;360:1;720:1

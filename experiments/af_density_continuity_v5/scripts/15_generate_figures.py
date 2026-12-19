@@ -48,7 +48,7 @@ def plot_figure_01_flow():
     ax.axis("off")
 
     stages = [
-        "1. Source Ambulatory ECG Recordings\n(N = 379 recordings across 329 patients)",
+        "1. Source Ambulatory ECG Recordings\n(N = 349 annotated recordings across 329 patients)",
         "2. Reference Rhythm & Beat Annotated\n(N = 349 recordings: 84 LTAFDB, 98 SHDB, 167 IRIDIA)",
         "3. Standardized 12-Hour Observation Horizons\n(N = 376 eligible windows >= 12h monitoring)",
         "4. AF-Positive Windows (Burden > 0)\n(N = 234 windows with documented AF exposure)",

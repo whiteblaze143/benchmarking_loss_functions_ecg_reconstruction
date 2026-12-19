@@ -1,0 +1,5 @@
+check,max_abs_diff_S,max_abs_diff_p60,passed,ckpt_sha256_prefix
+target_batch_permutation_invariance,0.0,0.0,True,a7b844809ad2dc5a
+target_subset_10rows_vs_full_invariance,2.384185791015625e-07,1.1920928955078125e-07,True,a7b844809ad2dc5a
+extreme_outlier_batch_append_invariance,0.0,0.0,True,a7b844809ad2dc5a
+repeat_fit_deterministic_reproducibility,0.0,0.0,True,a7b844809ad2dc5a

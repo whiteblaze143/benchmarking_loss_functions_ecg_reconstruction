@@ -4,12 +4,22 @@ Official release integrity,verified,/tmp/zen_rehash.log and external provenance 
 License,verified,LICENSE.txt CC BY-NC-SA 4.0,Confirm institutional ethics and permitted project use
 HDF5 structural inventory,verified,07_source_structure_inventory.py and local inventory 39 records,Retain per-record inventory outside Git
 Sampling and timing,partially verified,SOURCE_FIELD_REGISTRY.md nominal 500 Hz and RR ratio,Confirm source timebase and clock
-Reference rhythm code semantics,unresolved,ANNOTATION_CODEBOOK.md,Obtain authoritative codebook
+AF label polarity,verified,ANNOTATION_CODEBOOK.md and ZENODO_V6_VIABILITY_AUDIT_REPORT.md; AF_annotation 0=non-AF/1=AF empirically confirmed,Use the confirmed mapping consistently
 Annotation temporal orientation,unresolved,Length alone does not establish convention,Obtain author clarification
 Rhythm quality and contact loss,unresolved,Zenodo explicitly describes undetected R peaks during noise or contact loss,Obtain source quality semantics
 Index base,unresolved,All observed indices positive but zero not excluded by logic,Obtain index convention
-Source adapter,unresolved,08_zenodo_v6_adapter.py rejects real records and tests synthetic fixtures,Qualify real mapping before implementation release
-Unknown provenance,partially verified,01_build_intervals.py and synthetic tests,Integrate waveform and quality with verified source semantics
+Source adapter,unresolved,08_zenodo_v6_adapter.py rejects real records and tests synthetic fixtures,Implement and review the real-record adapter; AF-label polarity is confirmed
+Unknown provenance,partially verified,01_build_intervals.py and synthetic tests,Integrate waveform and quality flags using the confirmed 0=non-AF and 1=AF mapping
 Historical isolation,partially verified,Explicit historical prefix test with arbitrary future timestamp changes,Complete waveform and flag mutation through actual verified adapter
 Resource qualification,partially verified,RESOURCE_BENCHMARKS.csv and RESOURCE_INTERVAL_BENCHMARKS.csv,Assess viable memory at required fragmentation without inspecting outcomes
 Clinical feasibility,unresolved,Stage B remains prohibited,Investigator review after Stage A
+AF annotation presence and review,documented; 0/1 polarity verified,All-record viability audit and ANNOTATION_CODEBOOK.md,Use 0=non-AF and 1=AF; document missing-value handling and any analysis-specific quality exclusions
+AF versus flutter,unresolved,SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain the dataset authors' rhythm-label definitions
+QRS index origin and units,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,"Obtain index base, units, and sample-time origin"
+Between-beat interval orientation,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain label-to-interval and transition-timing convention
+Recording-edge coverage,unresolved,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain annotation support before first and after last detected QRS
+Long-RR validity,unresolved,SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain rule or validity flag for extended interbeat gaps
+Noise and contact-loss handling,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain annotation validity and source quality-mask semantics
+NaN gap interpretation,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Confirm whether all NaN intervals denote joined recording gaps
+Effective sampling frequency,partially verified,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Obtain per-record rate or clock-drift correction
+v6 subject identifier provenance,documented,Zenodo v6 public description; SOURCE_ANNOTATION_REQUIREMENTS.md,Use v6 identifiers only; do not join prior versions

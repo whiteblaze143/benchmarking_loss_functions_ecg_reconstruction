@@ -1,0 +1,17 @@
+cohort,population,horizon_min,episodes,patients,events,controls,censored,observed_terminations
+all,all_eligible,54.0,618,201,341,266,11,559
+all,all_eligible,60.0,618,201,347,259,12,559
+all,density_defined,54.0,452,106,309,135,8,428
+all,density_defined,60.0,452,106,314,129,9,428
+IRIDIA,all_eligible,54.0,226,121,58,163,5,184
+IRIDIA,all_eligible,60.0,226,121,59,161,6,184
+IRIDIA,density_defined,54.0,80,37,34,44,2,73
+IRIDIA,density_defined,60.0,80,37,35,42,3,73
+LTAFDB,all_eligible,54.0,255,37,190,59,6,238
+LTAFDB,all_eligible,60.0,255,37,193,56,6,238
+LTAFDB,density_defined,54.0,254,36,190,58,6,237
+LTAFDB,density_defined,60.0,254,36,193,55,6,237
+SHDB,all_eligible,54.0,137,43,93,44,0,137
+SHDB,all_eligible,60.0,137,43,95,42,0,137
+SHDB,density_defined,54.0,118,33,85,33,0,118
+SHDB,density_defined,60.0,118,33,86,32,0,118

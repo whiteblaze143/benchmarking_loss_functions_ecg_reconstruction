@@ -1,0 +1,4 @@
+regime,n_records,n_eligible,n_history_coverage_pass,n_future_coverage_pass,n_density_defined,n_partial_history_burden,n_landmark_known,n_landmark_AF,n_landmark_nonAF,design_rank,design_columns,density_range,density_resid_sd,n_density_below_0_99,n_landmark_AF_in_eligible,n_landmark_nonAF_in_eligible
+strict_complete,39,0,0,6,0,0,37,0,0,,,,,,,
+95pct_unknown_as_nonAF,39,21,35,35,23,23,39,1,20,4.0,4.0,0.7048074722944575,0.25102507644198974,12.0,1.0,20.0
+95pct_unknown_as_AF,39,32,35,35,38,38,39,1,31,4.0,4.0,0.8533853359219956,0.28315950741993073,24.0,1.0,31.0

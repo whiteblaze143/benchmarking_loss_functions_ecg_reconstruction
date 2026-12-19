@@ -1,0 +1,15 @@
+# HRS 2027 interpretation update
+
+Exploratory, retrospective analyses. Reference: W=6 h before onset, L=6 min, H=60 min. Rhythm labels use the confirmed mapping 0=non-AF and 1=AF. Statistical intervals are marginal and not adjusted for the many comparisons.
+
+1. **Was six hours unnecessarily restrictive?** Not established. Shorter windows increase the eligible population and reveal different associations; longer windows substantially reduce it. The nested held-out-cohort selection did not improve average prediction over six hours.
+2. **Does shorter-window density add information?** The direct 1–3-hour density coefficients differed from the 6-hour coefficient in burden-adjusted joint models. This is an exploratory association. The main matched M03/M17 predictions do not show a consistent gain from adding density beyond history.
+3. **Does longer-window density add information?** Some internal Zenodo multiscale contrasts are positive, with only 11–13 patients. They need independent validation and model-refitting uncertainty before claiming a reproducible gain.
+4. **Between-patient or within-patient?** The six-hour burden-adjusted model shows opposite within- and between-patient estimates; the within estimate moves toward no association when LTAFDB is removed. These results are descriptive and do not establish a mechanism.
+5. **Longer-lasting current episodes?** No consistent prediction gain from density was found across the landmark comparisons; later landmarks contain fewer episodes and different patients. The secondary time-varying interaction had HR 0.971 (95% patient-bootstrap interval 0.934–1.003) per 0.10 density increase and unit increase in log(1 + elapsed minutes/6), consistent with no clear interaction in this exploratory model.
+6. **Longer prediction horizons?** No consistent improvement appears through the supported horizons. The strict density-defined 24-hour analysis has no resolved controls, so AUROC cannot be estimated.
+7. **Beyond conventional history?** Across the main matched comparisons the density increment is generally small and varies by model and window; small internal multiday findings are an exception requiring replication.
+8. **Which findings are independently supported?** Shorter windows have four-cohort coverage, while multi-day matched models are dominated by Zenodo and small patient counts. Held-out Zenodo outcomes have been examined previously, so they are retrospective held-out results. The direction and strength of within-patient associations depend partly on LTAFDB.
+9. **Should the current HRS abstract change?** The existing abstract studies daily AF burden, reconstructed durations and annotated continuous episodes; it does not present density prediction. These exploratory density analyses do not justify replacing its primary findings or adding an unsupported density claim. A separate density abstract could report the matched denominator, validation design, and exploratory status.
+
+The current HRS abstract and its primary figures require their own final submission-format and provenance check. This extension is not a replacement for that primary analysis.

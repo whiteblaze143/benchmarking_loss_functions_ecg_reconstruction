@@ -1,0 +1,10 @@
+stage,status,note
+Step1_Baseline_Replication,COMPLETED,"100% count, Cox HR, & M17 metric parity verified"
+Step2_FourCohort_Manifests,COMPLETED,618 Holter parity + 116/175 Zenodo strict/tol5% + 24 temporal parquets + 40 blinded strips
+Stage_I_Zenodo_External,COMPLETED,"Frozen 3-cohort -> Zenodo incl. M23_SurvivalPFN, denominator bounds, gaps, depth"
+Stage_II_15_Subset_Assoc,COMPLETED,"All 15 nonempty subsets x S0-S17 incl. Mundlak, past-only, PWP, AFT, Gamma-frailty, interactions"
+Stage_III_50_Partitions_LOCO,COMPLETED,"50 disjoint partitions, 4-cohort LOCO, 2000-rep bootstrap, 200-rep refit sensitivity"
+Stage_IV_15_Grouped_CV,COMPLETED,5-fold patient-grouped CV across all 15 nonempty subsets incl. M23_SurvivalPFN
+Stage_V_128_Feature_Ablations,COMPLETED,"2^7=128 subsets x 14 training sets (M03, M17) + 19 targeted (incl. M23) + T-decomp + avail"
+Stage_VI_X_Temporal_Robustness,COMPLETED,"Lookbacks 1-72h, landmarks 2-60m, horizons 5m-24h, influence, neg controls, VIF, DCA (203.8s)"
+Blocked_Packages,BLOCKED_LOGGED,"sksurv, catboost, auton_survival, tabpfn, tabicl not installed; zero substitution"

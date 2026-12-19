@@ -1,0 +1,33 @@
+excel_column,normalized_name,source_label,source_group,observed,explicit_unknown,blank
+A,subject_id,Patient ID,,39,0,0
+B,sex_source_code,"Gender ( 0 - male, 1 - female)",,39,0,0
+C,age_years,"Age, years",,39,0,0
+D,height_cm,"Height, cm",,39,0,0
+E,weight_kg,"Weight, kg",,39,0,0
+F,alcohol_source_code,"Alcohol consumption (0 - abstinent, 1 - currently non-consuming, 2 - less than once a week, 3 - more than once a week, 4 - several times in a week)",,39,0,0
+G,smoking,Smoking,,39,0,0
+H,physical_inactivity,Physical inactivity,,39,0,0
+I,excessive_physical_activity,Excessive physical activity,,39,0,0
+J,familial_af,Genetic predisposition / familial AF,,39,0,0
+K,sleep_apnoea,Obstructive sleep apnea,,39,0,0
+L,hyperlipidaemia,Hyper-lipidaemia,,39,0,0
+M,hyperglycaemia,Hyper-glycaemia,,39,0,0
+N,impaired_fasting_glycaemia,Impaired fasting glycaemia,,39,0,0
+O,hyperthyroidism,Hyper-thyroidism,,39,0,0
+P,adrenal_hyperfunction,Adrenal gland hyper-function,,39,0,0
+Q,hfref,Heart failure with reduced ejection fraction,,35,4,0
+R,hfpef,Heart failure with preserved ejection fraction,,35,4,0
+S,coronary_artery_disease,Coronary artery disease,,39,0,0
+T,chronic_kidney_disease,Chronic kidney disease,,39,0,0
+U,copd_asthma,Chronic obstructive pulmonary disease / bronchial asthma,,39,0,0
+V,stroke_tia,Stroke / transient ischemic attack,,39,0,0
+W,metabolic_syndrome,Metabolic syndrome diagnosed,Metabolic syndrome,26,13,0
+X,elevated_blood_pressure_criterion,Arterial blood pressure >140/80 mmHg,Metabolic syndrome,39,0,0
+Y,elevated_triglyceride_criterion,Triglyceride level >1.7 mmol/l,Metabolic syndrome,17,22,0
+Z,low_hdl_criterion,"High density lipoprotein cholesterol level < 0.9 mmol/l (male), < 1.2 mmol/l (female)",Metabolic syndrome,17,22,0
+AA,elevated_waistline_criterion,"Waistline >102 cm (male), >88 cm (female)",Metabolic syndrome,36,3,0
+AB,impaired_glucose_tolerance_diabetes,Impaired glucose tolerance / diabetes,Metabolic syndrome,39,0,0
+AC,hypertension_stage,"Diagnosed  hypertension (0 - no, 1 - stage I, 2 - stage II, 3 - stage III)",,38,1,0
+AD,antihypertensive_treatment,Antihypertensive treatment,,39,0,0
+AE,antihypertensive_medication_text,Antihypertensive medication: [times/day] x [name and dose in mg],,34,0,5
+AF,other_medication_text,Other medication: [times/day] x [name and dose in mg],,38,0,1

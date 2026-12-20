@@ -1,0 +1,7 @@
+heldout_cohort,model,train_episodes,test_episodes,train_patients,test_patients,patient_overlap,imputer_max_abs_difference,scaler_max_abs_difference,outcome_perturbation_max_difference,survival_monotonicity_violations
+IRIDIA,M03_RegDiscreteLogit,392,226,80,121,0,0.0,0.0,0.0,0
+IRIDIA,M17_LogisticHazard,392,226,80,121,0,0.0,0.0,0.0,0
+LTAFDB,M03_RegDiscreteLogit,363,255,164,37,0,0.0,0.0,0.0,0
+LTAFDB,M17_LogisticHazard,363,255,164,37,0,0.0,0.0,0.0,0
+SHDB,M03_RegDiscreteLogit,481,137,158,43,0,0.0,0.0,0.0,0
+SHDB,M17_LogisticHazard,481,137,158,43,0,0.0,0.0,0.0,0

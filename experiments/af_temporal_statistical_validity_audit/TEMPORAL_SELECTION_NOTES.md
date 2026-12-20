@@ -1,0 +1,11 @@
+# Temporal selection matrix
+
+`TEMPORAL_SELECTION_MATRIX.csv` gives three-cohort counts from the saved beat-harmonized canonical timelines for ten elapsed-duration thresholds and twelve pre-onset history requirements, including 48 and 72 hours. The analysis includes AF segments with a contiguous observed non-AF-to-AF onset. The threshold requires observed AF duration strictly greater than the specified number of seconds. Events are observed contiguous transitions to annotated non-AF; follow-up ending at unknown rhythm or recording boundary is censored.
+
+For each cohort and threshold, `natural_episodes` and `natural_patients` count eligible observed-onset episodes before the history requirement. `eligible_episodes` and `eligible_patients` require the full specified history to be covered and contain no unknown rhythm. The no-history rows leave density-related fields blank. Single-run counts describe one AF segment intersecting the window. Observed one-hour prevalence excludes episodes censored before one hour and is not an IPCW estimate. Patient counts are unique within each cohort and cell; episodes recur within patients.
+
+The locked six-minute and six-hour cell reproduces 226 IRIDIA, 255 LTAFDB and 137 SHDB episodes, with 121, 37 and 43 patients respectively. This is an internal parity check, not clinical endpoint validation. In this canonical timeline, 89 episodes meet the 24-hour known-history requirement at the six-minute threshold. The separate raw-annotation audit's zero count uses different per-file calibration exclusions and whole-trajectory segmentation, so its result addresses a different construction.
+
+The table uses natural eligibility separately in each cell. It does not provide matched-population comparisons, recording hours, patient-level effective sample sizes, unknown-onset AF, intervention ascertainment, or raw-annotation and resegmentation equivalents. Those remain to be completed. Small or zero cells are reported without forcing a model fit.
+
+Run from the rigorous-audit checkout with `/home/mithunmanivannan/.venv/bin/python experiments/af_temporal_statistical_validity_audit/temporal_selection_matrix.py /data/mithunmanivannan/datasets/zenodo_23921320/final_clinical_inference_local/canonical_timelines.parquet experiments/af_temporal_statistical_validity_audit/TEMPORAL_SELECTION_MATRIX.csv`.

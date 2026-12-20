@@ -546,6 +546,7 @@ def run_exp4_loco_prediction(
         "M1_burden_plus_density": ["burden", "prior_af_present", "density_zero_filled"],
         "M2_burden_plus_aggG": ["burden", "prior_af_present", "aggregation_G"],
         "M3_conventional_history": ["burden", "prior_af_present", "log1p_n_runs", "log1p_prev_dur_min", "log1p_iei_min"],
+        "M7_conventional_history_plus_density": ["burden", "prior_af_present", "log1p_n_runs", "log1p_prev_dur_min", "log1p_iei_min", "density_zero_filled"],
         "M4_history_plus_causal_counts": [
             "burden",
             "prior_af_present",
@@ -654,6 +655,7 @@ def run_exp4_loco_prediction(
 
     boot_rows = []
     pairs = [
+        ("M3_conventional_history", "M7_conventional_history_plus_density"),
         ("M3_conventional_history", "M4_history_plus_causal_counts"),
         ("M0_burden_only", "M4_history_plus_causal_counts"),
         ("M0_burden_only", "M1_burden_plus_density"),
@@ -744,7 +746,7 @@ def main() -> None:
         pred_path = directory / f"exp4_loco_predictions_{tag}.parquet"
         if args.resume and metric_path.exists() and delta_path.exists() and pred_path.exists():
             metrics, deltas = pd.read_csv(metric_path), pd.read_csv(delta_path)
-            if len(metrics) == 70 and len(deltas) == 60 and metrics.bootstrap_valid.max() == args.n_boot and deltas.bootstrap_valid.max() == args.n_boot:
+            if len(metrics) == 80 and len(deltas) == 70 and metrics.bootstrap_valid.max() == args.n_boot and deltas.bootstrap_valid.max() == args.n_boot:
                 print(f"  reusing completed {tag} in {directory}", flush=True)
                 return
         print(f"  prediction {tag} in {directory}", flush=True)

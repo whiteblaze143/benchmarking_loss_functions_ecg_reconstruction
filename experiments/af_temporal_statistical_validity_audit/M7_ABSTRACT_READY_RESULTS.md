@@ -1,0 +1,5 @@
+# Abstract-ready results
+
+In leave-one-cohort-out prediction of annotated AF-to-non-AF transition within one hour of a six-minute landmark, 670 episodes from 206 patients were available. For logistic regression, mean cohort AUROC was 0.678 with conventional episode history and 0.677 after adding AF density (paired difference −0.001, 95% patient-bootstrap interval −0.005 to 0.003). Adding density to a model that also included prior patient-specific outcomes changed mean AUROC from 0.761 to 0.760 (difference −0.001, −0.011 to 0.010). In 389 episodes from 187 patients with a reconstructed sustained-30-second endpoint, the respective differences were −0.004 (−0.011 to 0.004) and −0.003 (−0.011 to 0.004). Cox models showed similarly small changes.
+
+These findings do not demonstrate incremental discrimination from density beyond conventional episode history in these cohorts. Intervals use 1,000 paired patient-cluster resamples with censoring weights recalculated and fitted predictions held fixed. Blinded clinical review remains pending.
